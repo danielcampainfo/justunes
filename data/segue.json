@@ -1,0 +1,27 @@
+[
+  {
+    "utente_id": "u1",
+    "artista_id": "a_sade",
+    "data": "2024-01-20"
+  },
+  {
+    "utente_id": "u1",
+    "artista_id": "a_disclosure",
+    "data": "2024-02-20"
+  },
+  {
+    "utente_id": "u1",
+    "artista_id": "a_claptone",
+    "data": "2024-03-20"
+  },
+  {
+    "utente_id": "u1",
+    "artista_id": "a_lf_system",
+    "data": "2024-04-20"
+  },
+  {
+    "utente_id": "u1",
+    "artista_id": "a_tyla",
+    "data": "2024-05-20"
+  }
+]

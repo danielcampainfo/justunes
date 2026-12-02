@@ -1,0 +1,42 @@
+[
+  {
+    "id": "r1",
+    "utente_id": "u1",
+    "brano_id": "b10",
+    "voto": 5,
+    "testo": "Water è un capolavoro pop!",
+    "data": "2026-10-01T12:00:00Z"
+  },
+  {
+    "id": "r2",
+    "utente_id": "u1",
+    "brano_id": "b02",
+    "voto": 4,
+    "testo": "Beggin' house molto efficace.",
+    "data": "2026-10-02T12:00:00Z"
+  },
+  {
+    "id": "r3",
+    "utente_id": "u1",
+    "brano_id": "s03",
+    "voto": 5,
+    "testo": "Smooth Operator è un classico.",
+    "data": "2026-10-03T12:00:00Z"
+  },
+  {
+    "id": "r4",
+    "utente_id": "u1",
+    "brano_id": "b16",
+    "voto": 4,
+    "testo": "Disclosure non manca mai.",
+    "data": "2026-10-04T12:00:00Z"
+  },
+  {
+    "id": "r5",
+    "utente_id": "u1",
+    "brano_id": "h05",
+    "voto": 3,
+    "testo": "Around the World è iconico.",
+    "data": "2026-10-05T12:00:00Z"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "alb_b01",
+    "titolo": "All Mine",
+    "anno": 2021,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_dod",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b02",
+    "titolo": "Beggin'",
+    "anno": 2023,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_chris_lake",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b03",
+    "titolo": "Check Out",
+    "anno": 2021,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_j_worra",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b04",
+    "titolo": "Get Down Saturday Night",
+    "anno": 2021,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_gorgon_breath",
+    "etichetta_id": "l_indie"
+  },
+  {
+    "id": "alb_b05",
+    "titolo": "How You Feel",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_anotr",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b06",
+    "titolo": "I Choose You",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_chaney",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b07",
+    "titolo": "Move Your Body",
+    "anno": 2023,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_marshall_jefferson",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b08",
+    "titolo": "Never Walk Alone",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_blondish",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b09",
+    "titolo": "Too Cool To Be Careless",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_pawsa",
+    "etichetta_id": "l_indie"
+  },
+  {
+    "id": "alb_b10",
+    "titolo": "Water",
+    "anno": 2023,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_tyla",
+    "etichetta_id": "l_epic"
+  },
+  {
+    "id": "alb_b11",
+    "titolo": "Afraid To Feel",
+    "anno": 2022,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_lf_system",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b12",
+    "titolo": "Heartbeat",
+    "anno": 2016,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_claptone",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b13",
+    "titolo": "I Don't Wanna Know",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_buzz_low",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b14",
+    "titolo": "places to be",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_fred_again",
+    "etichetta_id": "l_indie"
+  },
+  {
+    "id": "alb_b15",
+    "titolo": "Remember",
+    "anno": 2021,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_dray",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b16",
+    "titolo": "She's Gone, Dance On",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_disclosure",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b17",
+    "titolo": "Somedays",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_sonny_fodera",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b18",
+    "titolo": "Complicate It",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_tobtok",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b19",
+    "titolo": "Lauren",
+    "anno": 2022,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_oden_fatzo",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_b20",
+    "titolo": "You're Makin' Me High",
+    "anno": 2024,
+    "tipo": "singolo",
+    "copertina": "",
+    "artista_id": "a_dj_katch",
+    "etichetta_id": "l_defected"
+  },
+  {
+    "id": "alb_house_classics",
+    "titolo": "House Classics",
+    "anno": 2024,
+    "tipo": "compilation",
+    "copertina": "",
+    "artista_id": null,
+    "etichetta_id": "l_trax"
+  },
+  {
+    "id": "alb_sade_best",
+    "titolo": "The Best of Sade",
+    "anno": 1994,
+    "tipo": "compilation",
+    "copertina": "",
+    "artista_id": "a_sade",
+    "etichetta_id": "l_epic"
+  }
+]

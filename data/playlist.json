@@ -1,78 +1,29 @@
 [
- {
-  "id": "p1",
-  "nome": "I miei brani",
-  "descrizione": "Tutti i brani di JusTunes.",
-  "brani_ids": [
-   "b01",
-   "b02",
-   "b03",
-   "b04",
-   "b05",
-   "b06",
-   "b07",
-   "b08",
-   "b09",
-   "b10",
-   "b11",
-   "b12",
-   "b13",
-   "b14",
-   "b15",
-   "b16",
-   "b17",
-   "b18",
-   "b19",
-   "b20"
-  ]
- },
- {
-  "id": "p2",
-  "nome": "The Best of Sade",
-  "descrizione": "I 16 brani dell'album \"The Best of Sade\".",
-  "brani_ids": [
-   "s01",
-   "s02",
-   "s03",
-   "s04",
-   "s05",
-   "s06",
-   "s07",
-   "s08",
-   "s09",
-   "s10",
-   "s11",
-   "s12",
-   "s13",
-   "s14",
-   "s15",
-   "s16"
-  ]
- },
- {
-  "id": "p3",
-  "nome": "House: i migliori del mondo",
-  "descrizione": "Classici della house e i tuoi brani house.",
-  "brani_ids": [
-   "h01",
-   "h02",
-   "h03",
-   "h04",
-   "h05",
-   "h06",
-   "h07",
-   "h08",
-   "h09",
-   "h10",
-   "h11",
-   "h12",
-   "h13",
-   "b05",
-   "b06",
-   "b11",
-   "b16",
-   "b17",
-   "b19"
-  ]
- }
+  {
+    "id": "p1",
+    "nome": "I miei brani",
+    "descrizione": "Tutti i brani di JusTunes.",
+    "copertina": "",
+    "pubblica": false,
+    "data_creazione": "2024-01-15",
+    "utente_id": "u1"
+  },
+  {
+    "id": "p2",
+    "nome": "The Best of Sade",
+    "descrizione": "I 16 brani dell'album \"The Best of Sade\".",
+    "copertina": "",
+    "pubblica": true,
+    "data_creazione": "2024-02-10",
+    "utente_id": "u1"
+  },
+  {
+    "id": "p3",
+    "nome": "House: i migliori del mondo",
+    "descrizione": "Classici della house e i tuoi brani house.",
+    "copertina": "",
+    "pubblica": true,
+    "data_creazione": "2024-03-05",
+    "utente_id": "u1"
+  }
 ]

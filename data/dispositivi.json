@@ -1,0 +1,18 @@
+[
+  {
+    "id": "d1",
+    "utente_id": "u1",
+    "nome": "PC Windows",
+    "tipo": "desktop",
+    "sistema_operativo": "Windows",
+    "ultimo_accesso": "2026-12-01T18:30:00Z"
+  },
+  {
+    "id": "d2",
+    "utente_id": "u1",
+    "nome": "Smartphone",
+    "tipo": "mobile",
+    "sistema_operativo": "Android",
+    "ultimo_accesso": "2026-12-01T20:10:00Z"
+  }
+]

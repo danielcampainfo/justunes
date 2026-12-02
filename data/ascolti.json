@@ -1,0 +1,434 @@
+[
+  {
+    "id": "asc001",
+    "utente_id": "u1",
+    "brano_id": "b01",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-01T00:00:00Z",
+    "secondi_ascoltati": 152,
+    "completato": true
+  },
+  {
+    "id": "asc002",
+    "utente_id": "u1",
+    "brano_id": "b02",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-02T03:00:00Z",
+    "secondi_ascoltati": 183,
+    "completato": true
+  },
+  {
+    "id": "asc003",
+    "utente_id": "u1",
+    "brano_id": "b03",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-03T06:00:00Z",
+    "secondi_ascoltati": 174,
+    "completato": true
+  },
+  {
+    "id": "asc004",
+    "utente_id": "u1",
+    "brano_id": "b04",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-04T09:00:00Z",
+    "secondi_ascoltati": 81,
+    "completato": false
+  },
+  {
+    "id": "asc005",
+    "utente_id": "u1",
+    "brano_id": "b05",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-05T12:00:00Z",
+    "secondi_ascoltati": 362,
+    "completato": true
+  },
+  {
+    "id": "asc006",
+    "utente_id": "u1",
+    "brano_id": "b06",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-06T15:00:00Z",
+    "secondi_ascoltati": 200,
+    "completato": true
+  },
+  {
+    "id": "asc007",
+    "utente_id": "u1",
+    "brano_id": "b07",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-07T18:00:00Z",
+    "secondi_ascoltati": 196,
+    "completato": true
+  },
+  {
+    "id": "asc008",
+    "utente_id": "u1",
+    "brano_id": "b08",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-08T21:00:00Z",
+    "secondi_ascoltati": 149,
+    "completato": false
+  },
+  {
+    "id": "asc009",
+    "utente_id": "u1",
+    "brano_id": "b09",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-09T01:00:00Z",
+    "secondi_ascoltati": 220,
+    "completato": true
+  },
+  {
+    "id": "asc010",
+    "utente_id": "u1",
+    "brano_id": "b10",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-10T04:00:00Z",
+    "secondi_ascoltati": 192,
+    "completato": true
+  },
+  {
+    "id": "asc011",
+    "utente_id": "u1",
+    "brano_id": "b11",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-11T07:00:00Z",
+    "secondi_ascoltati": 178,
+    "completato": true
+  },
+  {
+    "id": "asc012",
+    "utente_id": "u1",
+    "brano_id": "b12",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-12T10:00:00Z",
+    "secondi_ascoltati": 97,
+    "completato": false
+  },
+  {
+    "id": "asc013",
+    "utente_id": "u1",
+    "brano_id": "b13",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-13T13:00:00Z",
+    "secondi_ascoltati": 146,
+    "completato": true
+  },
+  {
+    "id": "asc014",
+    "utente_id": "u1",
+    "brano_id": "b14",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-14T16:00:00Z",
+    "secondi_ascoltati": 227,
+    "completato": true
+  },
+  {
+    "id": "asc015",
+    "utente_id": "u1",
+    "brano_id": "b15",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-15T19:00:00Z",
+    "secondi_ascoltati": 189,
+    "completato": true
+  },
+  {
+    "id": "asc016",
+    "utente_id": "u1",
+    "brano_id": "b16",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-16T22:00:00Z",
+    "secondi_ascoltati": 45,
+    "completato": false
+  },
+  {
+    "id": "asc017",
+    "utente_id": "u1",
+    "brano_id": "b17",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-17T02:00:00Z",
+    "secondi_ascoltati": 207,
+    "completato": true
+  },
+  {
+    "id": "asc018",
+    "utente_id": "u1",
+    "brano_id": "b18",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-18T05:00:00Z",
+    "secondi_ascoltati": 146,
+    "completato": true
+  },
+  {
+    "id": "asc019",
+    "utente_id": "u1",
+    "brano_id": "b19",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-19T08:00:00Z",
+    "secondi_ascoltati": 220,
+    "completato": true
+  },
+  {
+    "id": "asc020",
+    "utente_id": "u1",
+    "brano_id": "b20",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-20T11:00:00Z",
+    "secondi_ascoltati": 113,
+    "completato": false
+  },
+  {
+    "id": "asc021",
+    "utente_id": "u1",
+    "brano_id": "s03",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-21T14:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc022",
+    "utente_id": "u1",
+    "brano_id": "s05",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-22T17:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc023",
+    "utente_id": "u1",
+    "brano_id": "s11",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-23T20:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc024",
+    "utente_id": "u1",
+    "brano_id": "h01",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-24T00:00:00Z",
+    "secondi_ascoltati": 61,
+    "completato": false
+  },
+  {
+    "id": "asc025",
+    "utente_id": "u1",
+    "brano_id": "h05",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-25T03:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc026",
+    "utente_id": "u1",
+    "brano_id": "h07",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-26T06:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc027",
+    "utente_id": "u1",
+    "brano_id": "h09",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-27T09:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc028",
+    "utente_id": "u1",
+    "brano_id": "b01",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-28T12:00:00Z",
+    "secondi_ascoltati": 129,
+    "completato": false
+  },
+  {
+    "id": "asc029",
+    "utente_id": "u1",
+    "brano_id": "b02",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-01T15:00:00Z",
+    "secondi_ascoltati": 183,
+    "completato": true
+  },
+  {
+    "id": "asc030",
+    "utente_id": "u1",
+    "brano_id": "b03",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-02T18:00:00Z",
+    "secondi_ascoltati": 174,
+    "completato": true
+  },
+  {
+    "id": "asc031",
+    "utente_id": "u1",
+    "brano_id": "b04",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-03T21:00:00Z",
+    "secondi_ascoltati": 138,
+    "completato": true
+  },
+  {
+    "id": "asc032",
+    "utente_id": "u1",
+    "brano_id": "b05",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-04T01:00:00Z",
+    "secondi_ascoltati": 77,
+    "completato": false
+  },
+  {
+    "id": "asc033",
+    "utente_id": "u1",
+    "brano_id": "b06",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-05T04:00:00Z",
+    "secondi_ascoltati": 200,
+    "completato": true
+  },
+  {
+    "id": "asc034",
+    "utente_id": "u1",
+    "brano_id": "b07",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-06T07:00:00Z",
+    "secondi_ascoltati": 196,
+    "completato": true
+  },
+  {
+    "id": "asc035",
+    "utente_id": "u1",
+    "brano_id": "b08",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-07T10:00:00Z",
+    "secondi_ascoltati": 188,
+    "completato": true
+  },
+  {
+    "id": "asc036",
+    "utente_id": "u1",
+    "brano_id": "b09",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-08T13:00:00Z",
+    "secondi_ascoltati": 145,
+    "completato": false
+  },
+  {
+    "id": "asc037",
+    "utente_id": "u1",
+    "brano_id": "b10",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-09T16:00:00Z",
+    "secondi_ascoltati": 192,
+    "completato": true
+  },
+  {
+    "id": "asc038",
+    "utente_id": "u1",
+    "brano_id": "b11",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-10T19:00:00Z",
+    "secondi_ascoltati": 178,
+    "completato": true
+  },
+  {
+    "id": "asc039",
+    "utente_id": "u1",
+    "brano_id": "b12",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-11T22:00:00Z",
+    "secondi_ascoltati": 201,
+    "completato": true
+  },
+  {
+    "id": "asc040",
+    "utente_id": "u1",
+    "brano_id": "b13",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-12T02:00:00Z",
+    "secondi_ascoltati": 93,
+    "completato": false
+  },
+  {
+    "id": "asc041",
+    "utente_id": "u1",
+    "brano_id": "b14",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-13T05:00:00Z",
+    "secondi_ascoltati": 227,
+    "completato": true
+  },
+  {
+    "id": "asc042",
+    "utente_id": "u1",
+    "brano_id": "b15",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-14T08:00:00Z",
+    "secondi_ascoltati": 189,
+    "completato": true
+  },
+  {
+    "id": "asc043",
+    "utente_id": "u1",
+    "brano_id": "b16",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-15T11:00:00Z",
+    "secondi_ascoltati": 180,
+    "completato": true
+  },
+  {
+    "id": "asc044",
+    "utente_id": "u1",
+    "brano_id": "b17",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-16T14:00:00Z",
+    "secondi_ascoltati": 41,
+    "completato": false
+  },
+  {
+    "id": "asc045",
+    "utente_id": "u1",
+    "brano_id": "b18",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-17T17:00:00Z",
+    "secondi_ascoltati": 146,
+    "completato": true
+  },
+  {
+    "id": "asc046",
+    "utente_id": "u1",
+    "brano_id": "b19",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-18T20:00:00Z",
+    "secondi_ascoltati": 220,
+    "completato": true
+  },
+  {
+    "id": "asc047",
+    "utente_id": "u1",
+    "brano_id": "b20",
+    "dispositivo_id": "d2",
+    "data_ora": "2026-11-19T00:00:00Z",
+    "secondi_ascoltati": 167,
+    "completato": true
+  },
+  {
+    "id": "asc048",
+    "utente_id": "u1",
+    "brano_id": "s03",
+    "dispositivo_id": "d1",
+    "data_ora": "2026-11-20T03:00:00Z",
+    "secondi_ascoltati": 109,
+    "completato": false
+  }
+]

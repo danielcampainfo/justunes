@@ -1,0 +1,170 @@
+[
+  {
+    "id": "c001",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_dod",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c002",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_chris_lake",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c003",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_j_worra",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c004",
+    "etichetta_id": "l_indie",
+    "artista_id": "a_gorgon_breath",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c005",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_anotr",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c006",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_chaney",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c007",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_marshall_jefferson",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c008",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_blondish",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c009",
+    "etichetta_id": "l_indie",
+    "artista_id": "a_pawsa",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c010",
+    "etichetta_id": "l_epic",
+    "artista_id": "a_tyla",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c011",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_lf_system",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c012",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_claptone",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c013",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_buzz_low",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c014",
+    "etichetta_id": "l_indie",
+    "artista_id": "a_fred_again",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c015",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_dray",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c016",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_disclosure",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c017",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_sonny_fodera",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c018",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_tobtok",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c019",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_oden_fatzo",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c020",
+    "etichetta_id": "l_defected",
+    "artista_id": "a_dj_katch",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  },
+  {
+    "id": "c021",
+    "etichetta_id": "l_epic",
+    "artista_id": "a_sade",
+    "data_inizio": "2020-01-01",
+    "data_fine": null,
+    "royalties_percent": 85
+  }
+]

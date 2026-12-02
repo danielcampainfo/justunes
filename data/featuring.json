@@ -1,0 +1,77 @@
+[
+  {
+    "brano_id": "b02",
+    "artista_id": "a_aluna",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b03",
+    "artista_id": "a_leo_stannard",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b05",
+    "artista_id": "a_erik_bandt",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b05",
+    "artista_id": "a_leven_kali",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b07",
+    "artista_id": "a_solardo",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b08",
+    "artista_id": "a_stevie_appleton",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b10",
+    "artista_id": "a_marshmello",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b12",
+    "artista_id": "a_nathan_nicholson",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b13",
+    "artista_id": "a_bacole",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b13",
+    "artista_id": "a_kuala",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b14",
+    "artista_id": "a_anderson_paak",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b14",
+    "artista_id": "a_chika",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b17",
+    "artista_id": "a_jazzy",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b17",
+    "artista_id": "a_dod",
+    "ruolo": "feat."
+  },
+  {
+    "brano_id": "b20",
+    "artista_id": "a_amira_eldine",
+    "ruolo": "feat."
+  }
+]

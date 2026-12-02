@@ -1,0 +1,11 @@
+[
+  {
+    "id": "u1",
+    "username": "daniel",
+    "email": "daniel@example.com",
+    "password_hash": "",
+    "data_registrazione": "2024-01-15",
+    "piano_id": "p_premium",
+    "avatar": ""
+  }
+]

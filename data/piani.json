@@ -1,0 +1,26 @@
+[
+  {
+    "id": "p_free",
+    "nome": "Free",
+    "prezzo_mensile": 0,
+    "limite_playlist": 10,
+    "qualita_audio": "standard",
+    "pubblicita": true
+  },
+  {
+    "id": "p_premium",
+    "nome": "Premium",
+    "prezzo_mensile": 9.99,
+    "limite_playlist": null,
+    "qualita_audio": "alta",
+    "pubblicita": false
+  },
+  {
+    "id": "p_family",
+    "nome": "Family",
+    "prezzo_mensile": 14.99,
+    "limite_playlist": null,
+    "qualita_audio": "alta",
+    "pubblicita": false
+  }
+]

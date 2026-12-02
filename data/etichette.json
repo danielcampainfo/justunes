@@ -1,0 +1,32 @@
+[
+  {
+    "id": "l_indie",
+    "nome": "Indipendente",
+    "paese": "Italia",
+    "anno_fondazione": null
+  },
+  {
+    "id": "l_epic",
+    "nome": "Epic Records",
+    "paese": "Stati Uniti",
+    "anno_fondazione": 1955
+  },
+  {
+    "id": "l_atlantic",
+    "nome": "Atlantic Records",
+    "paese": "Stati Uniti",
+    "anno_fondazione": 1947
+  },
+  {
+    "id": "l_defected",
+    "nome": "Defected Records",
+    "paese": "Regno Unito",
+    "anno_fondazione": 1992
+  },
+  {
+    "id": "l_trax",
+    "nome": "Trax Records",
+    "paese": "Stati Uniti",
+    "anno_fondazione": 1985
+  }
+]

@@ -1,158 +1,370 @@
 [
- {
-  "id": "a_maneskin",
-  "nome": "Måneskin",
-  "paese": "Italia",
-  "bio": "Band rock italiana nata a Roma."
- },
- {
-  "id": "a_cheatham",
-  "nome": "Oliver Cheatham",
-  "paese": "Stati Uniti",
-  "bio": "Cantante R&B statunitense, noto per il brano \"Get Down Saturday Night\" (1983)."
- },
- {
-  "id": "a_anotr",
-  "nome": "ANOTR",
-  "paese": "Paesi Bassi",
-  "bio": "Duo olandese di musica house formato da Jesse van der Heijden e Oguzhan Guney."
- },
- {
-  "id": "a_chaney",
-  "nome": "CHANEY",
-  "paese": "Regno Unito",
-  "bio": "Produttore e DJ house britannico di Swindon."
- },
- {
-  "id": "a_disclosure",
-  "nome": "Disclosure",
-  "paese": "Regno Unito",
-  "bio": "Duo elettronico britannico formato dai fratelli Guy e Howard Lawrence."
- },
- {
-  "id": "a_fodera",
-  "nome": "Sonny Fodera, Jazzy & D.O.D",
-  "paese": "",
-  "bio": "Collaborazione tra il DJ australiano Sonny Fodera, la cantante irlandese Jazzy e il DJ britannico D.O.D."
- },
- {
-  "id": "a_blondish",
-  "nome": "BLOND:ISH & Stevie Appleton",
-  "paese": "",
-  "bio": "Collaborazione tra la produttrice BLOND:ISH e Stevie Appleton."
- },
- {
-  "id": "a_lfsystem",
-  "nome": "LF SYSTEM",
-  "paese": "Scozia",
-  "bio": "Duo scozzese di musica house."
- },
- {
-  "id": "a_oden",
-  "nome": "Oden & Fatzo",
-  "paese": "Francia",
-  "bio": "Trio house di Parigi, formato dal duo di produttori Oden e dal DJ Fatzo."
- },
- {
-  "id": "a_braxton",
-  "nome": "Toni Braxton",
-  "paese": "Stati Uniti",
-  "bio": "Cantautrice e attrice statunitense."
- },
- {
-  "id": "a_tyla",
-  "nome": "Tyla",
-  "paese": "Sudafrica",
-  "bio": "Cantante sudafricana, tra le voci del genere \"popiano\"."
- },
- {
-  "id": "a_winans",
-  "nome": "Mario Winans",
-  "paese": "Stati Uniti",
-  "bio": "Cantante R&B statunitense della famiglia Winans."
- },
- {
-  "id": "ignoto",
-  "nome": "Artista da verificare",
-  "paese": "",
-  "bio": "Brani di cui l'artista non è ancora stato confermato."
- },
- {
-  "id": "a_sade",
-  "nome": "Sade",
-  "paese": "Regno Unito",
-  "bio": "Gruppo britannico di soul e smooth jazz guidato dalla cantante Sade Adu."
- },
- {
-  "id": "a_knuckles",
-  "nome": "Frankie Knuckles",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_robins",
-  "nome": "Robin S.",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_lillouis",
-  "nome": "Lil Louis",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_daft",
-  "nome": "Daft Punk",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_innercity",
-  "nome": "Inner City",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_cece",
-  "nome": "CeCe Peniston",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_crystal",
-  "nome": "Crystal Waters",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_mjeff",
-  "nome": "Marshall Jefferson",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_joesmooth",
-  "nome": "Joe Smooth",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_velvet",
-  "nome": "Green Velvet",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_maw",
-  "nome": "Masters at Work",
-  "paese": "",
-  "bio": ""
- },
- {
-  "id": "a_moody",
-  "nome": "Moodymann",
-  "paese": "",
-  "bio": ""
- }
+  {
+    "id": "a_dod",
+    "nome": "D.O.D",
+    "paese": "Paesi Bassi",
+    "bio": "Produttore e DJ house olandese.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_chris_lake",
+    "nome": "Chris Lake",
+    "paese": "Regno Unito",
+    "bio": "DJ e produttore house britannico.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_aluna",
+    "nome": "Aluna",
+    "paese": "Regno Unito",
+    "bio": "Cantante e compositrice britannica.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_j_worra",
+    "nome": "J. Worra",
+    "paese": "Regno Unito",
+    "bio": "Artista house britannica.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_leo_stannard",
+    "nome": "Leo Stannard",
+    "paese": "Regno Unito",
+    "bio": "Cantante e produttore britannico.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_gorgon_breath",
+    "nome": "Gorgon Breath",
+    "paese": "",
+    "bio": "Artista e produttore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_anotr",
+    "nome": "ANOTR",
+    "paese": "Paesi Bassi",
+    "bio": "Duo house olandese.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_erik_bandt",
+    "nome": "Erik Bandt",
+    "paese": "",
+    "bio": "Produttore e compositore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_leven_kali",
+    "nome": "Leven Kali",
+    "paese": "Stati Uniti",
+    "bio": "Cantante e compositrice statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_chaney",
+    "nome": "CHANEY",
+    "paese": "Regno Unito",
+    "bio": "DJ e produttore house britannico.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_marshall_jefferson",
+    "nome": "Marshall Jefferson",
+    "paese": "Stati Uniti",
+    "bio": "Produttore e pianista house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_solardo",
+    "nome": "Solardo",
+    "paese": "Regno Unito",
+    "bio": "Duo house britannico.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_blondish",
+    "nome": "BLOND:ISH",
+    "paese": "Stati Uniti",
+    "bio": "DJ e produttrice house.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_stevie_appleton",
+    "nome": "Stevie Appleton",
+    "paese": "Regno Unito",
+    "bio": "Cantante britannica.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_pawsa",
+    "nome": "PAWSA",
+    "paese": "Italia",
+    "bio": "Artista e produttore italiano.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_tyla",
+    "nome": "Tyla",
+    "paese": "Sudafrica",
+    "bio": "Cantante sudafricana, esponente del \"popiano\".",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_marshmello",
+    "nome": "Marshmello",
+    "paese": "Stati Uniti",
+    "bio": "DJ e produttore statunitense di musica elettronica.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_lf_system",
+    "nome": "LF SYSTEM",
+    "paese": "Scozia",
+    "bio": "Duo scozzese di musica house.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_claptone",
+    "nome": "Claptone",
+    "paese": "Germania",
+    "bio": "DJ e produttore tedesco di house.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_nathan_nicholson",
+    "nome": "Nathan Nicholson",
+    "paese": "",
+    "bio": "Cantante e compositore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_buzz_low",
+    "nome": "Buzz Low",
+    "paese": "",
+    "bio": "Artista house.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_bacole",
+    "nome": "BACOLE",
+    "paese": "",
+    "bio": "Artista e produttore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_kuala",
+    "nome": "Kuala",
+    "paese": "",
+    "bio": "Artista e produttore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_fred_again",
+    "nome": "Fred again..",
+    "paese": "Regno Unito",
+    "bio": "Produttore e DJ britannico di musica elettronica.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_anderson_paak",
+    "nome": "Anderson .Paak",
+    "paese": "Stati Uniti",
+    "bio": "Cantante, batterista e produttore statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_chika",
+    "nome": "CHIKA",
+    "paese": "Stati Uniti",
+    "bio": "Cantante e rapper statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_dray",
+    "nome": "DRAY",
+    "paese": "",
+    "bio": "Artista house.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_disclosure",
+    "nome": "Disclosure",
+    "paese": "Regno Unito",
+    "bio": "Duo elettronico britannico.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_sonny_fodera",
+    "nome": "Sonny Fodera",
+    "paese": "Australia",
+    "bio": "DJ e produttore house australiano.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_jazzy",
+    "nome": "Jazzy",
+    "paese": "Irlanda",
+    "bio": "Cantante e produttrice house irlandese.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_tobtok",
+    "nome": "Tobtok",
+    "paese": "Norvegia",
+    "bio": "Duo house norvegese.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_oden_fatzo",
+    "nome": "Oden & Fatzo",
+    "paese": "Francia",
+    "bio": "Duo house parigino.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_dj_katch",
+    "nome": "DJ Katch",
+    "paese": "",
+    "bio": "DJ e produttore.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_amira_eldine",
+    "nome": "Amira Eldine",
+    "paese": "Stati Uniti",
+    "bio": "Cantante e compositrice statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_sade",
+    "nome": "Sade",
+    "paese": "Regno Unito",
+    "bio": "Gruppo britannico di soul e smooth jazz.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_knuckles",
+    "nome": "Frankie Knuckles",
+    "paese": "Stati Uniti",
+    "bio": "DJ e produttore house statunitense, \"godfather of house\".",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_robins",
+    "nome": "Robin S.",
+    "paese": "Stati Uniti",
+    "bio": "Cantante e produttrice house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_lillouis",
+    "nome": "Lil Louis",
+    "paese": "Stati Uniti",
+    "bio": "Produttore house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_daft",
+    "nome": "Daft Punk",
+    "paese": "Francia",
+    "bio": "Duo di produttori elettronici francesi.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_innercity",
+    "nome": "Inner City",
+    "paese": "Stati Uniti",
+    "bio": "Gruppo house statunitense.",
+    "foto": "",
+    "tipo": "gruppo"
+  },
+  {
+    "id": "a_cece",
+    "nome": "CeCe Peniston",
+    "paese": "Stati Uniti",
+    "bio": "Cantante house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_crystal",
+    "nome": "Crystal Waters",
+    "paese": "Stati Uniti",
+    "bio": "Cantante house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_moody",
+    "nome": "Moodymann",
+    "paese": "Stati Uniti",
+    "bio": "DJ e produttore house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_joesmooth",
+    "nome": "Joe Smooth",
+    "paese": "Stati Uniti",
+    "bio": "Produttore house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_velvet",
+    "nome": "Green Velvet",
+    "paese": "Stati Uniti",
+    "bio": "DJ e produttore house statunitense.",
+    "foto": "",
+    "tipo": "solista"
+  },
+  {
+    "id": "a_maw",
+    "nome": "Masters at Work",
+    "paese": "Stati Uniti",
+    "bio": "Duo di produttori house statunitensi.",
+    "foto": "",
+    "tipo": "gruppo"
+  }
 ]

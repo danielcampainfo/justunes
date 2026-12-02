@@ -1,0 +1,50 @@
+[
+  {
+    "id": "g_house",
+    "nome": "House",
+    "descrizione": "Musica elettronica da discoteca, ritmica e ripetitiva.",
+    "colore": "#7f5539"
+  },
+  {
+    "id": "g_pop",
+    "nome": "Pop",
+    "descrizione": "Pop mainstream.",
+    "colore": "#9c6644"
+  },
+  {
+    "id": "g_rnb",
+    "nome": "R&B",
+    "descrizione": "Rhythm and blues contemporaneo.",
+    "colore": "#b08968"
+  },
+  {
+    "id": "g_soul",
+    "nome": "Soul",
+    "descrizione": "Musica soul e smooth jazz.",
+    "colore": "#6b4630"
+  },
+  {
+    "id": "g_funk",
+    "nome": "Funk",
+    "descrizione": "Musica funk.",
+    "colore": "#8a5a3c"
+  },
+  {
+    "id": "g_rock",
+    "nome": "Rock",
+    "descrizione": "Rock.",
+    "colore": "#a47551"
+  },
+  {
+    "id": "g_indie_dance",
+    "nome": "Indie dance",
+    "descrizione": "Indie con ritmica da dance.",
+    "colore": "#b08968"
+  },
+  {
+    "id": "g_electronic",
+    "nome": "Electronic",
+    "descrizione": "Musica elettronica.",
+    "colore": "#9c6644"
+  }
+]
