@@ -4,6 +4,8 @@ Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su 
 
 > La musica arriva dai video YouTube. Per evitare la pubblicità apri JusTunes in **Brave** (o installa la PWA da Brave) e lascia attivi gli Shields.
 
+**Demo online:** <https://danielcampainfo.github.io/justunes/> — parte in modalità demo finché non colleghi il tuo progetto Supabase.
+
 ---
 
 ## Avvio rapido (modalità demo, senza configurazione)
