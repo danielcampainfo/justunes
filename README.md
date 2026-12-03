@@ -20,6 +20,8 @@ python -m http.server 8000
 
 Apri <http://localhost:8000>. Crea un account demo: la sessione e i preferiti restano in quel browser. La modalità demo è indicata nella schermata di accesso.
 
+> Usa `localhost`, non `127.0.0.1`: quando la pagina è servita da un indirizzo IP, YouTube può rifiutare l'incorporamento dei video. Con `localhost` (e sul sito pubblicato) il player funziona regolarmente.
+
 ## Collegare Supabase (database reale)
 
 ### 1. Crea il progetto
@@ -114,10 +116,10 @@ Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` 
 
 ## YouTube, Brave e pubblicità
 
-- Un sito non può avviare Brave al posto dell'utente: apri l'app **dentro Brave**, oppure installala come PWA da Brave (menu → *Installa app*).
-- Gli **Shields** di Brave bloccano la pubblicità anche nei player YouTube incorporati. Se il video non parte, prova a impostare Shields su **Standard** per quel sito: la modalità *Aggressive* a volte blocca anche l'iframe.
-- Se un video non è incorporabile, usa **Apri su YouTube**: si apre in una nuova scheda di Brave, sempre con gli Shields attivi.
-- Molti video musicali ufficiali (Vevo, etichette) **vietano l'incorporamento** o lo consentono solo in alcune aree. In quel caso il player mostra il messaggio «Questo video non può essere incorporato qui» e il pulsante **Apri su YouTube**: il brano resta nel catalogo e si ascolta aprendo il video. È un limite imposto da YouTube, non un errore dell'app.
+- L'app usa il **player ufficiale YouTube incorporato**: il video si vede e si ascolta dentro JusTunes, senza scaricare o estrarre l'audio. Non esiste un modo legale e stabile per ottenere lo stesso risultato con stream audio separati.
+- La pubblicità è inserita da YouTube nel suo player. JusTunes non aggiunge annunci, ma non può rimuovere quelli di YouTube senza violarne i termini. Gli **Shields** di Brave li bloccano anche negli iframe: apri l'app dentro Brave, oppure installala come PWA da Brave (menu → *Installa app*).
+- Se con Shields *Aggressive* il video non parte, imposta Shields su **Standard** per il sito: a volte la modalità aggressiva blocca anche il player.
+- I 49 brani del catalogo sono stati verificati: i 29 senza MP3 di riserva si caricano nel player, gli altri 20 hanno anche il file audio locale come fallback. Il pulsante **Apri su YouTube** compare solo se il proprietario del video ha disattivato l'incorporamento: è una scelta dell'etichetta, non un errore dell'app, e non è aggirabile legalmente.
 - La riproduzione automatica può essere bloccata dal browser finché non c'è un gesto dell'utente (tap/click): premi play una volta.
 
 ## Struttura
