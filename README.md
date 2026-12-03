@@ -1,79 +1,192 @@
 # JusTunes
 
-Piattaforma di streaming di canzoni in stile vintage (viola e nero), con interfaccia ispirata a SoundCloud e un giradischi a vinile che gira durante la riproduzione. App web installabile (PWA).
+Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su **Supabase**, account utente e brani riprodotti da **YouTube**. La grafica riprende il progetto originale: palette vinile, sidebar, pannello artista e giradischi a tutto schermo.
 
-> Stato: **codice dell'app con dati segnaposto**. Entità, attributi e diagramma E/R vanno aggiunti dall'autore del progetto (vedi sezioni "Database" e "Diagramma E/R").
+> La musica arriva dai video YouTube. Per evitare la pubblicità apri JusTunes in **Brave** (o installa la PWA da Brave) e lascia attivi gli Shields.
+
+---
+
+## Avvio rapido (modalità demo, senza configurazione)
+
+Il progetto funziona subito, anche senza Supabase: al primo avvio puoi creare un account locale di prova e il catalogo viene letto dai JSON in `data/`.
+
+Serve un piccolo server perché i browser bloccano `fetch` da `file://`:
+
+```bash
+python -m http.server 8000
+```
+
+Apri <http://localhost:8000>. Crea un account demo: la sessione e i preferiti restano in quel browser. La modalità demo è indicata nella schermata di accesso.
+
+## Collegare Supabase (database reale)
+
+### 1. Crea il progetto
+
+1. Vai su <https://supabase.com> e crea un progetto (piano gratuito).
+2. Apri **SQL Editor**.
+
+### 2. Crea le tabelle e carica il catalogo
+
+Esegui i file in quest'ordine:
+
+1. `supabase/schema.sql` — tabelle, relazioni, indici, trigger del profilo e policy RLS.
+2. `supabase/seed.sql` — 49 brani, artisti, album, generi, etichette e playlist iniziali.
+
+Lo script è pensato per un progetto nuovo. Se lo riesegui su un progetto già popolato, le righe esistenti non vengono duplicate (`on conflict do nothing`).
+
+### 3. Copia le chiavi API
+
+In Supabase: **Project Settings → API**.
+
+- **Project URL**: `https://xxxxxxxx.supabase.co`
+- **anon public key**: la chiave pubblica (JWT che inizia con `eyJ...` oppure la chiave *publishable* che inizia con `sb_publishable_...`)
+
+Apri `js/config.js` e sostituisci i segnaposto:
+
+```js
+export const SUPABASE_URL = "https://xxxxxxxx.supabase.co";
+export const SUPABASE_ANON_KEY = "eyJ... oppure sb_publishable_...";
+```
+
+L'anon key è pubblica per design: la protezione dei dati è affidata alle policy **RLS** di `schema.sql`. **Non inserire mai la `service_role` key** nel frontend.
+
+### 4. Imposta l'accesso
+
+In Supabase: **Authentication → Providers → Email**.
+
+- Per un accesso immediato dopo la registrazione, disattiva **Confirm email** (in sviluppo è comodo; in produzione puoi tenerlo attivo).
+- Se lasci la conferma attiva, dopo la registrazione l'app mostra il messaggio «controlla la tua email»; l'utente dovrà confermare l'indirizzo prima di accedere.
+- La sessione Supabase viene salvata nel browser: alla riapertura l'app non richiede di nuovo la password.
+
+Al primo login l'app legge il profilo dalla tabella `utenti`; il trigger `handle_new_user` lo crea automaticamente da `auth.users` usando nome e cognome passati in registrazione.
+
+### 5. Ricarica l'app
+
+Da questo momento:
+
+- il catalogo viene letto da Supabase;
+- preferiti e playlist appartengono all'account;
+- i brani aggiunti con «Aggiungi» finiscono nel catalogo condiviso;
+- in caso di errore di rete l'app lo segnala, senza perdere la sessione.
+
+---
+
+## Come funziona il catalogo
+
+| Tabella | Uso nell'app |
+| --- | --- |
+| `utenti` | profilo collegato a `auth.users` (nome, cognome, email, avatar) |
+| `artisti` | artisti, biografia, paese, tipo |
+| `generi` | generi musicali |
+| `etichette` | etichette discografiche |
+| `album` | album/singoli, collegati ad artista ed etichetta |
+| `brani` | catalogo: YouTube, MP3 locale, durata, anno, copertina |
+| `playlist` | playlist pubbliche o private, con proprietario |
+| `playlist_brani` | relazione N:M playlist ↔ brani, con posizione |
+| `interpreta` | relazione N:M brani ↔ artisti (featuring) |
+| `preferiti` | relazione N:M utenti ↔ brani |
+| `segue` | utenti ↔ artisti seguiti |
+| `salva` | utenti ↔ playlist salvate |
+| `ascolti` | storico ascolti (base per classifiche) |
+| `recensioni` | voti e recensioni degli utenti |
+
+Il diagramma E/R originale è stato usato come ispirazione: `UTENTE`, `ARTISTA`, `BRANO`, `PLAYLIST`, `GENERE`, `SEGUE`, `SALVA`, `CREA`, `CONTIENE`, `INTERPRETA`, `CLASSIFICA` (tramite `recensioni`/`ascolti`), `FA_PARTE` (tramite `brani.album_id`).
+
+### Campi principali di `brani`
+
+- `youtube_id`: ID video YouTube di 11 caratteri. Se presente, il player usa il video.
+- `url_file_audio`: percorso MP3 locale (es. `audio/All_Mine.mp3`) usato come fallback.
+- `durata_secondi`, `anno_pubblicazione`: metadati.
+- `copertina`: se vuota, l'app usa la miniatura YouTube `https://i.ytimg.com/vi/<id>/hqdefault.jpg`.
+- `creato_da`: utente che ha aggiunto il brano con il form.
+
+## Aggiungere un brano da YouTube
+
+1. Accedi.
+2. Premi il pulsante **+** nell'header.
+3. Incolla un link `youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…` o `youtube.com/embed/…`.
+4. Premi **Compila**: titolo e anteprima vengono letti da YouTube oEmbed.
+5. Scegli artista, genere e anno; salva.
+
+Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` (demo). Se il video non è incorporabile, il player lo dice e mostra **Apri su YouTube**; per i brani con MP3 locale passa automaticamente al file audio.
+
+## YouTube, Brave e pubblicità
+
+- Un sito non può avviare Brave al posto dell'utente: apri l'app **dentro Brave**, oppure installala come PWA da Brave (menu → *Installa app*).
+- Gli **Shields** di Brave bloccano la pubblicità anche nei player YouTube incorporati. Se il video non parte, prova a impostare Shields su **Standard** per quel sito: la modalità *Aggressive* a volte blocca anche l'iframe.
+- Se un video non è incorporabile, usa **Apri su YouTube**: si apre in una nuova scheda di Brave, sempre con gli Shields attivi.
+- Molti video musicali ufficiali (Vevo, etichette) **vietano l'incorporamento** o lo consentono solo in alcune aree. In quel caso il player mostra il messaggio «Questo video non può essere incorporato qui» e il pulsante **Apri su YouTube**: il brano resta nel catalogo e si ascolta aprendo il video. È un limite imposto da YouTube, non un errore dell'app.
+- La riproduzione automatica può essere bloccata dal browser finché non c'è un gesto dell'utente (tap/click): premi play una volta.
 
 ## Struttura
 
 ```
-index.html          pagina unica (routing a hash)
-manifest.json       configurazione PWA
-sw.js               service worker (app disponibile offline)
-css/base.css        palette (variabili), reset, tipografia
-css/layout.css      griglia della home: sidebar | contenuto | pannello | player
-css/components.css  card, tessere, liste di brani, chip
-css/player.css      barra player e schermata giradischi
-css/responsive.css  adattamento tablet e telefono
-js/main.js          avvio, routing, eventi
-js/config.js        file dati e nomi dei campi (da adattare allo schema E/R)
-js/data.js          caricamento e accesso ai dati
-js/views.js         pagine (home, artisti, playlist, ricerca, libreria)
-js/components.js    pezzi di HTML riutilizzabili
-js/player.js        riproduzione audio, barra e giradischi
-js/utils.js, icons.js, state.js   funzioni di supporto
-data/*.json         dati organizzati secondo le entità del database
-audio/              file audio dei brani
-img/covers/         copertine e foto artisti
+index.html            pagina unica (routing a hash)
+manifest.json         configurazione PWA
+sw.js                 service worker (shell offline)
+css/base.css          palette, reset, tipografia
+css/layout.css        griglia desktop
+css/components.css    card, liste, chip
+css/player.css        player, giradischi, mini video YouTube
+css/auth.css          accesso, registrazione, menu utente
+css/forms.css         form "Aggiungi brano"
+js/main.js            avvio, routing, eventi, PWA
+js/config.js          URL/anon key Supabase e nomi dei campi
+js/supabase.js        client Supabase
+js/auth.js            login, registrazione, sessione, demo locale
+js/auth-ui.js         schermata di accesso e menu utente
+js/data.js            caricamento Supabase/JSON, aggiunta brani e playlist
+js/views.js           pagine
+js/components.js      componenti HTML
+js/player.js          YouTube IFrame API + MP3 + simulazione
+js/covers.js          copertine automatiche (YouTube/ID3/iTunes)
+js/store.js           preferiti per utente e punto di ripresa
+js/add-track.js       form di import da YouTube
+js/vendor/            libreria Supabase (UMD)
+data/*.json           catalogo demo
+supabase/schema.sql   schema del database
+supabase/seed.sql     catalogo iniziale (49 brani)
+audio/                MP3 locali (fallback)
+img/covers/           copertine personalizzate
 ```
 
 ## Pagine
 
-- **Home** (stile Spotify): sidebar con libreria, tessere rapide, playlist, artisti, elenco brani, pannello informazioni artista, player in basso
-- **Artisti** e **dettaglio artista**
-- **Playlist** e **dettaglio playlist**
-- **Ricerca** (brani, artisti, playlist)
-- **Giradischi**: aprendo un brano compare un vinile che gira con la copertina al centro; su telefono la sidebar diventa una barra di tab in basso
+- **Home**: tessere, playlist, artisti, brani popolari e catalogo.
+- **Artisti** e dettaglio artista.
+- **Playlist** e dettaglio playlist.
+- **Ricerca** per brano, artista, playlist e genere.
+- **Preferiti** dell'account.
+- **Libreria** (sidebar; su telefono è una tab).
+- **Aggiungi brano** da YouTube.
+- **Giradischi**: schermata a tutto schermo con vinile o video.
 
-## Eseguire in locale
+## Deploy
 
-Serve un piccolo server (il browser blocca `fetch` da `file://`):
+### GitHub Pages
 
-```
-python3 -m http.server 8000
-```
+1. Carica il contenuto della cartella `justunes-main` in una repository pubblica.
+2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
+3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-poi apri http://localhost:8000
+### Altri host statici
 
-## Pubblicare su GitHub Pages
+Netlify, Vercel, Cloudflare Pages o qualsiasi hosting statico: non serve un backend, Supabase è chiamato direttamente dal browser.
 
-1. Crea una repository pubblica e carica tutti i file (la cartella `justunes` va alla radice).
-2. Repository → **Settings → Pages** → Source: *Deploy from a branch* → branch `main`, cartella `/ (root)`.
-3. Dopo qualche minuto l'app è su `https://TUO-UTENTE.github.io/NOME-REPO/`.
+## Risoluzione dei problemi
 
-## Database (da completare)
+| Messaggio / problema | Cosa controllare |
+| --- | --- |
+| «Supabase non è configurato…» / modalità demo | `SUPABASE_URL` e `SUPABASE_ANON_KEY` in `js/config.js`; ricarica con Ctrl+F5 |
+| «Errore nel caricamento di "brani"…» | Hai eseguito `supabase/schema.sql` e `supabase/seed.sql`? Il progetto è in pausa? |
+| «Impossibile leggere il profilo» | Trigger `handle_new_user` e tabella `utenti`; controlla i log Supabase |
+| «Video non incorporabile» | Il proprietario ha disabilitato l'embed: usa **Apri su YouTube** in Brave |
+| Il video non parte | Premi play (autoplay bloccato), controlla Shields di Brave, verifica la connessione |
+| Login dice «conferma la tua email» | Conferma l'email oppure disattiva *Confirm email* in Supabase (solo sviluppo) |
+| Preferito non salvato | RLS `preferiti` e sessione attiva; controlla la console |
 
-I dati stanno in `data/`. Ogni file JSON corrisponde a un'entità. Le chiavi primarie e le chiavi esterne (es. `artista_id`) sono collegate tra loro come nel diagramma E/R. I nomi dei file e dei campi usati dall'app sono raccolti in `CONFIG` all'inizio di `js/app.js`.
+## Note
 
-_Qui: elenco delle entità con attributi, tipo, chiave, obbligatorio/opzionale._
-
-## Diagramma E/R
-
-_Qui: immagine del diagramma E/R (min. 10 entità, 2 relazioni N:M, 1 generalizzazione, 1 entità debole)._
-
-## Audio
-
-Metti i tuoi brani in `audio/` e indica il percorso nel campo `file` di `data/brani.json` (es. `"audio/mio-brano.mp3"`). La durata viene letta automaticamente dal file (il campo `durata_s` è facoltativo). Se `file` è vuoto o il file manca, l'app simula la riproduzione.
-
-Copertine e foto degli artisti: metti le immagini in `img/covers/` e scrivi il percorso in `copertina` (brano/playlist) o `foto` (artista). Se mancano, viene mostrata una sfumatura con i colori della palette.
-
-Usa solo musica di cui hai i diritti o con licenza libera.
-
-## Uso dell'IA
-
-L'IA è stata usata solo come aiuto sul codice dell'app (dichiarato nel log).
-
-
-## Copertine automatiche
-Per ogni brano (in ordine): campo `copertina` del JSON → immagine incorporata nell'MP3 (ID3) → ricerca iTunes (titolo + artista, serve internet, salvata in cache nel browser) → sfumatura con iniziale.
-I brani con artista "Artista da verificare" non vengono cercati online: correggi l'artista in `data/brani.json` / `data/artisti.json`.
+- I 49 brani demo hanno tutti un `youtube_id` valido e la miniatura YouTube come copertina; i 20 MP3 locali restano come fallback. L'incorporamento dei video musicali dipende dalle autorizzazioni del proprietario e dall'area geografica.
+- La modalità demo non è pensata per la produzione: password hashate solo localmente e dati nel `localStorage`.
+- Usa solo musica di cui hai i diritti o con licenza appropriata.

@@ -1,7 +1,26 @@
-/* Configurazione: file dati (entità del database) e nomi dei campi.
+/* Configurazione: Supabase, file dati (entità del database) e nomi dei campi.
  * I dati in data/*.json sono l'esportazione statica delle tabelle relazionali
- * descritte in database/schema.sql. Le chiavi esterne usano "*_id".
- * L'API di accesso ai dati è in js/api.js. */
+ * descritte in supabase/schema.sql. Le chiavi esterne usano "*_id".
+ * L'accesso al database passa da js/data.js e js/auth.js. */
+
+/* ------------------------------------------------------------------
+ * SUPABASE
+ * 1. Crea un progetto su https://supabase.com
+ * 2. Esegui supabase/schema.sql e supabase/seed.sql nel SQL Editor
+ * 3. Settings → API → copia Project URL e anon public key qui sotto
+ *
+ * L'anon key è pubblica: la sicurezza dei dati è garantita dalle policy
+ * RLS nel file schema.sql. Non mettere mai qui la service_role key.
+ * Se lasci i segnaposto l'app parte in MODALITÀ DEMO locale.
+ * ------------------------------------------------------------------ */
+export const SUPABASE_URL = "https://IL-TUO-PROGETTO.supabase.co";
+export const SUPABASE_ANON_KEY = "INCOLLA_QUI_LA_ANON_PUBLIC_KEY";
+
+export const supabaseConfigurato = Boolean(
+  /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim()) &&
+  SUPABASE_ANON_KEY.trim().length > 40 &&
+  !/INCOLLA_QUI/i.test(SUPABASE_ANON_KEY)
+);
 
 export const CONFIG = {
   /* una entità per file (i nomi corrispondono alle tabelle) */
@@ -29,13 +48,14 @@ export const CONFIG = {
   campi: {
     artista:  { id: "id", nome: "nome", bio: "bio", paese: "paese", foto: "foto", tipo: "tipo" },
     brano:    { id: "id", titolo: "titolo", artista: "artista_id", durata: "durata_s", genere: "genere_id",
-                album: "album_id", anno: "anno", file: "file", copertina: "copertina", numero: "numero_traccia", esplicito: "esplicito", bpm: "bpm" },
+                album: "album_id", anno: "anno", file: "file", youtube: "youtube_id", copertina: "copertina",
+                numero: "numero_traccia", esplicito: "esplicito", bpm: "bpm" },
     album:    { id: "id", titolo: "titolo", artista: "artista_id", anno: "anno", tipo: "tipo", copertina: "copertina", etichetta: "etichetta_id" },
     genere:   { id: "id", nome: "nome", descrizione: "descrizione", colore: "colore" },
     etichetta:{ id: "id", nome: "nome", paese: "paese", anno: "anno_fondazione" },
     playlist: { id: "id", nome: "nome", descrizione: "descrizione", brani: "brani_ids", copertina: "copertina", pubblica: "pubblica", data: "data_creazione", utente: "utente_id" },
     playlistBrano: { playlist: "playlist_id", brano: "brano_id", posizione: "posizione", data: "data_aggiunta" },
-    utente:   { id: "id", username: "username", email: "email", piano: "piano_id", data: "data_registrazione", avatar: "avatar" },
+    utente:   { id: "id", nome: "nome", cognome: "cognome", email: "email", data: "data_registrazione", avatar: "avatar_url" },
     piano:    { id: "id", nome: "nome", prezzo: "prezzo_mensile", limite: "limite_playlist", qualita: "qualita_audio", pubblicita: "pubblicita" }
   },
   artistaIgnoto: "ignoto",   // eventuale artista segnaposto: per questi brani non si cercano copertine online

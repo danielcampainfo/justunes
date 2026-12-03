@@ -15,9 +15,18 @@
   <link rel="stylesheet" href="css/player.css">
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/forms.css">
 </head>
 <body>
-  <div class="app" id="app">
+  <!-- Schermata di avvio: evita il flash del login se la sessione esiste già -->
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot-disc" aria-hidden="true"></div>
+    <strong>JusTunes</strong>
+    <span>Sto scaldando il giradischi…</span>
+  </div>
+
+  <div class="app" id="app" hidden>
 
     <!-- Colonna sinistra -->
     <aside class="sidebar" id="sidebar">
@@ -43,7 +52,23 @@
           <span id="searchIcon"></span>
           <input id="searchInput" type="search" placeholder="Cosa vuoi ascoltare?" aria-label="Cerca" autocomplete="off">
         </form>
-        <button class="btn-install" id="installBtn" hidden>Installa app</button>
+        <div class="head-actions">
+          <button class="btn-install" id="installBtn" hidden>Installa app</button>
+          <button class="round-btn add-btn" id="btnAdd" aria-label="Aggiungi un brano da YouTube" title="Aggiungi un brano da YouTube"></button>
+          <div class="user-menu" id="userMenu" hidden>
+            <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="user-avatar" id="userAvatar"></span>
+              <span class="user-name" id="userName"></span>
+            </button>
+            <div class="user-pop" id="userPop" hidden>
+              <div class="user-pop-head">
+                <span class="user-avatar big" id="userPopAvatar"></span>
+                <div><strong id="userPopName"></strong><small id="userPopEmail"></small></div>
+              </div>
+              <button class="user-logout" id="btnLogout" type="button">Esci dall'account</button>
+            </div>
+          </div>
+        </div>
       </header>
       <div class="view" id="view"></div>
     </main>
@@ -71,6 +96,7 @@
       </div>
       <div class="bar-right">
         <button class="ibtn fav" id="barFav" data-act="fav" aria-label="Preferito" hidden></button>
+        <a class="ibtn yt-link" id="barYT" target="_blank" rel="noopener" aria-label="Apri su YouTube" title="Apri su YouTube" hidden></a>
         <span id="volIcon"></span>
         <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
       </div>
@@ -85,6 +111,11 @@
     </nav>
   </div>
 
+  <!-- Video YouTube: mini player sempre visibile, si ingrandisce nella schermata brano -->
+  <div class="yt-dock" id="ytDock" hidden aria-label="Video YouTube">
+    <div id="ytPlayer"></div>
+  </div>
+
   <!-- Schermata brano a tutto schermo -->
   <section class="full" id="full" hidden aria-label="Ora in riproduzione">
     <header class="full-head">
@@ -93,6 +124,7 @@
       <span style="width:56px"></span>
     </header>
     <div class="full-body">
+      <div class="video-spacer" id="videoSpacer" aria-hidden="true"></div>
       <div class="record"><div class="vinyl"><div class="label" id="fullLabel"></div></div></div>
       <div class="titles"><h2 id="fullTitle"></h2><a id="fullArtist" href="#/"></a></div>
       <div class="full-seek">
@@ -105,10 +137,62 @@
         <button class="pill" id="fullNext" aria-label="Brano successivo"></button>
       </div>
       <p class="sim-note" id="simNote" hidden>File audio non trovato: riproduzione simulata.</p>
+      <p class="yt-blocked" id="ytBlocked" hidden>Questo video non può essere incorporato qui. Aprilo su YouTube (in Brave) per ascoltarlo.</p>
+      <a class="full-open-yt" id="fullOpenYT" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </section>
+
+  <!-- Accesso / registrazione (mostrato solo se non c'è una sessione) -->
+  <section class="auth" id="auth" hidden aria-labelledby="authTitle">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <a class="brand auth-brand" href="#/" aria-label="JusTunes"><span class="brand-disc" aria-hidden="true"></span><span>Jus<b>Tunes</b></span></a>
+        <h1>La tua musica,<br>come un vinile.</h1>
+        <p class="auth-lead">Crea il tuo account, salva i preferiti e ascolta i brani dal catalogo. La musica arriva da YouTube: apri JusTunes in <strong>Brave</strong> per evitare la pubblicità.</p>
+        <div class="auth-vinyl" aria-hidden="true"><div class="vinyl"><div class="label"></div></div></div>
+        <ul class="auth-points">
+          <li>Catalogo musicale su Supabase</li>
+          <li>Preferiti e playlist legati al tuo account</li>
+          <li>Video YouTube nel player, con link diretti quando serve</li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Accesso o registrazione">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Accedi</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Crea account</button>
+        </div>
+        <h2 id="authTitle">Bentornato</h2>
+        <p class="auth-sub" id="authSub">Accedi per ritrovare i tuoi preferiti e le tue playlist.</p>
+
+        <div class="auth-demo" id="authDemo" hidden>
+          <strong>Modalità demo locale</strong>
+          <span>Supabase non è ancora configurato: l'account e i brani aggiunti restano in questo browser. Leggi il README per collegare il database.</span>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="auth-names" id="authNames" hidden>
+            <label>Nome<input id="authNome" name="nome" type="text" autocomplete="given-name" placeholder="Mario"></label>
+            <label>Cognome<input id="authCognome" name="cognome" type="text" autocomplete="family-name" placeholder="Rossi"></label>
+          </div>
+          <label>Email<input id="authEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required></label>
+          <label>Password
+            <span class="pw-wrap">
+              <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Almeno 6 caratteri" minlength="6" required>
+              <button class="pw-eye" id="authEye" type="button" aria-label="Mostra password"></button>
+            </span>
+          </label>
+          <p class="auth-error" id="authError" role="alert" hidden></p>
+          <p class="auth-ok" id="authOk" role="status" hidden></p>
+          <button class="auth-submit" id="authSubmit" type="submit">Accedi</button>
+        </form>
+        <p class="auth-note" id="authNote">Se hai già un account, la sessione resta attiva: non ti verrà chiesto di accedere a ogni visita.</p>
+      </div>
     </div>
   </section>
 
   <audio id="audio" preload="none"></audio>
+  <script src="js/vendor/supabase.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

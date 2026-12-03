@@ -33,7 +33,7 @@
 .round-btn{width:34px;height:34px;border-radius:50%;background:#0006;display:grid;place-items:center;flex:none}
 .round-btn svg{width:18px;height:18px}
 .round-btn:hover{background:#000a}
-.search{flex:1;max-width:420px;position:relative}
+.search{flex:1;max-width:420px;position:relative;min-width:0}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
 .search input{width:100%;padding:10px 16px 10px 42px;border-radius:999px;border:1px solid transparent;
   background:var(--panel-2);outline:none}

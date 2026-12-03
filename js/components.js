@@ -2,7 +2,7 @@
 import { A, B, P } from "./config.js";
 import { esc, fmt, cssUrl, gradient } from "./utils.js";
 import { icon } from "./icons.js";
-import { artistaDi, braniDi, braniPlaylist, hasAudio } from "./data.js";
+import { artistaDi, braniDi, braniPlaylist, hasAudio, genereNome } from "./data.js";
 import { coverOfTrack } from "./covers.js";
 import { isFav } from "./store.js";
 
@@ -30,7 +30,12 @@ export function cover(item, kind, cls = "") {
 /** Stringa style (per elementi che hanno già la propria classe) */
 export function coverStyle(item, kind) {
   const m = cover(item, kind).match(/style="([^"]*)"/);
-  return m ? m[1] : "";
+  // cover() produce HTML: qui il valore viene usato con setAttribute, quindi
+  // le entità del markup vanno riportate ai caratteri CSS originali.
+  return m ? m[1]
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&") : "";
 }
 
 /** Cuore dei preferiti (aggiornato da main.js con paintFavs) */
@@ -39,7 +44,7 @@ export const favBtn = (b, cls = "t-fav") => { const on = isFav(b[B.id]);
 
 export function trackRow(b, ctx, n) {
   const a = artistaDi(b);
-  const meta = [b[B.genere], b[B.anno]].filter(Boolean).map(esc).join(" · ");
+  const meta = [genereNome(b[B.genere]), b[B.anno]].filter(Boolean).map(esc).join(" · ");
   return `<article class="track${hasAudio(b) ? "" : " no-audio"}" data-track="${esc(b[B.id])}" data-ctx="${esc(ctx)}">
     <div class="t-idx"><span class="num">${n}</span><span class="ic-play">${icon("play")}</span><span class="ic-pause">${icon("pause")}</span><span class="eq"><i></i><i></i><i></i></span></div>
     ${cover(b, "brano")}

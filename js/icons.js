@@ -16,9 +16,18 @@ const P = {
   shuffle: '<path d="M16 3h5v5l-2-2-4.6 4.6-1.4-1.4L17.6 5zM3 5h4.5l9.5 11 2-2 2 2v5h-5l2-2-2-2.3L7.5 7H3zM3 17h4l2.5-3 1.4 1.5L8.5 19H3z"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
   heartfill: '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
-  note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
+  note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0115 0"/>',
+  logout: '<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/>',
+  link: '<path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1.2-1.2"/>',
+  video: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>'
 };
-const STROKE = new Set(["search", "back", "fwd", "down", "note", "heart"]);
+const STROKE = new Set(["search", "back", "fwd", "down", "note", "heart", "plus", "user", "logout", "close", "check", "external", "link", "video", "eye"]);
 export function icon(name, extra = "") {
   return `<svg viewBox="0 0 24 24" class="${STROKE.has(name) ? "stroke " : ""}${extra}" aria-hidden="true">${P[name]}</svg>`;
 }

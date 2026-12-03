@@ -1,8 +1,9 @@
 /* Copertine automatiche. Ordine di priorità per ogni brano:
- *  1. campo "copertina" nel JSON (immagine tua, es. img/covers/nome.jpg)
- *  2. immagine incorporata nel file MP3 (tag ID3), se presente
- *  3. ricerca per titolo + artista con la iTunes Search API (pubblica, senza chiave)
- *  4. sfumatura colorata con l'iniziale (gestita in components.js)
+ *  1. campo "copertina" (immagine tua, es. img/covers/nome.jpg)
+ *  2. miniatura del video YouTube (campo youtube_id)
+ *  3. immagine incorporata nel file MP3 (tag ID3), se presente
+ *  4. ricerca per titolo + artista con la iTunes Search API (pubblica, senza chiave)
+ *  5. sfumatura colorata con l'iniziale (gestita in components.js)
  */
 import { A, B, CONFIG } from "./config.js";
 import { safeUrl } from "./utils.js";
@@ -24,8 +25,13 @@ function persist(id, url) {
   } catch { /* ignora */ }
 }
 
+/** Miniatura ufficiale del video YouTube (sempre disponibile per i video pubblici) */
+export const youtubeCover = (b) => b[B.youtube]
+  ? `https://i.ytimg.com/vi/${encodeURIComponent(b[B.youtube])}/hqdefault.jpg`
+  : "";
+
 /** URL della copertina attualmente disponibile per un brano ("" se non c'è) */
-export const coverOfTrack = (b) => safeUrl(b[B.copertina]) || cache.get(String(b[B.id])) || "";
+export const coverOfTrack = (b) => safeUrl(b[B.copertina]) || youtubeCover(b) || cache.get(String(b[B.id])) || "";
 
 /* ---------- 2. tag ID3 dentro l'MP3 ---------- */
 const synch = (b, o) => (b[o] << 21) | (b[o + 1] << 14) | (b[o + 2] << 7) | b[o + 3];
@@ -114,7 +120,7 @@ async function fromItunes(b) {
 
 /** Cerca le copertine mancanti (3 alla volta); onUpdate viene chiamato a ogni copertina trovata */
 export async function resolveCovers(list, onUpdate) {
-  const todo = list.filter(b => !safeUrl(b[B.copertina]) && !cache.has(String(b[B.id])));
+  const todo = list.filter(b => !safeUrl(b[B.copertina]) && !b[B.youtube] && !cache.has(String(b[B.id])));
   let i = 0;
   const worker = async () => {
     while (i < todo.length) {

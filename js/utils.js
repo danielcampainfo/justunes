@@ -21,7 +21,7 @@ export function safeUrl(u) {
 export function cssUrl(u) {
   let s = safeUrl(u); if (!s) return "";
   try { s = encodeURI(decodeURI(s)); } catch { s = encodeURI(s); }
-  return s.replace(/'/g, "%27").replace(/\(/g, "%28").replace(/\)/g, "%29");
+  return s.replace(/'/g, "%27").replace(/"/g, "%22").replace(/\(/g, "%28").replace(/\)/g, "%29");
 }
 
 export function hash(str) { let h = 0; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }

@@ -1,21 +1,152 @@
-/* Riproduzione audio: coda, controlli, barra in basso e schermata giradischi.
- * Se il file audio manca, la riproduzione viene simulata (utile in fase di sviluppo). */
+/* Riproduzione: video YouTube (preferito), file audio locale o simulazione.
+ * Un solo player YouTube vive in #ytPlayer (mini finestra / schermata brano). */
 import { A, B, CONFIG } from "./config.js";
 import { $, fmt, safeUrl } from "./utils.js";
 import { icon } from "./icons.js";
 import { state } from "./state.js";
-import { DB, artistaDi, branoById, hasAudio } from "./data.js";
+import { DB, artistaDi, branoById, hasAudio, hasVideo, setDurata, youtubeUrl } from "./data.js";
 import { saveResume, loadResume } from "./store.js";
 import { coverStyle } from "./components.js";
 
 const audio = $("#audio");
-const bar = $("#bar"), full = $("#full");
-const Q = { restoring: false, lastSave: 0, orig: [], list: [], index: -1, simulated: false, simTime: 0, simDur: 0, timer: null };
+const bar = $("#bar"), full = $("#full"), dock = $("#ytDock");
+const Q = {
+  restoring: false, lastSave: 0, orig: [], list: [], index: -1,
+  source: "none",               // youtube | audio | sim | none
+  simTime: 0, simDur: 0, timer: null, clock: null,
+  pendingRestore: null          // secondo da cui ripartire al primo play
+};
 const emit = () => document.dispatchEvent(new CustomEvent("player:change"));
+const playerError = (msg) => document.dispatchEvent(new CustomEvent("player:error", { detail: msg }));
 
-const dur = () => Q.simulated ? Q.simDur : (isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Q.simDur);
-const time = () => Q.simulated ? Q.simTime : (audio.currentTime || 0);
+/* ---------- YouTube IFrame API ---------- */
+let yt = null, ytReadyPromise = null, ytCurrent = null, ytApiPromise = null, volume = 0.8, ytRequest = 0;
 
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve();
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve, reject) => {
+    let done = false;
+    const prev = window.onYouTubeIframeAPIReady;
+    const finish = (fn, arg) => {
+      if (done) return; done = true;
+      window.onYouTubeIframeAPIReady = prev;
+      fn(arg);
+    };
+    window.onYouTubeIframeAPIReady = () => { prev?.(); finish(resolve); };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => { ytApiPromise = null; finish(reject, new Error("YouTube non raggiungibile")); };
+    document.head.appendChild(s);
+    setTimeout(() => { if (!window.YT?.Player) { ytApiPromise = null; finish(reject, new Error("YouTube non risponde")); } }, 12000);
+  });
+  return ytApiPromise;
+}
+
+function createYouTubePlayer(videoId) {
+  return new Promise((resolve, reject) => {
+    ytReadyPromise = new Promise((ok, ko) => {
+      const timeout = setTimeout(() => { ytApiPromise = null; ko(new Error("Il player YouTube non si è avviato")); }, 12000);
+      yt = new YT.Player("ytPlayer", {
+        width: "100%", height: "100%",
+        videoId,
+        playerVars: {
+          autoplay: 1, controls: 1, rel: 0, playsinline: 1, modestbranding: 1,
+          iv_load_policy: 3, enablejsapi: 1, origin: /^https?:/.test(location.origin) ? location.origin : undefined
+        },
+        events: {
+          onReady: () => {
+            clearTimeout(timeout);
+            try { yt.setVolume(Math.round(volume * 100)); } catch { /* non pronto */ }
+            ok();
+            resolve();
+          },
+          onStateChange: onYouTubeState,
+          onError: (e) => onYouTubeError(e)
+        }
+      });
+    });
+    ytReadyPromise.catch(reject);
+  });
+}
+
+async function ensureYouTube(videoId, { autoplay = true, startAt = 0 } = {}) {
+  await loadYouTubeApi();
+  if (!yt) await createYouTubePlayer(videoId);
+  await ytReadyPromise;
+  const cambia = ytCurrent !== videoId;
+  if (cambia) {
+    ytCurrent = videoId;
+    yt.loadVideoById({ videoId, startSeconds: Math.max(0, Number(startAt) || 0) });
+  } else if (startAt > 0) {
+    yt.seekTo(startAt, true);
+  }
+  try { yt.setVolume(Math.round(volume * 100)); } catch { /* ignora */ }
+  if (autoplay) yt.playVideo();
+  else { yt.pauseVideo(); setPlaying(false); }
+  return yt;
+}
+
+function onYouTubeState(e) {
+  if (Q.source !== "youtube") return;
+  const S = window.YT?.PlayerState || {};
+  if (e.data === S.PLAYING) { Q.restoring = false; setPlaying(true); startClock(); }
+  else if (e.data === S.PAUSED) { setPlaying(false); stopClock(); saveNow(); }
+  else if (e.data === S.ENDED) { stopClock(); ended(); }
+  else if (e.data === S.BUFFERING) paintProgress();
+}
+
+function onYouTubeError(e) {
+  if (Q.source !== "youtube") return;
+  // Un errore del video precedente non deve fermare quello appena caricato.
+  try {
+    const attuale = state.current?.[B.youtube];
+    const caricato = yt?.getVideoData?.()?.video_id;
+    if (attuale && caricato && caricato !== attuale) return;
+  } catch { /* player non pronto */ }
+  const codici = { 2: "link non valido", 5: "video non riproducibile in questo player", 100: "video non trovato", 101: "video non incorporabile", 150: "video non incorporabile" };
+  const motivo = codici[e.data] || "errore " + e.data;
+  const b = state.current, src = b && safeUrl(b[B.file]);
+  if (src) {
+    playerError("YouTube: " + motivo + ". Provo il file audio.");
+    fallbackFromYouTube();
+  } else {
+    playerError("YouTube: " + motivo + ". Apri il brano su YouTube per ascoltarlo.");
+    blockYouTube();
+  }
+}
+
+function fallbackFromYouTube() {
+  const b = state.current; if (!b) return;
+  stopClock();
+  $("#ytBlocked").hidden = true;
+  const src = safeUrl(b[B.file]);
+  if (src) {
+    Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
+    audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
+    paintTrack();
+  } else {
+    dock.hidden = true; useSimulation();
+  }
+}
+
+/** Il video rifiuta l'incorporamento e non c'è un MP3: niente finta riproduzione. */
+function blockYouTube() {
+  stopClock(); stopSim();
+  audio.pause(); audio.removeAttribute("src");
+  Q.source = "blocked";
+  dock.hidden = true; full.classList.remove("has-video");
+  setPlaying(false);
+  $("#simNote").hidden = true;
+  paintTrack();
+}
+
+/* ---------- simulazione ---------- */
+function stopClock() { clearInterval(Q.clock); Q.clock = null; }
+function startClock() {
+  stopClock();
+  Q.clock = setInterval(() => { if (Q.source === "youtube" && state.playing) paintProgress(); }, 500);
+}
 function stopSim() { clearInterval(Q.timer); Q.timer = null; }
 function runSim() {
   stopSim();
@@ -26,16 +157,23 @@ function runSim() {
   }, 250);
 }
 function useSimulation() {
-  audio.removeAttribute("src"); Q.simulated = true; $("#simNote").hidden = false;
-  setPlaying(true); runSim();
+  stopClock(); audio.removeAttribute("src"); Q.source = "sim";
+  dock.hidden = true; full.classList.remove("has-video");
+  $("#simNote").hidden = false; $("#ytBlocked").hidden = true;
+  setPlaying(true); runSim(); paintTrack();
 }
 
+/* ---------- coda ---------- */
 const shuffled = (l, cur) => {
   const r = l.filter(x => x !== cur);
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
   return cur ? [cur, ...r] : r;
 };
-/** Avvia una coda: i brani senza file audio vengono saltati. Restituisce false se non c'è nulla da riprodurre. */
+
+/** true se il brano passato è quello attualmente selezionato */
+export const isCurrent = (b) => !!state.current && !!b && String(state.current[B.id]) === String(b[B.id]);
+
+/** Avvia una coda: i brani non riproducibili vengono saltati. */
 export function playList(list, i) {
   const cur = list[i], l = list.filter(hasAudio); if (!l.length) return false;
   const c = l.includes(cur) ? cur : l[0];
@@ -48,40 +186,131 @@ export function toggleShuffle() {
   Q.list = state.shuffle ? shuffled(Q.orig, cur) : Q.orig.slice(); Q.index = Q.list.indexOf(cur); emit();
 }
 export function toggleRepeat() { state.repeat = state.repeat === "off" ? "all" : state.repeat === "all" ? "one" : "off"; emit(); }
-function start() {
+
+function start({ autoplay = true, startAt = 0 } = {}) {
   const b = Q.list[Q.index]; if (!b) return;
-  stopSim(); Q.restoring = false; state.current = b; Q.simulated = false; Q.simTime = 0;
-  Q.simDur = Number(b[B.durata]) || CONFIG.durataPredefinita;
-  $("#simNote").hidden = true;
+  if (state.current && Q.source !== "none" && Q.source !== "sim") saveNow();
+  stopSim(); stopClock();
+  Q.restoring = false; Q.pendingRestore = null;
+  state.current = b; Q.simTime = 0; Q.simDur = Number(b[B.durata]) || CONFIG.durataPredefinita;
+  $("#simNote").hidden = true; $("#ytBlocked").hidden = true;
   const src = safeUrl(b[B.file]);
-  if (src) { audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation); }
-  else useSimulation();
+  const video = b[B.youtube];
+  const req = ++ytRequest;
+
+  audio.pause();
+  if (!video && yt) { try { yt.pauseVideo(); } catch { /* non pronto */ } }
+  setPlaying(false);
   paintTrack(); emit();
+
+  if (video) {
+    Q.source = "youtube"; audio.removeAttribute("src");
+    dock.hidden = false;
+    paintTrack();
+    // il player deve essere visibile quando parte (policy dei browser)
+    ensureYouTube(video, { autoplay, startAt }).then(() => {
+      if (req !== ytRequest) return;
+      paintTrack();
+      if (!autoplay) { setPlaying(false); paintProgress(); }
+    }).catch((err) => {
+      if (req !== ytRequest) return;
+      Q.source = "none";
+      playerError("Video YouTube non disponibile: " + (err?.message || err));
+      if (src) {
+        Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
+        audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
+        paintTrack();
+      } else {
+        useSimulation();
+      }
+    });
+  } else if (src) {
+    Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
+    audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
+    paintTrack();
+  } else {
+    Q.source = "none"; useSimulation();
+  }
 }
+
 export function toggle() {
   if (!state.current) return;
-  if (Q.simulated) { if (state.playing) { stopSim(); setPlaying(false); } else { setPlaying(true); runSim(); } return; }
-  if (audio.paused) audio.play().then(() => setPlaying(true)).catch(useSimulation);
-  else { audio.pause(); setPlaying(false); }
+  if (Q.source === "blocked") { start(); return; }   // riprova il video
+  if (Q.pendingRestore != null) {
+    const t = Q.pendingRestore; Q.pendingRestore = null;
+    start({ autoplay: true, startAt: t }); return;
+  }
+  if (Q.source === "youtube") {
+    if (!yt) return;
+    if (state.playing) yt.pauseVideo();
+    else { yt.playVideo(); startClock(); }
+    return;
+  }
+  if (Q.source === "sim") {
+    if (state.playing) { stopSim(); setPlaying(false); }
+    else { setPlaying(true); runSim(); }
+    return;
+  }
+  if (Q.source === "audio" || (!Q.source && state.current)) {
+    if (audio.paused) audio.play().then(() => setPlaying(true)).catch(useSimulation);
+    else { audio.pause(); setPlaying(false); }
+  }
 }
+
 export function next() { if (!Q.list.length) return; Q.index = (Q.index + 1) % Q.list.length; start(); }
 export function prev() {
   if (time() > 3) return seek(0);
   if (!Q.list.length) return; Q.index = (Q.index - 1 + Q.list.length) % Q.list.length; start();
 }
 function ended() {
-  stopSim();
-  if (state.repeat === "one") { seek(0); if (Q.simulated) runSim(); else audio.play().catch(() => {}); return; }
-  if (Q.index < Q.list.length - 1 || state.repeat === "all") next(); else { setPlaying(false); Q.simTime = 0; if (!Q.simulated) audio.currentTime = 0; paintProgress(); }
+  stopSim(); stopClock();
+  if (state.repeat === "one") {
+    if (Q.source === "youtube" && yt) { yt.seekTo(0, true); yt.playVideo(); }
+    else if (Q.source === "sim") { Q.simTime = 0; runSim(); }
+    else { seek(0); audio.play().catch(() => {}); }
+    return;
+  }
+  if (Q.index < Q.list.length - 1 || state.repeat === "all") next();
+  else {
+    setPlaying(false); Q.simTime = 0;
+    if (Q.source === "youtube" && yt) yt.seekTo(0, true);
+    else if (Q.source === "audio") audio.currentTime = 0;
+    paintProgress();
+  }
 }
-function seek(t) { if (Q.simulated) Q.simTime = Math.min(t, Q.simDur); else audio.currentTime = t; paintProgress(); }
-function setPlaying(v) { state.playing = v; paintState(); emit(); }
-export const isCurrent = (b) => state.current && String(state.current[B.id]) === String(b[B.id]);
+function seek(t) {
+  if (Q.pendingRestore != null) { Q.pendingRestore = Math.max(0, t); paintProgress(); return; }
+  if (Q.source === "youtube" && yt) yt.seekTo(Math.max(0, t), true);
+  else if (Q.source === "sim") Q.simTime = Math.min(t, Q.simDur);
+  else if (Q.source === "audio") audio.currentTime = Math.max(0, t);
+  paintProgress();
+}
+function setPlaying(v) {
+  state.playing = v; paintState(); emit();
+  if (navigator.mediaSession) navigator.mediaSession.playbackState = v ? "playing" : "paused";
+}
 
 /* ---------- aspetto ---------- */
 const setRange = (el, p) => { el.value = Math.round(p * 1000); el.style.setProperty("--p", (p * 100) + "%"); };
+const time = () => {
+  if (Q.pendingRestore != null) return Q.pendingRestore;
+  if (Q.source === "youtube" && yt) { try { return yt.getCurrentTime() || 0; } catch { return 0; } }
+  if (Q.source === "sim") return Q.simTime;
+  if (Q.source === "audio") return audio.currentTime || 0;
+  return 0;
+};
+const dur = () => {
+  if (Q.source === "youtube" && yt) { try { const d = yt.getDuration(); if (isFinite(d) && d > 0) return d; } catch { /* non pronto */ } }
+  if (Q.source === "sim") return Q.simDur;
+  if (Q.source === "audio" && isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+  return Number(state.current?.[B.durata]) || CONFIG.durataPredefinita;
+};
 function paintProgress() {
   const d = dur() || 1, t = time(), p = Math.min(1, t / d);
+  if (Q.source === "youtube" && state.current && d > 2) {
+    const b = state.current;
+    if (Math.abs(Number(b[B.durata]) - d) > 1) setDurata(b[B.id], d);
+  }
   setRange($("#barSeek"), p); setRange($("#fullSeek"), p);
   $("#barCur").textContent = fmt(t); $("#barDur").textContent = fmt(d);
   $("#fullCur").textContent = fmt(t); $("#fullLeft").textContent = "-" + fmt(Math.max(0, d - t));
@@ -103,7 +332,19 @@ export function paintTrack() {
   $("#barTitle").textContent = b[B.titolo]; $("#barArtist").textContent = a ? a[A.nome] : "";
   $("#fullTitle").textContent = b[B.titolo];
   const fa = $("#fullArtist"); fa.textContent = a ? a[A.nome] : "Artista sconosciuto"; fa.href = a ? "#/artista/" + encodeURIComponent(a[A.id]) : "#/";
-  $("#fullFrom").textContent = "In riproduzione";
+  const daDove = { youtube: "Video · YouTube", audio: "File audio", sim: "Riproduzione simulata", blocked: "Video non incorporabile" };
+  $("#fullFrom").textContent = daDove[Q.source] || (hasVideo(b) ? "Video · YouTube" : "In riproduzione");
+  const videoOn = hasVideo(b) && Q.source === "youtube";
+  dock.hidden = !videoOn;
+  full.classList.toggle("has-video", videoOn);
+  const openYt = $("#fullOpenYT"), barYT = $("#barYT");
+  for (const el of [openYt, barYT]) {
+    el.hidden = !hasVideo(b);
+    if (hasVideo(b)) el.href = youtubeUrl(b);
+  }
+  openYt.innerHTML = icon("external") + "<span>Apri su YouTube</span>";
+  $("#ytBlocked").hidden = Q.source !== "blocked";
+  full.classList.toggle("is-blocked", Q.source === "blocked");
   paintState(); paintProgress();
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: b[B.titolo], artist: a ? a[A.nome] : "", album: "JusTunes" });
@@ -113,29 +354,35 @@ export function paintTrack() {
   }
 }
 
-/* ---------- ripresa: riparte dal punto in cui avevi lasciato ---------- */
+/* ---------- ripresa ---------- */
 function saveNow() {
-  if (!state.current || Q.simulated || Q.restoring) return;
-  saveResume(state.current[B.id], audio.ended ? 0 : audio.currentTime || 0);
+  if (!state.current || Q.source === "sim" || Q.pendingRestore != null) return;
+  const t = Q.source === "youtube" ? time() : (audio.ended ? 0 : audio.currentTime || 0);
+  saveResume(state.current[B.id], t);
 }
-/** Ripristina l'ultimo brano (in pausa, al secondo salvato). Il browser non permette di avviare l'audio da solo. */
+/** Ripristina l'ultimo brano in pausa; parte al primo tocco su play. */
 export function restoreLast() {
   const r = loadResume(), b = r && branoById(r.id); if (!b || !hasAudio(b)) return;
   Q.orig = DB.brani.filter(hasAudio); Q.list = Q.orig.slice(); Q.index = Q.list.indexOf(b);
-  state.current = b; Q.simulated = false; Q.simTime = 0; Q.simDur = Number(b[B.durata]) || CONFIG.durataPredefinita; Q.restoring = true;
-  audio.preload = "metadata"; audio.src = safeUrl(b[B.file]);
-  audio.addEventListener("loadedmetadata", () => { if (!Q.restoring) return; Q.restoring = false; try { audio.currentTime = Math.min(r.t, Math.max(0, (audio.duration || r.t) - 1)); } catch { /* ignora */ } paintProgress(); }, { once: true });
-  paintTrack(); setPlaying(false);
+  if (Q.index < 0) return;
+  Q.source = "none"; Q.pendingRestore = Math.max(0, Number(r.t) || 0);
+  state.current = b; paintTrack(); setPlaying(false);
 }
 
-export function openFull() { if (!state.current) return; full.hidden = false; full.classList.remove("closing"); $("#fullClose").focus(); }
-export function closeFull() { full.hidden = true; }
+export function openFull() {
+  if (!state.current) return;
+  full.hidden = false; full.classList.remove("closing");
+  document.body.classList.add("full-open");
+  $("#fullClose").focus();
+}
+export function closeFull() { full.hidden = true; document.body.classList.remove("full-open"); }
 
 export function initPlayer() {
   $("#barPrev").innerHTML = icon("prev"); $("#barNext").innerHTML = icon("next");
   $("#fullPrev").innerHTML = icon("prev"); $("#fullNext").innerHTML = icon("next");
   $("#barPlay").innerHTML = icon("play"); $("#fullPlay").innerHTML = icon("play");
   $("#fullClose").innerHTML = icon("down"); $("#volIcon").innerHTML = icon("vol");
+  $("#barYT").innerHTML = icon("external");
 
   for (const id of ["barPlay", "fullPlay"]) $("#" + id).addEventListener("click", toggle);
   for (const id of ["barNext", "fullNext"]) $("#" + id).addEventListener("click", next);
@@ -144,11 +391,16 @@ export function initPlayer() {
   $("#fullClose").addEventListener("click", closeFull);
   $("#fullArtist").addEventListener("click", closeFull);
   for (const id of ["barSeek", "fullSeek"]) $("#" + id).addEventListener("input", (e) => seek(Number(e.target.value) / 1000 * (dur() || 0)));
-  $("#vol").addEventListener("input", (e) => { audio.volume = Number(e.target.value); e.target.style.setProperty("--p", e.target.value * 100 + "%"); });
-  audio.volume = 0.8; $("#vol").style.setProperty("--p", "80%");
+  $("#vol").addEventListener("input", (e) => {
+    volume = Number(e.target.value);
+    audio.volume = volume;
+    if (yt) { try { yt.setVolume(Math.round(volume * 100)); } catch { /* non pronto */ } }
+    e.target.style.setProperty("--p", volume * 100 + "%");
+  });
+  audio.volume = volume; $("#vol").style.setProperty("--p", volume * 100 + "%");
 
   audio.addEventListener("timeupdate", () => {
-    if (Q.simulated) return;
+    if (Q.source !== "audio") return;
     paintProgress();
     if (Date.now() - Q.lastSave > 2000) { Q.lastSave = Date.now(); saveNow(); }
   });
@@ -157,11 +409,12 @@ export function initPlayer() {
   document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
   audio.addEventListener("loadedmetadata", paintProgress);
   audio.addEventListener("ended", ended);
-  audio.addEventListener("play", () => { if (!Q.simulated) setPlaying(true); });
-  audio.addEventListener("pause", () => { if (!Q.simulated && !audio.ended) setPlaying(false); });
+  audio.addEventListener("play", () => { if (Q.source === "audio") setPlaying(true); });
+  audio.addEventListener("pause", () => { if (Q.source === "audio" && !audio.ended) setPlaying(false); });
   audio.addEventListener("error", () => {
-    if (Q.restoring) { Q.restoring = false; state.current = null; audio.removeAttribute("src"); bar.hidden = true; emit(); return; }
-    if (audio.getAttribute("src")) useSimulation();
+    if (Q.source !== "audio") return;
+    playerError("File audio non disponibile: uso la simulazione.");
+    useSimulation();
   });
 
   document.addEventListener("keydown", (e) => {

@@ -1,4 +1,4 @@
-/* Avvio dell'app: routing, eventi globali, PWA */
+/* Avvio dell'app: autenticazione, routing, eventi globali, PWA */
 import { B } from "./config.js";
 import { $, $$ } from "./utils.js";
 import { icon } from "./icons.js";
@@ -7,10 +7,14 @@ import { DB, hasAudio, loadData, fillDurations, branoById, braniDi, braniPlaylis
 import * as V from "./views.js";
 import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle } from "./player.js";
 import { resolveCovers } from "./covers.js";
-import { toggleFav, isFav, favIds } from "./store.js";
+import { toggleFav, isFav, favIds, loadPreferiti } from "./store.js";
+import { initAuth, onLogout } from "./auth.js";
+import { initAuthUI, setUserUI, showAuth, hideAuth, hideBoot, showBootError } from "./auth-ui.js";
+import { initAddTrack } from "./add-track.js";
 
 const view = $("#view");
 const main = $("#main");
+let avviata = false;
 
 /* ---------- routing ---------- */
 function route() {
@@ -18,7 +22,7 @@ function route() {
   const val = arg ? decodeURIComponent(arg) : "";
   const name = page || "home";
   const map = { home: () => V.home(), artisti: () => V.artisti(), artista: () => V.artista(val), playlist: () => V.playlist(val),
-    cerca: () => V.cerca(val), preferiti: () => V.preferiti(), libreria: () => V.libreria() };
+    cerca: () => V.cerca(val), preferiti: () => V.preferiti(), libreria: () => V.libreria(), aggiungi: () => V.aggiungi() };
   view.innerHTML = (map[name] || map.home)();
   const nav = name === "artista" || name === "artisti" ? "libreria" : name === "playlist" ? "libreria" : name;
   $$("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === nav));
@@ -65,9 +69,9 @@ function contextList(ctx) {
 let tt;
 function toast(msg) {
   let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-  el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 3200);
+  el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 3800);
 }
-const NOAUDIO = "Audio non presente: metti il file MP3 in audio/ e scrivine il percorso in data/brani.json.";
+const NOAUDIO = "Brano non riproducibile: manca il video YouTube e non c'è un file audio.";
 
 /* ---------- eventi ---------- */
 document.addEventListener("click", (e) => {
@@ -104,6 +108,7 @@ main.addEventListener("scroll", () => $("#mainHead").classList.toggle("scrolled"
 
 $("#btnBack").addEventListener("click", () => history.back());
 $("#btnFwd").addEventListener("click", () => history.forward());
+$("#btnAdd").addEventListener("click", () => { location.hash = "#/aggiungi"; });
 
 /* ricerca: invio = vai ai risultati; mentre scrivi aggiorna la pagina senza riempire la cronologia */
 const input = $("#searchInput");
@@ -125,7 +130,7 @@ window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); defe
 $("#installBtn").addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("#installBtn").hidden = true; });
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
-/* ---------- avvio ---------- */
+/* ---------- accesso e avvio ---------- */
 function paintIcons() {
   $("#navHome").innerHTML = icon("home") + "<span>Home</span>";
   $("#navSearch").innerHTML = icon("search") + "<span>Cerca</span>";
@@ -138,6 +143,7 @@ function paintIcons() {
   $("#tabSearch").innerHTML = icon("search") + "Cerca";
   $("#tabLib").innerHTML = icon("library") + "Libreria";
 }
+
 /* aggiorna le copertine man mano che vengono trovate (senza perdere la posizione di scorrimento) */
 let tc;
 function refreshCovers() {
@@ -150,6 +156,41 @@ function refreshCovers() {
   }, 400);
 }
 function startCovers() { resolveCovers(DB.brani, refreshCovers).catch(() => {}); }
-paintIcons(); initPlayer();
-loadData().then(() => { refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); route(); fillDurations(); startCovers(); restoreLast(); })
-  .catch(() => { view.innerHTML = `<div class="empty">Impossibile caricare i dati. Avvia l'app da un server (es. GitHub Pages) e non aprendo il file direttamente.</div>`; });
+
+async function startApp(profile) {
+  if (avviata) return;
+  setUserUI(profile);
+  await Promise.all([loadData(), loadPreferiti()]);
+  avviata = true;
+  hideAuth(); hideBoot();
+  refreshSide(); $("#rightPanel").innerHTML = V.rightPanel();
+  route(); fillDurations(); startCovers(); restoreLast();
+}
+
+async function dopoLogin(profile) {
+  try { await startApp(profile); }
+  catch (ex) {
+    console.error(ex);
+    showAuth("Accesso riuscito, ma i dati non si caricano: " + (ex?.message || "errore di rete"));
+  }
+}
+
+async function boot() {
+  paintIcons(); initPlayer(); initAddTrack();
+  initAuthUI({ onAuthenticated: dopoLogin });
+  onLogout(() => location.reload());
+  document.addEventListener("player:error", (e) => toast(e.detail));
+  document.addEventListener("favorites:error", () => { paintFavs(); toast("Preferito non salvato: controlla la connessione a Supabase."); });
+  document.addEventListener("catalog:updated", () => { refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); });
+
+  try {
+    const profile = await initAuth();
+    if (profile) await startApp(profile);
+    else { hideBoot(); showAuth(); }
+  } catch (ex) {
+    console.error(ex);
+    showBootError(ex?.message || "Impossibile avviare JusTunes.");
+  }
+}
+
+boot();

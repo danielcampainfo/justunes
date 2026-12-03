@@ -1,12 +1,19 @@
-/* Service worker JusTunes: l'app funziona offline dopo la prima visita.
- * Rete prima, cache come riserva. L'audio (richieste "range") passa sempre dalla rete. */
-const VERSION = "justunes-v5";
+/* Service worker JusTunes: interfaccia e catalogo restano disponibili offline.
+ * Rete prima, cache come riserva. L'audio e i video (richieste "range"/cross-origin)
+ * passano sempre dalla rete: per ascoltare serve una connessione. */
+const VERSION = "justunes-v7";
 const SHELL = ["./", "index.html", "manifest.json",
-  "css/base.css", "css/layout.css", "css/components.css", "css/player.css", "css/buttons.css", "css/responsive.css",
+  "css/base.css", "css/layout.css", "css/components.css", "css/player.css", "css/buttons.css",
+  "css/responsive.css", "css/auth.css", "css/forms.css",
   "js/main.js", "js/config.js", "js/utils.js", "js/icons.js", "js/state.js", "js/data.js",
   "js/components.js", "js/views.js", "js/player.js", "js/covers.js", "js/store.js",
-  "data/artisti.json", "data/brani.json", "data/playlist.json",
-  "img/icon-192.png", "img/icon-512.png"];
+  "js/supabase.js", "js/auth.js", "js/auth-ui.js", "js/add-track.js", "js/vendor/supabase.min.js",
+  "data/artisti.json", "data/artisti_solisti.json", "data/artisti_gruppi.json",
+  "data/generi.json", "data/etichette.json", "data/album.json", "data/brani.json",
+  "data/featuring.json", "data/contratti.json", "data/piani.json", "data/utenti.json",
+  "data/dispositivi.json", "data/playlist.json", "data/playlist_brani.json",
+  "data/preferiti.json", "data/segue.json", "data/ascolti.json", "data/recensioni.json",
+  "img/icon-192.png", "img/icon-512.png", "img/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

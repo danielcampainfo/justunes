@@ -3,8 +3,9 @@ import { A, B, P } from "./config.js";
 import { esc } from "./utils.js";
 import { icon } from "./icons.js";
 import { state } from "./state.js";
-import { DB, artistaById, artistaDi, braniDi, braniPlaylist, playlistById, generi } from "./data.js";
+import { DB, artistaById, artistaDi, braniDi, braniPlaylist, playlistById, generi, generiDb, genereNome, hasVideo, youtubeUrl } from "./data.js";
 import { favIds } from "./store.js";
+import { currentProfile } from "./auth.js";
 import { cover, favBtn, trackList, artistCard, playlistCard, trackCard, tile, libRow } from "./components.js";
 
 const enc = encodeURIComponent;
@@ -13,7 +14,8 @@ const same = (a, b) => String(a) === String(b);
 
 export function home() {
   const tiles = [...DB.playlist.map(p => tile(p, "playlist")), ...DB.brani.map(b => tile(b, "brano"))].slice(0, 6);
-  return `<h1 class="greeting">${saluto()}</h1>
+  const nome = currentProfile()?.nome;
+  return `<h1 class="greeting">${saluto()}${nome ? ", " + esc(nome) : ""}</h1>
     <div class="tiles">${tiles.join("")}</div>
     <section class="section"><div class="section-head"><h2>Playlist per te</h2><a href="#/playlist">Mostra tutto</a></div>
       <div class="cards">${DB.playlist.map(playlistCard).join("")}</div></section>
@@ -53,7 +55,7 @@ const matches = (q, ...vals) => vals.some(v => String(v ?? "").toLowerCase().inc
 export function cercaRisultati(q) {
   q = q.toLowerCase();
   return {
-    brani: DB.brani.filter(b => matches(q, b[B.titolo], b[B.genere], (artistaDi(b) || {})[A.nome])),
+    brani: DB.brani.filter(b => matches(q, b[B.titolo], genereNome(b[B.genere]), (artistaDi(b) || {})[A.nome])),
     artisti: DB.artisti.filter(a => matches(q, a[A.nome], a[A.paese])),
     playlist: DB.playlist.filter(p => matches(q, p[P.nome], p[P.descrizione]))
   };
@@ -113,9 +115,48 @@ export function rightPanel() {
       <button class="mp3-btn key main" data-act="toggle" aria-label="Riproduci / Pausa">${icon(state.playing ? "pause" : "play")}</button>
       <button class="mp3-btn" data-act="next" aria-label="Successivo">${icon("next")}</button>
       <button class="mp3-btn small${on(state.shuffle)}" data-act="shuffle" aria-label="Casuale">${icon("shuffle")}</button>
-    </div></div>`;
+    </div></div>
+    ${b && hasVideo(b) ? `<a class="rp-open" href="${esc(youtubeUrl(b))}" target="_blank" rel="noopener">${icon("external")} Apri su YouTube</a>` : ""}`;
   const about = a ? `<div class="rp-about">${cover(a, "artista", "rp-about-img")}
       <div class="rp-about-body"><div class="rp-label">Informazioni sull'artista</div><h4>${esc(a[A.nome])}</h4>
       <p>${esc(a[A.bio] || "")}</p><p>${braniDi(a).length} brani${a[A.paese] ? " · " + esc(a[A.paese]) : ""}</p></div></div>` : "";
   return player + about;
+}
+
+/* Aggiunta di un brano dal link YouTube */
+export function aggiungi() {
+  const gen = generiDb();
+  const artistiOrdinati = [...DB.artisti].sort((a, b) => String(a[A.nome]).localeCompare(String(b[A.nome]), "it"));
+  return `<div class="form-page">
+    <p class="eyebrow">Catalogo</p>
+    <h1 class="greeting">Aggiungi un brano</h1>
+    <p class="page-lead">Incolla il link di un video YouTube: titolo e copertina vengono compilati automaticamente. Il brano entra nel catalogo condiviso e sarà subito disponibile per tutti.</p>
+    <form class="panel form-panel" id="addTrackForm" novalidate>
+      <label class="field field-wide"><span>Link del video YouTube</span>
+        <div class="input-row">
+          <input id="ytUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" required>
+          <button class="btn-small" id="ytFetch" type="button">Compila</button>
+        </div>
+      </label>
+      <div class="yt-preview" id="ytPreview" hidden>
+        <img id="ytThumb" alt="Anteprima del video" loading="lazy">
+        <div><strong id="ytPreviewTitle"></strong><small id="ytPreviewChannel"></small></div>
+      </div>
+      <div class="form-grid">
+        <label class="field"><span>Titolo *</span><input id="ytTitle" type="text" placeholder="Titolo del brano" required></label>
+        <label class="field"><span>Artista</span><input id="ytArtist" type="text" list="ytArtisti" placeholder="Cerca o scrivi un nuovo artista" autocomplete="off"></label>
+        <label class="field"><span>Genere</span><select id="ytGenre"><option value="">— Scegli —</option>${gen.map(g => `<option value="${esc(g.id)}">${esc(g.nome)}</option>`).join("")}</select></label>
+        <label class="field"><span>Anno</span><input id="ytYear" type="number" min="1900" max="2100" placeholder="Es. 2024"></label>
+      </div>
+      <datalist id="ytArtisti">${artistiOrdinati.map(a => `<option value="${esc(a[A.nome])}"></option>`).join("")}</datalist>
+      <p class="form-help">Se l'artista non esiste viene creato automaticamente. La durata viene letta dal player al primo ascolto.</p>
+      <p class="form-error" id="addError" role="alert" hidden></p>
+      <p class="form-ok" id="addOk" role="status" hidden></p>
+      <div class="form-actions">
+        <button class="btn-primary" id="addSubmit" type="submit">Salva nel catalogo</button>
+        <a class="btn-ghost" id="ytSearchLink" href="https://www.youtube.com/results?search_query=" target="_blank" rel="noopener">Cerca su YouTube ${icon("external")}</a>
+      </div>
+      <p class="form-help">Suggerimento: usa un video che consente l'incorporamento. Se non parte, il brano resta nel catalogo e puoi aprirlo su YouTube da Brave.</p>
+    </form>
+  </div>`;
 }
