@@ -13,7 +13,7 @@
  * RLS nel file schema.sql. Non mettere mai qui la service_role key.
  * Se lasci i segnaposto l'app parte in MODALITÀ DEMO locale.
  * ------------------------------------------------------------------ */
-export const SUPABASE_URL = "https://IL-TUO-PROGETTO.supabase.co";
+export const SUPABASE_URL = "https://xxsxgzqarvbpnrorqvcz.supabase.co";
 export const SUPABASE_ANON_KEY = "INCOLLA_QUI_LA_ANON_PUBLIC_KEY";
 
 export const supabaseConfigurato = Boolean(

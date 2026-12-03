@@ -38,6 +38,8 @@ Esegui i file in quest'ordine:
 
 Lo script è pensato per un progetto nuovo. Se lo riesegui su un progetto già popolato, le righe esistenti non vengono duplicate (`on conflict do nothing`).
 
+> **Se compare l'errore** `column "id" referenced in foreign key constraint does not exist`, nel progetto Supabase sono rimaste tabelle create a metà da un tentativo precedente. Esegui `supabase/installa-da-zero.sql`: elimina solo le tabelle JusTunes e reinstalla schema e catalogo da zero (gli account di `auth.users` non vengono toccati).
+
 ### 3. Copia le chiavi API
 
 In Supabase: **Project Settings → API**.
