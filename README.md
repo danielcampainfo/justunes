@@ -4,13 +4,15 @@ Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su 
 
 > La musica arriva dai video YouTube. Per evitare la pubblicità apri JusTunes in **Brave** (o installa la PWA da Brave) e lascia attivi gli Shields.
 
-**Demo online:** <https://danielcampainfo.github.io/justunes/> — parte in modalità demo finché non colleghi il tuo progetto Supabase.
+**Demo online:** <https://danielcampainfo.github.io/justunes/> — già collegata al database Supabase; registrati per creare il tuo account.
+
+> **Stato di questa copia:** è collegata al progetto Supabase `JusTunes`. Registrazione, login, preferiti e catalogo usano il database reale. La modalità demo si attiva solo se le chiavi in `js/config.js` vengono rimosse.
 
 ---
 
-## Avvio rapido (modalità demo, senza configurazione)
+## Avvio rapido
 
-Il progetto funziona subito, anche senza Supabase: al primo avvio puoi creare un account locale di prova e il catalogo viene letto dai JSON in `data/`.
+Con le chiavi Supabase già presenti in `js/config.js`, l'app usa il database reale. Se le rimuovi, funziona lo stesso in modalità demo: al primo avvio puoi creare un account locale di prova e il catalogo viene letto dai JSON in `data/`.
 
 Serve un piccolo server perché i browser bloccano `fetch` da `file://`:
 
