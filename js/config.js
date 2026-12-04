@@ -14,7 +14,7 @@
  * Se lasci i segnaposto l'app parte in MODALITÀ DEMO locale.
  * ------------------------------------------------------------------ */
 export const SUPABASE_URL = "https://xxsxgzqarvbpnrorqvcz.supabase.co";
-export const SUPABASE_ANON_KEY = "INCOLLA_QUI_LA_ANON_PUBLIC_KEY";
+export const SUPABASE_ANON_KEY = "sb_publishable_MvU92DlHV675VWBL1dqbiw_tZQQYSbT";
 
 export const supabaseConfigurato = Boolean(
   /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim()) &&
