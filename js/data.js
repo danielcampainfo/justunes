@@ -137,7 +137,7 @@ export const audiusStreamUrl = (id) => {
   const v = String(id || "").trim();
   return v ? `https://api.audius.co/v1/tracks/${encodeURIComponent(v)}/stream?app_name=JusTunes` : "";
 };
-/** Priorità: MP3 locale, poi Audius, poi video YouTube. */
+/** Priorità: MP3 locale, poi Audius, poi YouTube in solo audio. */
 export const sourceType = (b) => {
   if (safeUrl(b?.[B.file])) return "file";
   if (b?.[B.audius]) return "audius";
@@ -150,7 +150,7 @@ export const audioSrc = (b) => {
 };
 export const isAdFree = (b) => ["file", "audius"].includes(sourceType(b));
 
-/** true se il brano può essere riprodotto (MP3, Audius o video YouTube) */
+/** true se il brano può essere riprodotto (MP3, Audius o YouTube in solo audio) */
 export const hasAudio = (b) => sourceType(b) !== "none";
 export const hasVideo = (b) => !!b?.[B.youtube];
 export const youtubeUrl = (b) => b?.[B.youtube] ? "https://www.youtube.com/watch?v=" + encodeURIComponent(b[B.youtube]) : "";

@@ -46,7 +46,7 @@ export function sourceTag(b) {
   const t = sourceType(b);
   if (t === "file") return `<em class="tag-src adfree" title="File audio locale: nessun annuncio">MP3 · senza pub.</em>`;
   if (t === "audius") return `<em class="tag-src adfree" title="Stream Audius: nessun annuncio">Audius · senza pub.</em>`;
-  if (t === "youtube") return `<em class="tag-src yt" title="Video YouTube: possono comparire annunci">YouTube</em>`;
+  if (t === "youtube") return `<em class="tag-src yt" title="YouTube in solo audio: possono comparire annunci">YouTube</em>`;
   return `<em class="tag-off">audio mancante</em>`;
 }
 

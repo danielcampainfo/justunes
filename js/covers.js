@@ -25,9 +25,9 @@ function persist(id, url) {
   } catch { /* ignora */ }
 }
 
-/** Miniatura ufficiale del video YouTube (sempre disponibile per i video pubblici) */
+/** Miniatura ufficiale del video YouTube (16:9, senza le bande nere di hqdefault) */
 export const youtubeCover = (b) => b[B.youtube]
-  ? `https://i.ytimg.com/vi/${encodeURIComponent(b[B.youtube])}/hqdefault.jpg`
+  ? `https://i.ytimg.com/vi/${encodeURIComponent(b[B.youtube])}/mqdefault.jpg`
   : "";
 
 /** URL della copertina attualmente disponibile per un brano ("" se non c'è) */

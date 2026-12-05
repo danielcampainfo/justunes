@@ -1,5 +1,6 @@
-/* Riproduzione: file audio locale, poi Audius, poi video YouTube.
- * Un solo player YouTube vive in #ytPlayer (mini finestra / schermata brano). */
+/* Riproduzione: file audio locale, poi Audius, poi YouTube in solo audio.
+ * Il player YouTube vive nascosto in #ytPlayer: il video non si vede mai,
+ * nella schermata brano gira il vinile con la copertina. */
 import { A, B, CONFIG } from "./config.js";
 import { $, fmt } from "./utils.js";
 import { icon } from "./icons.js";
@@ -60,6 +61,11 @@ function createYouTubePlayer(videoId) {
           onReady: () => {
             clearTimeout(timeout);
             try { yt.setVolume(Math.round(volume * 100)); } catch { /* non pronto */ }
+            try {
+              const frame = yt.getIframe();
+              frame.tabIndex = -1;                       // il player è nascosto: niente focus da tastiera
+              frame.setAttribute("aria-hidden", "true");
+            } catch { /* iframe non disponibile */ }
             ok();
             resolve();
           },
@@ -131,7 +137,8 @@ function avviaAudio(b, provider, src, { autoplay = true, req = ytRequest } = {})
   if (!src) { useSimulation(); return; }
   Q.tried[provider] = true;
   Q.source = "audio"; Q.provider = provider;
-  dock.hidden = true; full.classList.remove("has-video");
+  try { yt?.pauseVideo(); } catch { /* player non pronto */ }
+  dock.hidden = true;
   audio.src = src;
   paintTrack();
   if (!autoplay) { setPlaying(false); return; }
@@ -151,7 +158,7 @@ function erroreAudio(b, provider) {
     return;
   }
   if (b[B.youtube] && !Q.tried.youtube) {
-    playerError("Audio non disponibile: provo il video YouTube.");
+    playerError("Audio non disponibile: provo YouTube in solo audio.");
     avviaVideo(b, { req: ++ytRequest });
     return;
   }
@@ -173,7 +180,7 @@ function blockYouTube() {
   stopClock(); stopSim();
   audio.pause(); audio.removeAttribute("src");
   Q.source = "blocked";
-  dock.hidden = true; full.classList.remove("has-video");
+  dock.hidden = true;
   setPlaying(false);
   $("#simNote").hidden = true;
   paintTrack();
@@ -196,7 +203,7 @@ function runSim() {
 }
 function useSimulation() {
   stopClock(); audio.removeAttribute("src"); Q.source = "sim";
-  dock.hidden = true; full.classList.remove("has-video");
+  dock.hidden = true;
   $("#simNote").hidden = false; $("#ytBlocked").hidden = true;
   setPlaying(true); runSim(); paintTrack();
 }
@@ -229,7 +236,7 @@ function avviaVideo(b, { autoplay = true, startAt = 0, req = ++ytRequest } = {})
   Q.tried.youtube = true;
   Q.source = "youtube"; Q.provider = "youtube";
   audio.pause(); audio.removeAttribute("src");
-  dock.hidden = false; full.classList.add("has-video");
+  dock.hidden = false;   // iframe fuori vista: serve solo per l'audio
   paintTrack();
   ensureYouTube(b[B.youtube], { autoplay, startAt }).then(() => {
     if (req !== ytRequest) return;
@@ -238,7 +245,7 @@ function avviaVideo(b, { autoplay = true, startAt = 0, req = ++ytRequest } = {})
   }).catch((err) => {
     if (req !== ytRequest) return;
     Q.source = "none";
-    playerError("Video YouTube non disponibile: " + (err?.message || err));
+    playerError("YouTube non disponibile: " + (err?.message || err));
     const tipo = sourceType(b), src = audioSrc(b);
     if (tipo !== "youtube" && src && !Q.tried[tipo]) {
       avviaAudio(b, tipo, src, { req: ++ytRequest });
@@ -378,19 +385,17 @@ export function paintTrack() {
   $("#fullTitle").textContent = b[B.titolo];
   const fa = $("#fullArtist"); fa.textContent = a ? a[A.nome] : "Artista sconosciuto"; fa.href = a ? "#/artista/" + encodeURIComponent(a[A.id]) : "#/";
   const daDove = {
-    youtube: "Video · YouTube",
+    youtube: "YouTube · solo audio",
     audio: Q.provider === "audius" ? "Audius · senza pubblicità" : "File audio · senza pubblicità",
     sim: "Riproduzione simulata",
-    blocked: "Video non incorporabile"
+    blocked: "YouTube non disponibile"
   };
   const tipo = sourceType(b);
   $("#fullFrom").textContent = daDove[Q.source]
     || (tipo === "audius" ? "Audius · senza pubblicità"
       : tipo === "file" ? "File audio · senza pubblicità"
-      : tipo === "youtube" ? "Video · YouTube" : "In riproduzione");
-  const videoOn = hasVideo(b) && Q.source === "youtube";
-  dock.hidden = !videoOn;
-  full.classList.toggle("has-video", videoOn);
+      : tipo === "youtube" ? "YouTube · solo audio" : "In riproduzione");
+  dock.hidden = Q.source !== "youtube";
   const openYt = $("#fullOpenYT"), barYT = $("#barYT");
   for (const el of [openYt, barYT]) {
     el.hidden = !hasVideo(b);

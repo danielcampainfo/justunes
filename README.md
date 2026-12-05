@@ -4,9 +4,9 @@ Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su 
 
 1. **MP3 locali** nella cartella `audio/` — nessun annuncio;
 2. **stream Audius** — nessun annuncio;
-3. **video YouTube incorporato** — solo per i brani non disponibili altrove.
+3. **YouTube in solo audio** — solo per i brani non disponibili altrove; il video resta nascosto.
 
-La grafica riprende il progetto originale: palette vinile, sidebar, pannello artista e giradischi a tutto schermo.
+La grafica riprende il progetto originale: palette vinile, sidebar, pannello artista e giradischi a tutto schermo con la copertina del brano che gira sul disco.
 
 **Demo online:** <https://danielcampainfo.github.io/justunes/> — già collegata al database Supabase; registrati per creare il tuo account.
 
@@ -112,7 +112,7 @@ Da questo momento:
 - `audius_id`: ID della traccia Audius; lo stream è `https://api.audius.co/v1/tracks/<id>/stream?app_name=JusTunes`.
 - `youtube_id`: ID video YouTube di 11 caratteri, usato solo se non ci sono MP3 o Audius.
 - `durata_secondi`, `anno_pubblicazione`: metadati.
-- `copertina`: se vuota, l'app usa la miniatura YouTube `https://i.ytimg.com/vi/<id>/hqdefault.jpg` oppure una sfumatura generata.
+- `copertina`: se vuota, l'app usa la miniatura YouTube `https://i.ytimg.com/vi/<id>/mqdefault.jpg` (16:9, senza bande nere) oppure una sfumatura generata.
 - `creato_da`: utente che ha aggiunto il brano con il form.
 
 ### Catalogo 2026
@@ -134,9 +134,9 @@ Il player sceglie la sorgente in questo ordine:
 
 1. **MP3 locale** (`url_file_audio`) — badge `MP3 · senza pub.`;
 2. **stream Audius** (`audius_id`) — badge `Audius · senza pub.`;
-3. **video YouTube** (`youtube_id`) — badge `YouTube`.
+3. **YouTube in solo audio** (`youtube_id`) — badge `YouTube`.
 
-Se una sorgente audio fallisce, il player passa automaticamente alla successiva (MP3 → Audius → YouTube) senza simulare la riproduzione. Se il video YouTube rifiuta l'incorporamento e non esiste un'alternativa, mostra il pulsante **Apri su YouTube**.
+Se una sorgente audio fallisce, il player passa automaticamente alla successiva (MP3 → Audius → YouTube) senza simulare la riproduzione. Il player YouTube è nascosto: l'audio continua, ma sullo schermo si vede solo il vinile con la copertina. Se YouTube rifiuta la riproduzione e non esiste un'alternativa, mostra il pulsante **Apri su YouTube**.
 
 Dove trovare i brani senza pubblicità:
 
@@ -244,7 +244,7 @@ img/covers/                    copertine personalizzate
 - **Profilo e dati**: riepilogo account, statistiche, link alla Dashboard Supabase e query SQL.
 - **Libreria** (sidebar; su telefono è una tab).
 - **Aggiungi brano** da YouTube.
-- **Giradischi**: schermata a tutto schermo con vinile o video.
+- **Giradischi**: schermata a tutto schermo con il vinile e la copertina che gira.
 
 ## Deploy
 
@@ -254,7 +254,7 @@ img/covers/                    copertine personalizzate
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v9`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v10`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 
@@ -269,15 +269,15 @@ Netlify, Vercel, Cloudflare Pages o qualsiasi hosting statico: non serve un back
 | Il catalogo è fermo a 49 brani | Esegui `supabase/aggiungi-catalogo-2026.sql` (o `installa-da-zero.sql`) e ricarica |
 | «Impossibile leggere il profilo» | Trigger `handle_new_user` e tabella `utenti`; controlla i log Supabase |
 | Audius non parte | Lo stream richiede rete e un ID valido; il player passa a YouTube se disponibile |
-| «Video non incorporabile» | Il proprietario ha disabilitato l'embed: usa **Apri su YouTube** in Brave |
-| Il video non parte | Premi play (autoplay bloccato), controlla Shields di Brave, verifica la connessione |
+| «Questo brano non può essere riprodotto qui» | Il proprietario ha disabilitato la riproduzione incorporata: usa **Apri su YouTube** in Brave |
+| L'audio YouTube non parte | Premi play (autoplay bloccato), controlla Shields di Brave, verifica la connessione |
 | Login dice «conferma la tua email» | Conferma l'email oppure disattiva *Confirm email* in Supabase (solo sviluppo) |
 | Preferito non salvato | RLS `preferiti` e sessione attiva; controlla la console |
 | Il profilo non mostra i dati | Sei in modalità demo? I dati demo sono nel `localStorage`, non in Supabase |
 
 ## Note
 
-- I 20 MP3 locali e i 10 stream Audius sono senza pubblicità. Gli altri 58 brani usano il player YouTube ufficiale e possono avere annunci inseriti da YouTube.
-- L'incorporamento dei video musicali dipende dalle autorizzazioni del proprietario e dall'area geografica.
+- I 20 MP3 locali e i 10 stream Audius sono senza pubblicità. Gli altri 58 brani usano YouTube in solo audio e possono avere annunci inseriti da YouTube.
+- La riproduzione audio dei brani YouTube dipende dalle autorizzazioni del proprietario e dall'area geografica.
 - La modalità demo non è pensata per la produzione: password hashate solo localmente e dati nel `localStorage`.
 - Usa solo musica di cui hai i diritti o con licenza appropriata.
