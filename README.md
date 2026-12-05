@@ -181,7 +181,7 @@ Immagini pronte per la documentazione:
 
 Lo schema logico mostra tutte le **14 tabelle**, le colonne, i tipi, le chiavi primarie (`PK`) e le chiavi esterne (`FK`), con le relazioni in notazione crow's foot. Lo schema ER mostra le 7 entità principali e le 14 relazioni, con le cardinalità.
 
-I sorgenti modificabili sono `docs/schema-er.mmd` e `docs/schema-logico.mmd` (Mermaid). Per rigenerare le immagini puoi incollarli in <https://mermaid.live> e esportare PNG/SVG.
+I sorgenti modificabili sono `docs/schema-er.mmd` e `docs/schema-logico.mmd` (Mermaid). Per rigenerare le immagini puoi incollarli in <https://mermaid.live> e esportare PNG/SVG. Le immagini in `docs/` aggiungono titolo, legenda e sfondo vintage al diagramma Mermaid.
 
 ### Riprodurre lo schema su buildER
 
