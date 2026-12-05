@@ -12,7 +12,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b02",
@@ -27,7 +28,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b03",
@@ -42,7 +44,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b04",
@@ -57,7 +60,8 @@
     "genere_id": "g_funk",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b05",
@@ -72,7 +76,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b06",
@@ -87,7 +92,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b07",
@@ -102,7 +108,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b08",
@@ -117,7 +124,8 @@
     "genere_id": "g_indie_dance",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b09",
@@ -132,7 +140,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b10",
@@ -147,7 +156,8 @@
     "genere_id": "g_pop",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b11",
@@ -162,7 +172,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b12",
@@ -177,7 +188,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b13",
@@ -192,7 +204,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b14",
@@ -207,7 +220,8 @@
     "genere_id": "g_electronic",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b15",
@@ -222,7 +236,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b16",
@@ -237,7 +252,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b17",
@@ -252,7 +268,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b18",
@@ -267,7 +284,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b19",
@@ -282,7 +300,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "b20",
@@ -297,7 +316,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h01",
@@ -312,7 +332,8 @@
     "genere_id": "g_house",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h02",
@@ -327,7 +348,8 @@
     "genere_id": "g_house",
     "numero_traccia": 2,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h03",
@@ -342,7 +364,8 @@
     "genere_id": "g_house",
     "numero_traccia": 3,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h04",
@@ -357,7 +380,8 @@
     "genere_id": "g_house",
     "numero_traccia": 4,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h05",
@@ -372,7 +396,8 @@
     "genere_id": "g_house",
     "numero_traccia": 5,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h06",
@@ -387,7 +412,8 @@
     "genere_id": "g_house",
     "numero_traccia": 6,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h07",
@@ -402,7 +428,8 @@
     "genere_id": "g_house",
     "numero_traccia": 7,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h08",
@@ -417,7 +444,8 @@
     "genere_id": "g_house",
     "numero_traccia": 8,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h09",
@@ -432,7 +460,8 @@
     "genere_id": "g_house",
     "numero_traccia": 9,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h10",
@@ -447,7 +476,8 @@
     "genere_id": "g_house",
     "numero_traccia": 10,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h11",
@@ -462,7 +492,8 @@
     "genere_id": "g_house",
     "numero_traccia": 11,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h12",
@@ -477,7 +508,8 @@
     "genere_id": "g_house",
     "numero_traccia": 12,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "h13",
@@ -492,7 +524,8 @@
     "genere_id": "g_house",
     "numero_traccia": 13,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s01",
@@ -507,7 +540,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 1,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s02",
@@ -522,7 +556,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 2,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s03",
@@ -537,7 +572,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 3,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s04",
@@ -552,7 +588,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 4,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s05",
@@ -567,7 +604,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 5,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s06",
@@ -582,7 +620,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 6,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s07",
@@ -597,7 +636,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 7,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s08",
@@ -612,7 +652,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 8,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s09",
@@ -627,7 +668,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 9,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s10",
@@ -642,7 +684,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 10,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s11",
@@ -657,7 +700,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 11,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s12",
@@ -672,7 +716,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 12,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s13",
@@ -687,7 +732,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 13,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s14",
@@ -702,7 +748,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 14,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s15",
@@ -717,7 +764,8 @@
     "genere_id": "g_soul",
     "numero_traccia": 15,
     "esplicito": false,
-    "bpm": null
+    "bpm": null,
+    "audius_id": ""
   },
   {
     "id": "s16",
@@ -731,6 +779,631 @@
     "album_id": "alb_sade_best",
     "genere_id": "g_soul",
     "numero_traccia": 16,
+    "esplicito": false,
+    "bpm": null,
+    "audius_id": ""
+  },
+  {
+    "id": "b_neffa_01",
+    "titolo": "Dopamina",
+    "artista_id": "a_neffa",
+    "durata_s": 101,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "BT3WWJkyjoU",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_02",
+    "titolo": "In linea",
+    "artista_id": "a_neffa",
+    "durata_s": 282,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "w_yq-QwJ4-8",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 2,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_03",
+    "titolo": "Aspettando il sole (feat. Giuliano Palma)",
+    "artista_id": "a_neffa",
+    "durata_s": 301,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "WOhYgqGjwIs",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 3,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_04",
+    "titolo": "Wicked Man",
+    "artista_id": "a_neffa",
+    "durata_s": 116,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "liPDizQ8WdQ",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 4,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_05",
+    "titolo": "Puoi sentire il funk (feat. Dre Love)",
+    "artista_id": "a_neffa",
+    "durata_s": 250,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "F5dnZHzdpC0",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 5,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_06",
+    "titolo": "La ballotta",
+    "artista_id": "a_neffa",
+    "durata_s": 321,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "KmG96DUY_QQ",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 6,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_07",
+    "titolo": "I messaggeri pt. 1 (feat. Phase II, Kaos, Dre Love, DJ Lugi, Esa)",
+    "artista_id": "a_neffa",
+    "durata_s": 310,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "885SkFKbuJ0",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 7,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_08",
+    "titolo": "Solo un altro giorno (feat. Elise)",
+    "artista_id": "a_neffa",
+    "durata_s": 315,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "VfM8pqlk-AU",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 8,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_09",
+    "titolo": "Crociera",
+    "artista_id": "a_neffa",
+    "durata_s": 37,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "166lj4mlXlc",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 9,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_10",
+    "titolo": "To the Death (feat. Phase II, Sean)",
+    "artista_id": "a_neffa",
+    "durata_s": 273,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "4RhAY2T18aQ",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 10,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_11",
+    "titolo": "I fieri BBoyz (feat. Kaos)",
+    "artista_id": "a_neffa",
+    "durata_s": 213,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "KLlIfJZd-IA",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 11,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_12",
+    "titolo": "Il funk dopo la morte",
+    "artista_id": "a_neffa",
+    "durata_s": 34,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "bqjwBaoZdiU",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 12,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_13",
+    "titolo": "I messaggeri pt. 2 (feat. Storyteller, DJ Gruff, F.C.E, TopCat, Fede, LeftSide, P.P.T., Cenzou)",
+    "artista_id": "a_neffa",
+    "durata_s": 433,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "w2SjbTjoqrc",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 13,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_14",
+    "titolo": "El chico loco",
+    "artista_id": "a_neffa",
+    "durata_s": 280,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "_Wxjc9MKWzI",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 14,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_neffa_15",
+    "titolo": "Lo spirito della dopa",
+    "artista_id": "a_neffa",
+    "durata_s": 283,
+    "anno": 1996,
+    "file": "",
+    "youtube_id": "V2wFI_DRYhk",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_neffa_dopa",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 15,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_01",
+    "titolo": "Victory Lap (feat. Shiva, Geolier)",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 212,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "qZcnBdXVb6Q",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_01",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_02",
+    "titolo": "800 cv",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 201,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "3jtSy0vYpJ0",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_02",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_03",
+    "titolo": "Non guardarmi così",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 200,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "meLxYHR9k7U",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_03",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_04",
+    "titolo": "Purosangue",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 228,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "jXKYTBJG2ok",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_04",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_05",
+    "titolo": "Lontano",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 238,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "PshqcQwshdU",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_05",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_06",
+    "titolo": "Account",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 163,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "aof2ZPGPDng",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_06",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_07",
+    "titolo": "Moonlight (feat. Tony Boy)",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 194,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "tEC8iVRpO_k",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_07",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_08",
+    "titolo": "CANZONE D'AMORE",
+    "artista_id": "a_geolier",
+    "durata_s": 182,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "BocD68vPpgA",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_08",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_09",
+    "titolo": "2 GIORNI DI FILA (feat. Sfera Ebbasta, ANNA)",
+    "artista_id": "a_geolier",
+    "durata_s": 213,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "DARaCthndZU",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_09",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_10",
+    "titolo": "Sentire La Musica",
+    "artista_id": "a_kid_yugi",
+    "durata_s": 207,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "S8oUoa0pwpo",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_10",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_11",
+    "titolo": "Eri solo da incontrare",
+    "artista_id": "a_alfa",
+    "durata_s": 182,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "da88-tCYSqg",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_11",
+    "genere_id": "g_pop",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_12",
+    "titolo": "Ti soffro",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 173,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "I5yVcg70RhE",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_12",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_13",
+    "titolo": "Comethe (feat. Pyrex)",
+    "artista_id": "a_sfera_ebbasta",
+    "durata_s": 221,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "SPXGaov8how",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_13",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_hit_14",
+    "titolo": "PER NOI (feat. Achille Lauro)",
+    "artista_id": "a_geolier",
+    "durata_s": 231,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "XgTSQwZcHH8",
+    "audius_id": "",
+    "copertina": "",
+    "album_id": "alb_hit_14",
+    "genere_id": "g_trap",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_01",
+    "titolo": "Drunken Banana",
+    "artista_id": "a_fer_bronckers",
+    "durata_s": 298,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "mRqz49r",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqsebmjdb4yua6lkwcvv47awnhyji2r3k5d3ca5lnh7h2lerer2yas6q/480x480.jpg",
+    "album_id": "alb_aud_01",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_02",
+    "titolo": "One More Time",
+    "artista_id": "a_santoritmo",
+    "durata_s": 180,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "NR8EjJx",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqsea63qaabtpjaarzix4mqi7z2olw2ywviej767gefbdp4wzpsx4ji2/480x480.jpg",
+    "album_id": "alb_aud_02",
+    "genere_id": "g_house",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_03",
+    "titolo": "Off Kilter (Audius Exclusive)",
+    "artista_id": "a_false_dawn",
+    "durata_s": 87,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "BRdzZwJ",
+    "copertina": "https://val004.open-audio-validator.com/content/baeaaaiqsedrs5upt6xptw5ip6zjih5zwtgcijtfy3fpv27ac5ztc77dbtrbry/480x480.jpg",
+    "album_id": "alb_aud_03",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_04",
+    "titolo": "Bear In Mind (feat. The BloodFunks)",
+    "artista_id": "a_grixxly",
+    "durata_s": 214,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "x5Bm6a3",
+    "copertina": "https://audius-content-7.figment.io/content/baeaaaiqsecqvnoyj7ok3wpgxnihmdrhl6jaddqfr3mowhysgsaden4i3uyfj2/480x480.jpg",
+    "album_id": "alb_aud_04",
+    "genere_id": "g_hip_hop",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_05",
+    "titolo": "LIKE THIS",
+    "artista_id": "a_avvz",
+    "durata_s": 136,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "QRz1mrW",
+    "copertina": "https://val019.open-audio-validator.com/content/baeaaaiqseba2n57qf3x4uja4bvn4wmz33mkqjcnknochhxvdcy6mctdqcaaq2/480x480.jpg",
+    "album_id": "alb_aud_05",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_06",
+    "titolo": "Som de Rua (feat. MC Saci)",
+    "artista_id": "a_beetlejuke",
+    "durata_s": 155,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "pVxdKN5",
+    "copertina": "https://audius-creator-4.theblueprint.xyz/content/baeaaaiqsea2jefoikyleoamehniuzx754kbpb3wzp3whnopfnxnwdlhja4t2o/480x480.jpg",
+    "album_id": "alb_aud_06",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_07",
+    "titolo": "Don't Let Me Go (Bmore Club)",
+    "artista_id": "a_beetlejuke",
+    "durata_s": 183,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "NorPwzN",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseaf3opfnoww4filibluuhmjluiyutzjzlum6zsa7y4vhhydtupg4e/480x480.jpg",
+    "album_id": "alb_aud_07",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_08",
+    "titolo": "ENTROPY (feat. SYKES)",
+    "artista_id": "a_craymak",
+    "durata_s": 207,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "64Q4wzb",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseb2sctgf4hzd54fu4ch4cig5ia3skn65yfyk6xsefl7vsd4npgv7i/480x480.jpg",
+    "album_id": "alb_aud_08",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_09",
+    "titolo": "honey",
+    "artista_id": "a_isaak",
+    "durata_s": 266,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "35a9O3M",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseczx34ajgw2ctwe2msou7ohfs4atkmmmkisx7mrxw6o5jahp72t5i/480x480.jpg",
+    "album_id": "alb_aud_09",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
+    "esplicito": false,
+    "bpm": null
+  },
+  {
+    "id": "b_aud_10",
+    "titolo": "Jump In",
+    "artista_id": "a_avvz",
+    "durata_s": 135,
+    "anno": 2026,
+    "file": "",
+    "youtube_id": "",
+    "audius_id": "2lajGWK",
+    "copertina": "https://val001.open-audio-validator.com/content/baeaaaiqsec2rqsgpjp6kuu2yldo73jfmreccxl54sotaqu2wogr3i7qg2khvk/480x480.jpg",
+    "album_id": "alb_aud_10",
+    "genere_id": "g_electronic",
+    "numero_traccia": 1,
     "esplicito": false,
     "bpm": null
   }

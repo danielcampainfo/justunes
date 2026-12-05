@@ -79,7 +79,8 @@ async function caricaSupabase() {
     durata_s: b.durata_secondi ?? b.durata_s ?? null,
     anno: b.anno_pubblicazione ?? b.anno ?? null,
     file: b.url_file_audio ?? b.file ?? "",
-    youtube_id: b.youtube_id ?? ""
+    youtube_id: b.youtube_id ?? "",
+    audius_id: b.audius_id ?? ""
   }));
   DB.playlist = rows("playlist", playlist);
   DB.playlist_brani = rows("playlist_brani", playlistBrani);
@@ -105,6 +106,7 @@ function normalizza() {
   for (const b of DB.brani) {
     if (!b[B.artista] && b[B.album]) b[B.artista] = albumArtist.get(b[B.album]) || "";
     if (b[B.youtube] == null) b[B.youtube] = "";
+    if (b[B.audius] == null) b[B.audius] = "";
   }
   for (const p of DB.playlist) {
     if (!Array.isArray(p[P.brani])) {
@@ -130,8 +132,26 @@ export const genereNome = (id) => genereById(id)?.nome || String(id || "");
 export const generi = () => [...new Set(DB.brani.map(b => b[B.genere]).filter(Boolean))].map(genereNome);
 export const generiDb = () => DB.generi || [];
 
-/** true se il brano può essere riprodotto (video YouTube o file audio) */
-export const hasAudio = (b) => !!(b?.[B.youtube] || safeUrl(b?.[B.file]));
+/** Sorgente audio senza pubblicità: file locale oppure Audius. */
+export const audiusStreamUrl = (id) => {
+  const v = String(id || "").trim();
+  return v ? `https://api.audius.co/v1/tracks/${encodeURIComponent(v)}/stream?app_name=JusTunes` : "";
+};
+/** Priorità: MP3 locale, poi Audius, poi video YouTube. */
+export const sourceType = (b) => {
+  if (safeUrl(b?.[B.file])) return "file";
+  if (b?.[B.audius]) return "audius";
+  if (b?.[B.youtube]) return "youtube";
+  return "none";
+};
+export const audioSrc = (b) => {
+  const file = safeUrl(b?.[B.file]);
+  return file || audiusStreamUrl(b?.[B.audius]);
+};
+export const isAdFree = (b) => ["file", "audius"].includes(sourceType(b));
+
+/** true se il brano può essere riprodotto (MP3, Audius o video YouTube) */
+export const hasAudio = (b) => sourceType(b) !== "none";
 export const hasVideo = (b) => !!b?.[B.youtube];
 export const youtubeUrl = (b) => b?.[B.youtube] ? "https://www.youtube.com/watch?v=" + encodeURIComponent(b[B.youtube]) : "";
 

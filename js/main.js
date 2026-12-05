@@ -22,7 +22,8 @@ function route() {
   const val = arg ? decodeURIComponent(arg) : "";
   const name = page || "home";
   const map = { home: () => V.home(), artisti: () => V.artisti(), artista: () => V.artista(val), playlist: () => V.playlist(val),
-    cerca: () => V.cerca(val), preferiti: () => V.preferiti(), libreria: () => V.libreria(), aggiungi: () => V.aggiungi() };
+    cerca: () => V.cerca(val), preferiti: () => V.preferiti(), profilo: () => V.profilo(),
+    libreria: () => V.libreria(), aggiungi: () => V.aggiungi() };
   view.innerHTML = (map[name] || map.home)();
   const nav = name === "artista" || name === "artisti" ? "libreria" : name === "playlist" ? "libreria" : name;
   $$("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === nav));
@@ -71,9 +72,29 @@ function toast(msg) {
   let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
   el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 3800);
 }
-const NOAUDIO = "Brano non riproducibile: manca il video YouTube e non c'è un file audio.";
+const NOAUDIO = "Brano non riproducibile: manca una sorgente audio (MP3, Audius o YouTube).";
 
 /* ---------- eventi ---------- */
+/** Copia negli appunti con riserva per i browser che bloccano Clipboard API. */
+function copiaTesto(testo) {
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(testo).catch(() => copiaTestoRiserva(testo));
+  }
+  return Promise.resolve().then(() => copiaTestoRiserva(testo));
+}
+function copiaTestoRiserva(testo) {
+  const ta = document.createElement("textarea");
+  ta.value = testo;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(ta);
+  if (!ok) throw new Error("Copia non disponibile");
+}
+
 document.addEventListener("click", (e) => {
   const act = e.target.closest("[data-act]");
   if (act) {
@@ -88,6 +109,15 @@ document.addEventListener("click", (e) => {
   }
   const lib = e.target.closest("[data-lib]");
   if (lib) { state.libFilter = lib.dataset.lib; refreshSide(); return; }
+  const ad = e.target.closest("[data-adfree]");
+  if (ad) { state.adFreeOnly = ad.dataset.adfree === "1"; route(); return; }
+  const copy = e.target.closest("[data-copy]");
+  if (copy) {
+    copiaTesto(copy.dataset.copy || "")
+      .then(() => toast("Query copiata negli appunti."))
+      .catch(() => toast("Copia non disponibile: seleziona il testo a mano."));
+    return;
+  }
 
   const all = e.target.closest("[data-playall]");
   if (all) {
@@ -135,6 +165,7 @@ function paintIcons() {
   $("#navHome").innerHTML = icon("home") + "<span>Home</span>";
   $("#navSearch").innerHTML = icon("search") + "<span>Cerca</span>";
   $("#navFav").innerHTML = icon("heart") + "<span>Preferiti</span>";
+  $("#navProfile").innerHTML = icon("user") + "<span>Profilo e dati</span>";
   $("#tabFav").innerHTML = icon("heart") + "Preferiti";
   $("#libHead").innerHTML = icon("library") + "<span>La tua libreria</span>";
   $("#btnBack").innerHTML = icon("back"); $("#btnFwd").innerHTML = icon("fwd");

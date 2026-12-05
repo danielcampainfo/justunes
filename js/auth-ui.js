@@ -45,6 +45,7 @@ export function initAuthUI(opts = {}) {
   $("#authEye").innerHTML = icon("eye");
   $("#btnAdd").innerHTML = icon("plus");
   $("#btnLogout").innerHTML = icon("logout") + "<span>Esci dall'account</span>";
+  $("#userProfileLink").innerHTML = icon("user") + "<span>Profilo e dati</span>";
 
   if (isDemo()) {
     $("#authDemo").hidden = false;
@@ -106,6 +107,10 @@ export function initAuthUI(opts = {}) {
     const pop = $("#userPop"), open = pop.hidden;
     pop.hidden = !open;
     $("#userBtn").setAttribute("aria-expanded", String(open));
+  });
+  $("#userProfileLink").addEventListener("click", () => {
+    $("#userPop").hidden = true;
+    $("#userBtn").setAttribute("aria-expanded", "false");
   });
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#userMenu")) {

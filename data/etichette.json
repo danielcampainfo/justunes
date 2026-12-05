@@ -28,5 +28,11 @@
     "nome": "Trax Records",
     "paese": "Stati Uniti",
     "anno_fondazione": 1985
+  },
+  {
+    "id": "l_blackout",
+    "nome": "Black Out",
+    "paese": "Italia",
+    "anno_fondazione": 1980
   }
 ]

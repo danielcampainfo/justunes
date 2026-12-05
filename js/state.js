@@ -4,5 +4,6 @@ export const state = {
   playing: false,
   repeat: "off",       // off | all | one
   shuffle: false,
-  libFilter: "playlist" // filtro della libreria: playlist | artisti | brani
+  libFilter: "playlist", // filtro della libreria: playlist | artisti | brani
+  adFreeOnly: false      // filtro ricerca: solo brani senza pubblicità
 };

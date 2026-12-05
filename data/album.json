@@ -196,5 +196,230 @@
     "copertina": "",
     "artista_id": "a_sade",
     "etichetta_id": "l_epic"
+  },
+  {
+    "id": "alb_neffa_dopa",
+    "titolo": "Neffa & i messaggeri della dopa",
+    "artista_id": "a_neffa",
+    "etichetta_id": "l_blackout",
+    "anno": 1996,
+    "tipo": "album",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_01",
+    "titolo": "Victory Lap (feat. Shiva, Geolier)",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_02",
+    "titolo": "800 cv",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_03",
+    "titolo": "Non guardarmi così",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_04",
+    "titolo": "Purosangue",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_05",
+    "titolo": "Lontano",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_06",
+    "titolo": "Account",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_07",
+    "titolo": "Moonlight (feat. Tony Boy)",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_08",
+    "titolo": "CANZONE D'AMORE",
+    "artista_id": "a_geolier",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_09",
+    "titolo": "2 GIORNI DI FILA (feat. Sfera Ebbasta, ANNA)",
+    "artista_id": "a_geolier",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_10",
+    "titolo": "Sentire La Musica",
+    "artista_id": "a_kid_yugi",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_11",
+    "titolo": "Eri solo da incontrare",
+    "artista_id": "a_alfa",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_12",
+    "titolo": "Ti soffro",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_13",
+    "titolo": "Comethe (feat. Pyrex)",
+    "artista_id": "a_sfera_ebbasta",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_hit_14",
+    "titolo": "PER NOI (feat. Achille Lauro)",
+    "artista_id": "a_geolier",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": ""
+  },
+  {
+    "id": "alb_aud_01",
+    "titolo": "Drunken Banana",
+    "artista_id": "a_fer_bronckers",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqsebmjdb4yua6lkwcvv47awnhyji2r3k5d3ca5lnh7h2lerer2yas6q/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_02",
+    "titolo": "One More Time",
+    "artista_id": "a_santoritmo",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqsea63qaabtpjaarzix4mqi7z2olw2ywviej767gefbdp4wzpsx4ji2/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_03",
+    "titolo": "Off Kilter (Audius Exclusive)",
+    "artista_id": "a_false_dawn",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://val004.open-audio-validator.com/content/baeaaaiqsedrs5upt6xptw5ip6zjih5zwtgcijtfy3fpv27ac5ztc77dbtrbry/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_04",
+    "titolo": "Bear In Mind (feat. The BloodFunks)",
+    "artista_id": "a_grixxly",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://audius-content-7.figment.io/content/baeaaaiqsecqvnoyj7ok3wpgxnihmdrhl6jaddqfr3mowhysgsaden4i3uyfj2/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_05",
+    "titolo": "LIKE THIS",
+    "artista_id": "a_avvz",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://val019.open-audio-validator.com/content/baeaaaiqseba2n57qf3x4uja4bvn4wmz33mkqjcnknochhxvdcy6mctdqcaaq2/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_06",
+    "titolo": "Som de Rua (feat. MC Saci)",
+    "artista_id": "a_beetlejuke",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://audius-creator-4.theblueprint.xyz/content/baeaaaiqsea2jefoikyleoamehniuzx754kbpb3wzp3whnopfnxnwdlhja4t2o/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_07",
+    "titolo": "Don't Let Me Go (Bmore Club)",
+    "artista_id": "a_beetlejuke",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseaf3opfnoww4filibluuhmjluiyutzjzlum6zsa7y4vhhydtupg4e/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_08",
+    "titolo": "ENTROPY (feat. SYKES)",
+    "artista_id": "a_craymak",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseb2sctgf4hzd54fu4ch4cig5ia3skn65yfyk6xsefl7vsd4npgv7i/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_09",
+    "titolo": "honey",
+    "artista_id": "a_isaak",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://v.monophonic.digital/content/baeaaaiqseczx34ajgw2ctwe2msou7ohfs4atkmmmkisx7mrxw6o5jahp72t5i/480x480.jpg"
+  },
+  {
+    "id": "alb_aud_10",
+    "titolo": "Jump In",
+    "artista_id": "a_avvz",
+    "etichetta_id": null,
+    "anno": 2026,
+    "tipo": "singolo",
+    "copertina": "https://val001.open-audio-validator.com/content/baeaaaiqsec2rqsgpjp6kuu2yldo73jfmreccxl54sotaqu2wogr3i7qg2khvk/480x480.jpg"
   }
 ]

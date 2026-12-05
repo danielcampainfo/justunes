@@ -46,5 +46,17 @@
     "nome": "Electronic",
     "descrizione": "Musica elettronica.",
     "colore": "#9c6644"
+  },
+  {
+    "id": "g_hip_hop",
+    "nome": "Hip hop",
+    "descrizione": "Hip hop e rap, dalle origini al presente.",
+    "colore": "#6b4630"
+  },
+  {
+    "id": "g_trap",
+    "nome": "Trap",
+    "descrizione": "Trap e urban italiano contemporaneo.",
+    "colore": "#7f5539"
   }
 ]

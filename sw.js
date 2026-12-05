@@ -1,7 +1,7 @@
 /* Service worker JusTunes: interfaccia e catalogo restano disponibili offline.
  * Rete prima, cache come riserva. L'audio e i video (richieste "range"/cross-origin)
  * passano sempre dalla rete: per ascoltare serve una connessione. */
-const VERSION = "justunes-v8";
+const VERSION = "justunes-v9";
 const SHELL = ["./", "index.html", "manifest.json",
   "css/base.css", "css/layout.css", "css/components.css", "css/player.css", "css/buttons.css",
   "css/responsive.css", "css/auth.css", "css/forms.css",

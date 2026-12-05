@@ -1,11 +1,11 @@
 /* Pagine dell'app: ogni funzione restituisce l'HTML della vista */
-import { A, B, P } from "./config.js";
+import { A, B, P, SUPABASE_URL } from "./config.js";
 import { esc } from "./utils.js";
 import { icon } from "./icons.js";
 import { state } from "./state.js";
-import { DB, artistaById, artistaDi, braniDi, braniPlaylist, playlistById, generi, generiDb, genereNome, hasVideo, youtubeUrl } from "./data.js";
+import { DB, artistaById, artistaDi, braniDi, braniPlaylist, playlistById, generi, generiDb, genereNome, hasVideo, youtubeUrl, isAdFree } from "./data.js";
 import { favIds } from "./store.js";
-import { currentProfile } from "./auth.js";
+import { currentProfile, isDemo } from "./auth.js";
 import { cover, favBtn, trackList, artistCard, playlistCard, trackCard, tile, libRow } from "./components.js";
 
 const enc = encodeURIComponent;
@@ -15,6 +15,7 @@ const same = (a, b) => String(a) === String(b);
 export function home() {
   const tiles = [...DB.playlist.map(p => tile(p, "playlist")), ...DB.brani.map(b => tile(b, "brano"))].slice(0, 6);
   const nome = currentProfile()?.nome;
+  const adFree = DB.brani.filter(isAdFree);
   return `<h1 class="greeting">${saluto()}${nome ? ", " + esc(nome) : ""}</h1>
     <div class="tiles">${tiles.join("")}</div>
     <section class="section"><div class="section-head"><h2>Playlist per te</h2><a href="#/playlist">Mostra tutto</a></div>
@@ -23,6 +24,9 @@ export function home() {
       <div class="cards">${DB.artisti.map(artistCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Brani popolari</h2></div>
       <div class="cards">${DB.brani.slice(0, 8).map(trackCard).join("")}</div></section>
+    <section class="section"><div class="section-head"><h2>Senza pubblicità</h2><a href="#/playlist/p6">Apri la playlist</a></div>
+      <p class="page-lead">MP3 locali e stream Audius: nessun annuncio. I brani disponibili solo su YouTube restano nel catalogo con l'etichetta <strong>YouTube</strong>.</p>
+      <div class="cards">${adFree.slice(0, 8).map(trackCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Tutti i brani</h2></div>${trackList(DB.brani, "home")}</section>`;
 }
 
@@ -55,7 +59,7 @@ const matches = (q, ...vals) => vals.some(v => String(v ?? "").toLowerCase().inc
 export function cercaRisultati(q) {
   q = q.toLowerCase();
   return {
-    brani: DB.brani.filter(b => matches(q, b[B.titolo], genereNome(b[B.genere]), (artistaDi(b) || {})[A.nome])),
+    brani: DB.brani.filter(b => (!state.adFreeOnly || isAdFree(b)) && matches(q, b[B.titolo], genereNome(b[B.genere]), (artistaDi(b) || {})[A.nome])),
     artisti: DB.artisti.filter(a => matches(q, a[A.nome], a[A.paese])),
     playlist: DB.playlist.filter(p => matches(q, p[P.nome], p[P.descrizione]))
   };
@@ -71,7 +75,12 @@ export function cerca(q) {
   }
   const r = cercaRisultati(q);
   const none = (t) => `<div class="empty">${t}</div>`;
+  const filtro = `<div class="chips" style="padding:0 0 14px">
+    <button class="chip${state.adFreeOnly ? "" : " active"}" type="button" data-adfree="0">Tutti i brani</button>
+    <button class="chip${state.adFreeOnly ? " active" : ""}" type="button" data-adfree="1">Solo senza pubblicità</button>
+  </div>`;
   return `<h1 class="greeting" style="font-size:1.8rem">Risultati per “${esc(q)}”</h1>
+    ${filtro}
     <section><div class="section-head"><h2>Brani</h2></div>${r.brani.length ? trackList(r.brani, "cerca:" + q) : none("Nessun brano.")}</section>
     <section class="section"><div class="section-head"><h2>Artisti</h2></div>${r.artisti.length ? `<div class="cards">${r.artisti.map(artistCard).join("")}</div>` : none("Nessun artista.")}</section>
     <section class="section"><div class="section-head"><h2>Playlist</h2></div>${r.playlist.length ? `<div class="cards">${r.playlist.map(playlistCard).join("")}</div>` : none("Nessuna playlist.")}</section>`;
@@ -85,6 +94,67 @@ export function preferiti() {
       <div><small>Playlist</small><h1>Brani preferiti</h1><p>${l.length} brani</p></div></div>
     ${l.length ? `<div class="actions"><button class="fab" data-playall="preferiti" aria-label="Riproduci tutto">${icon("play")}</button></div>
     <section>${trackList(l, "preferiti")}</section>` : `<div class="empty">Non hai ancora preferiti. Premi il cuore accanto a un brano per aggiungerlo.</div>`}`;
+}
+
+export function profilo() {
+  const p = currentProfile() || {};
+  const nome = [p.nome, p.cognome].filter(Boolean).join(" ").trim() || String(p.email || "").split("@")[0] || "Utente";
+  const iniziali = ((p.nome?.[0] || "") + (p.cognome?.[0] || "")).toUpperCase()
+    || (p.email?.[0] || "U").toUpperCase();
+  const demo = isDemo();
+  const f = favIds();
+  const visibili = DB.playlist.filter(x => x[P.pubblica] || !x[P.utente] || String(x[P.utente]) === String(p.id)).length;
+  const adFree = DB.brani.filter(isAdFree).length;
+  const data = p.data_registrazione ? new Date(p.data_registrazione) : null;
+  const dataTxt = data && !isNaN(data) ? data.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "—";
+  const ref = (SUPABASE_URL.match(/https:\/\/([a-z0-9-]+)\.supabase\.co/i) || [])[1] || "";
+  const dash = ref ? `https://supabase.com/dashboard/project/${ref}` : "https://supabase.com/dashboard";
+
+  const sql = `-- Il tuo profilo
+select * from public.utenti where id = auth.uid();
+
+-- I tuoi preferiti
+select b.titolo, a.nome as artista, pr.data_aggiunta
+from public.preferiti pr
+join public.brani b on b.id = pr.brano_id
+left join public.artisti a on a.id = b.artista_id
+where pr.utente_id = auth.uid()
+order by pr.data_aggiunta desc;
+
+-- Le tue playlist
+select * from public.playlist where utente_id = auth.uid();`;
+
+  const demoBox = demo
+    ? `<div class="auth-demo" style="margin-bottom:18px"><strong>Modalità demo locale</strong><span>Supabase non è configurato: account, preferiti e playlist sono nel <code>localStorage</code> di questo browser. Non compaiono nella Dashboard Supabase.</span></div>`
+    : "";
+
+  return `<div class="profile-hero panel">
+      <div class="profile-avatar">${esc(iniziali)}</div>
+      <div><p class="eyebrow">Profilo</p><h1>${esc(nome)}</h1><p>${esc(p.email || "")}</p>
+        <p class="profile-meta">Account creato il ${esc(dataTxt)} · ID <code>${esc(p.id || "—")}</code></p></div>
+    </div>
+    ${demoBox}
+    <div class="profile-stats">
+      <a class="panel stat" href="#/preferiti"><strong>${f.size}</strong><span>Preferiti</span></a>
+      <a class="panel stat" href="#/playlist"><strong>${visibili}</strong><span>Playlist visibili</span></a>
+      <div class="panel stat"><strong>${DB.brani.length}</strong><span>Brani in catalogo</span></div>
+      <div class="panel stat"><strong>${adFree}</strong><span>Senza pubblicità</span></div>
+    </div>
+    <section class="section"><div class="section-head"><h2>Dove sono salvati i dati</h2></div>
+      <p class="page-lead">Con Supabase attivo i dati vivono nel database del progetto. Apri la Dashboard, scegli il progetto JusTunes e usa queste sezioni.</p>
+      <div class="profile-grid">
+        <article class="panel data-card"><h3>1. Account</h3><p><strong>Authentication → Users</strong> elenca gli account registrati (email, data di creazione, ultimo accesso).</p>
+          <a class="btn-ghost" href="${dash}/auth/users" target="_blank" rel="noopener">Apri Authentication ${icon("external")}</a></article>
+        <article class="panel data-card"><h3>2. Profilo e preferiti</h3><p><strong>Table Editor</strong> → <code>utenti</code> per nome e cognome; <code>preferiti</code> per i cuori; <code>playlist</code> e <code>playlist_brani</code> per le playlist.</p>
+          <a class="btn-ghost" href="${dash}/editor" target="_blank" rel="noopener">Apri Table Editor ${icon("external")}</a></article>
+        <article class="panel data-card"><h3>3. Query personalizzate</h3><p><strong>SQL Editor</strong>: incolla le query qui sotto. Le policy RLS mostrano solo le righe del tuo account.</p>
+          <a class="btn-ghost" href="${dash}/sql/new" target="_blank" rel="noopener">Apri SQL Editor ${icon("external")}</a></article>
+      </div>
+    </section>
+    <section class="section"><div class="section-head"><h2>Query SQL di esempio</h2><button class="btn-small" type="button" data-copy="${esc(sql)}">Copia</button></div>
+      <pre class="code-block">${esc(sql)}</pre>
+      <p class="form-help">Il progetto è <code>${esc(ref || "non configurato")}</code>. La chiave usata dal sito è pubblica; la sicurezza è garantita dalle policy RLS, non dal nascondere la chiave.</p>
+    </section>`;
 }
 
 /* Libreria: usata nella sidebar e, su telefono, come pagina #/libreria */

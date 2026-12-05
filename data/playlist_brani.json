@@ -328,5 +328,359 @@
     "brano_id": "b19",
     "posizione": 19,
     "data_aggiunta": "2024-01-15"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b01",
+    "posizione": 1,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b02",
+    "posizione": 2,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b03",
+    "posizione": 3,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b04",
+    "posizione": 4,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b05",
+    "posizione": 5,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b06",
+    "posizione": 6,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b07",
+    "posizione": 7,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b08",
+    "posizione": 8,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b09",
+    "posizione": 9,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b10",
+    "posizione": 10,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b11",
+    "posizione": 11,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b12",
+    "posizione": 12,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b13",
+    "posizione": 13,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b14",
+    "posizione": 14,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b15",
+    "posizione": 15,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b16",
+    "posizione": 16,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b17",
+    "posizione": 17,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b18",
+    "posizione": 18,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b19",
+    "posizione": 19,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b20",
+    "posizione": 20,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_01",
+    "posizione": 21,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_02",
+    "posizione": 22,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_03",
+    "posizione": 23,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_04",
+    "posizione": 24,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_05",
+    "posizione": 25,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_06",
+    "posizione": 26,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_07",
+    "posizione": 27,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_08",
+    "posizione": 28,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_09",
+    "posizione": 29,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p6",
+    "brano_id": "b_aud_10",
+    "posizione": 30,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_01",
+    "posizione": 1,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_02",
+    "posizione": 2,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_03",
+    "posizione": 3,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_04",
+    "posizione": 4,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_05",
+    "posizione": 5,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_06",
+    "posizione": 6,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_07",
+    "posizione": 7,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_08",
+    "posizione": 8,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_09",
+    "posizione": 9,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_10",
+    "posizione": 10,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_11",
+    "posizione": 11,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_12",
+    "posizione": 12,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_13",
+    "posizione": 13,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_14",
+    "posizione": 14,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p4",
+    "brano_id": "b_neffa_15",
+    "posizione": 15,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_01",
+    "posizione": 1,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_02",
+    "posizione": 2,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_03",
+    "posizione": 3,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_04",
+    "posizione": 4,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_05",
+    "posizione": 5,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_06",
+    "posizione": 6,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_07",
+    "posizione": 7,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_08",
+    "posizione": 8,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_09",
+    "posizione": 9,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_10",
+    "posizione": 10,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_11",
+    "posizione": 11,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_12",
+    "posizione": 12,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_13",
+    "posizione": 13,
+    "data_aggiunta": "2026-12-04"
+  },
+  {
+    "playlist_id": "p5",
+    "brano_id": "b_hit_14",
+    "posizione": 14,
+    "data_aggiunta": "2026-12-04"
   }
 ]

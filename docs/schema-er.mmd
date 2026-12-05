@@ -1,0 +1,45 @@
+erDiagram
+    UTENTI {
+        uuid id PK
+        text nome
+        text email
+    }
+    GENERI {
+        text id PK
+        text nome
+    }
+    ETICHETTE {
+        text id PK
+        text nome
+    }
+    ARTISTI {
+        text id PK
+        text nome
+    }
+    ALBUM {
+        text id PK
+        text titolo
+    }
+    BRANI {
+        text id PK
+        text titolo
+    }
+    PLAYLIST {
+        text id PK
+        text nome
+    }
+
+    UTENTI ||--o{ PLAYLIST : possiede
+    UTENTI ||--o{ BRANI : crea
+    UTENTI }o--o{ BRANI : preferisce
+    UTENTI }o--o{ ARTISTI : segue
+    UTENTI }o--o{ PLAYLIST : salva
+    UTENTI }o--o{ BRANI : ascolta
+    UTENTI }o--o{ BRANI : recensisce
+    ARTISTI ||--o{ ALBUM : pubblica
+    ETICHETTE ||--o{ ALBUM : produce
+    ARTISTI ||--o{ BRANI : interpreta
+    ALBUM ||--o{ BRANI : contiene
+    GENERI ||--o{ BRANI : classifica
+    PLAYLIST }o--o{ BRANI : include
+    ARTISTI }o--o{ BRANI : partecipa

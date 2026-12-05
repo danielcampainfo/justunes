@@ -1,10 +1,10 @@
-/* Riproduzione: video YouTube (preferito), file audio locale o simulazione.
+/* Riproduzione: file audio locale, poi Audius, poi video YouTube.
  * Un solo player YouTube vive in #ytPlayer (mini finestra / schermata brano). */
 import { A, B, CONFIG } from "./config.js";
-import { $, fmt, safeUrl } from "./utils.js";
+import { $, fmt } from "./utils.js";
 import { icon } from "./icons.js";
 import { state } from "./state.js";
-import { DB, artistaDi, branoById, hasAudio, hasVideo, setDurata, youtubeUrl } from "./data.js";
+import { DB, artistaDi, branoById, hasAudio, hasVideo, setDurata, youtubeUrl, audioSrc, audiusStreamUrl, sourceType } from "./data.js";
 import { saveResume, loadResume } from "./store.js";
 import { coverStyle } from "./components.js";
 
@@ -12,9 +12,11 @@ const audio = $("#audio");
 const bar = $("#bar"), full = $("#full"), dock = $("#ytDock");
 const Q = {
   restoring: false, lastSave: 0, orig: [], list: [], index: -1,
-  source: "none",               // youtube | audio | sim | none
+  source: "none",               // youtube | audio | sim | blocked | none
+  provider: "file",             // file | audius (quando source === "audio")
   simTime: 0, simDur: 0, timer: null, clock: null,
-  pendingRestore: null          // secondo da cui ripartire al primo play
+  pendingRestore: null,         // secondo da cui ripartire al primo play
+  tried: {}                     // sorgenti già tentate per il brano corrente
 };
 const emit = () => document.dispatchEvent(new CustomEvent("player:change"));
 const playerError = (msg) => document.dispatchEvent(new CustomEvent("player:error", { detail: msg }));
@@ -106,31 +108,67 @@ function onYouTubeError(e) {
   } catch { /* player non pronto */ }
   const codici = { 2: "link non valido", 5: "video non riproducibile in questo player", 100: "video non trovato", 101: "video non incorporabile", 150: "video non incorporabile" };
   const motivo = codici[e.data] || "errore " + e.data;
-  const b = state.current, src = b && safeUrl(b[B.file]);
-  if (src) {
-    playerError("YouTube: " + motivo + ". Provo il file audio.");
-    fallbackFromYouTube();
-  } else {
-    playerError("YouTube: " + motivo + ". Apri il brano su YouTube per ascoltarlo.");
-    blockYouTube();
+  const b = state.current, src = audioSrc(b), tipo = sourceType(b);
+  Q.tried.youtube = true;
+  if (tipo !== "youtube" && src && !Q.tried[tipo]) {
+    playerError("YouTube: " + motivo + ". Provo l'audio senza pubblicità.");
+    Q.source = "none";
+    avviaAudio(b, tipo, src, { req: ++ytRequest });
+    return;
   }
+  if (b?.[B.audius] && !Q.tried.audius) {
+    playerError("YouTube: " + motivo + ". Provo la sorgente Audius.");
+    Q.source = "none";
+    avviaAudio(b, "audius", audiusStreamUrl(b[B.audius]), { req: ++ytRequest });
+    return;
+  }
+  playerError("YouTube: " + motivo + ". Apri il brano su YouTube per ascoltarlo.");
+  blockYouTube();
 }
 
-function fallbackFromYouTube() {
-  const b = state.current; if (!b) return;
-  stopClock();
-  $("#ytBlocked").hidden = true;
-  const src = safeUrl(b[B.file]);
-  if (src) {
-    Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
-    audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
-    paintTrack();
-  } else {
-    dock.hidden = true; useSimulation();
-  }
+/** Passa a un file locale o allo stream Audius (senza annunci). */
+function avviaAudio(b, provider, src, { autoplay = true, req = ytRequest } = {}) {
+  if (!src) { useSimulation(); return; }
+  Q.tried[provider] = true;
+  Q.source = "audio"; Q.provider = provider;
+  dock.hidden = true; full.classList.remove("has-video");
+  audio.src = src;
+  paintTrack();
+  if (!autoplay) { setPlaying(false); return; }
+  audio.play().then(() => { if (req === ytRequest) setPlaying(true); }).catch((err) => {
+    if (err?.name === "NotAllowedError") { setPlaying(false); return; }
+    erroreAudio(b, provider);
+  });
 }
 
-/** Il video rifiuta l'incorporamento e non c'è un MP3: niente finta riproduzione. */
+/** Se una sorgente audio non funziona, prova la successiva senza mai simulare per errore di rete. */
+function erroreAudio(b, provider) {
+  if (!b) { useSimulation(); return; }
+  Q.tried[provider] = true;
+  if (b[B.audius] && !Q.tried.audius) {
+    playerError(provider === "file" ? "File audio non disponibile: provo Audius." : "Audio non disponibile: provo Audius.");
+    avviaAudio(b, "audius", audiusStreamUrl(b[B.audius]), { req: ++ytRequest });
+    return;
+  }
+  if (b[B.youtube] && !Q.tried.youtube) {
+    playerError("Audio non disponibile: provo il video YouTube.");
+    avviaVideo(b, { req: ++ytRequest });
+    return;
+  }
+  playerError("Audio non disponibile: riprova o scegli un altro brano.");
+  if (b[B.youtube]) blockYouTube(); else stopAudio();
+}
+
+function stopAudio() {
+  stopClock(); stopSim();
+  audio.pause(); audio.removeAttribute("src");
+  Q.source = "none";
+  setPlaying(false);
+  $("#simNote").hidden = true;
+  paintTrack();
+}
+
+/** Il video rifiuta l'incorporamento e non c'è un'altra sorgente: niente finta riproduzione. */
 function blockYouTube() {
   stopClock(); stopSim();
   audio.pause(); audio.removeAttribute("src");
@@ -187,47 +225,53 @@ export function toggleShuffle() {
 }
 export function toggleRepeat() { state.repeat = state.repeat === "off" ? "all" : state.repeat === "all" ? "one" : "off"; emit(); }
 
+function avviaVideo(b, { autoplay = true, startAt = 0, req = ++ytRequest } = {}) {
+  Q.tried.youtube = true;
+  Q.source = "youtube"; Q.provider = "youtube";
+  audio.pause(); audio.removeAttribute("src");
+  dock.hidden = false; full.classList.add("has-video");
+  paintTrack();
+  ensureYouTube(b[B.youtube], { autoplay, startAt }).then(() => {
+    if (req !== ytRequest) return;
+    paintTrack();
+    if (!autoplay) { setPlaying(false); paintProgress(); }
+  }).catch((err) => {
+    if (req !== ytRequest) return;
+    Q.source = "none";
+    playerError("Video YouTube non disponibile: " + (err?.message || err));
+    const tipo = sourceType(b), src = audioSrc(b);
+    if (tipo !== "youtube" && src && !Q.tried[tipo]) {
+      avviaAudio(b, tipo, src, { req: ++ytRequest });
+      return;
+    }
+    if (b[B.audius] && !Q.tried.audius) {
+      avviaAudio(b, "audius", audiusStreamUrl(b[B.audius]), { req: ++ytRequest });
+      return;
+    }
+    blockYouTube();
+  });
+}
+
 function start({ autoplay = true, startAt = 0 } = {}) {
   const b = Q.list[Q.index]; if (!b) return;
   if (state.current && Q.source !== "none" && Q.source !== "sim") saveNow();
   stopSim(); stopClock();
-  Q.restoring = false; Q.pendingRestore = null;
+  Q.restoring = false; Q.pendingRestore = null; Q.tried = {};
   state.current = b; Q.simTime = 0; Q.simDur = Number(b[B.durata]) || CONFIG.durataPredefinita;
   $("#simNote").hidden = true; $("#ytBlocked").hidden = true;
-  const src = safeUrl(b[B.file]);
-  const video = b[B.youtube];
+  const tipo = sourceType(b);
+  const src = audioSrc(b);
   const req = ++ytRequest;
 
   audio.pause();
-  if (!video && yt) { try { yt.pauseVideo(); } catch { /* non pronto */ } }
+  if (tipo !== "youtube" && yt) { try { yt.pauseVideo(); } catch { /* non pronto */ } }
   setPlaying(false);
   paintTrack(); emit();
 
-  if (video) {
-    Q.source = "youtube"; audio.removeAttribute("src");
-    dock.hidden = false;
-    paintTrack();
-    // il player deve essere visibile quando parte (policy dei browser)
-    ensureYouTube(video, { autoplay, startAt }).then(() => {
-      if (req !== ytRequest) return;
-      paintTrack();
-      if (!autoplay) { setPlaying(false); paintProgress(); }
-    }).catch((err) => {
-      if (req !== ytRequest) return;
-      Q.source = "none";
-      playerError("Video YouTube non disponibile: " + (err?.message || err));
-      if (src) {
-        Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
-        audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
-        paintTrack();
-      } else {
-        useSimulation();
-      }
-    });
-  } else if (src) {
-    Q.source = "audio"; dock.hidden = true; full.classList.remove("has-video");
-    audio.src = src; audio.play().then(() => setPlaying(true)).catch(useSimulation);
-    paintTrack();
+  if (tipo === "youtube") {
+    avviaVideo(b, { autoplay, startAt, req });
+  } else if (tipo === "file" || tipo === "audius") {
+    avviaAudio(b, tipo, src, { autoplay, req });
   } else {
     Q.source = "none"; useSimulation();
   }
@@ -251,6 +295,7 @@ export function toggle() {
     else { setPlaying(true); runSim(); }
     return;
   }
+  if (Q.source === "none" && state.current) { start(); return; }
   if (Q.source === "audio" || (!Q.source && state.current)) {
     if (audio.paused) audio.play().then(() => setPlaying(true)).catch(useSimulation);
     else { audio.pause(); setPlaying(false); }
@@ -332,8 +377,17 @@ export function paintTrack() {
   $("#barTitle").textContent = b[B.titolo]; $("#barArtist").textContent = a ? a[A.nome] : "";
   $("#fullTitle").textContent = b[B.titolo];
   const fa = $("#fullArtist"); fa.textContent = a ? a[A.nome] : "Artista sconosciuto"; fa.href = a ? "#/artista/" + encodeURIComponent(a[A.id]) : "#/";
-  const daDove = { youtube: "Video · YouTube", audio: "File audio", sim: "Riproduzione simulata", blocked: "Video non incorporabile" };
-  $("#fullFrom").textContent = daDove[Q.source] || (hasVideo(b) ? "Video · YouTube" : "In riproduzione");
+  const daDove = {
+    youtube: "Video · YouTube",
+    audio: Q.provider === "audius" ? "Audius · senza pubblicità" : "File audio · senza pubblicità",
+    sim: "Riproduzione simulata",
+    blocked: "Video non incorporabile"
+  };
+  const tipo = sourceType(b);
+  $("#fullFrom").textContent = daDove[Q.source]
+    || (tipo === "audius" ? "Audius · senza pubblicità"
+      : tipo === "file" ? "File audio · senza pubblicità"
+      : tipo === "youtube" ? "Video · YouTube" : "In riproduzione");
   const videoOn = hasVideo(b) && Q.source === "youtube";
   dock.hidden = !videoOn;
   full.classList.toggle("has-video", videoOn);
@@ -366,6 +420,7 @@ export function restoreLast() {
   Q.orig = DB.brani.filter(hasAudio); Q.list = Q.orig.slice(); Q.index = Q.list.indexOf(b);
   if (Q.index < 0) return;
   Q.source = "none"; Q.pendingRestore = Math.max(0, Number(r.t) || 0);
+  Q.provider = sourceType(b);
   state.current = b; paintTrack(); setPlaying(false);
 }
 
@@ -413,8 +468,7 @@ export function initPlayer() {
   audio.addEventListener("pause", () => { if (Q.source === "audio" && !audio.ended) setPlaying(false); });
   audio.addEventListener("error", () => {
     if (Q.source !== "audio") return;
-    playerError("File audio non disponibile: uso la simulazione.");
-    useSimulation();
+    erroreAudio(state.current, Q.provider);
   });
 
   document.addEventListener("keydown", (e) => {

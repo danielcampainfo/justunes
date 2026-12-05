@@ -2,7 +2,7 @@
 import { A, B, P } from "./config.js";
 import { esc, fmt, cssUrl, gradient } from "./utils.js";
 import { icon } from "./icons.js";
-import { artistaDi, braniDi, braniPlaylist, hasAudio, genereNome } from "./data.js";
+import { artistaDi, braniDi, braniPlaylist, hasAudio, genereNome, sourceType } from "./data.js";
 import { coverOfTrack } from "./covers.js";
 import { isFav } from "./store.js";
 
@@ -42,6 +42,14 @@ export function coverStyle(item, kind) {
 export const favBtn = (b, cls = "t-fav") => { const on = isFav(b[B.id]);
   return `<button class="${cls}${on ? " on" : ""}" data-act="fav" data-id="${esc(b[B.id])}" aria-label="${on ? "Togli dai preferiti" : "Aggiungi ai preferiti"}" aria-pressed="${on}">${icon(on ? "heartfill" : "heart")}</button>`; };
 
+export function sourceTag(b) {
+  const t = sourceType(b);
+  if (t === "file") return `<em class="tag-src adfree" title="File audio locale: nessun annuncio">MP3 · senza pub.</em>`;
+  if (t === "audius") return `<em class="tag-src adfree" title="Stream Audius: nessun annuncio">Audius · senza pub.</em>`;
+  if (t === "youtube") return `<em class="tag-src yt" title="Video YouTube: possono comparire annunci">YouTube</em>`;
+  return `<em class="tag-off">audio mancante</em>`;
+}
+
 export function trackRow(b, ctx, n) {
   const a = artistaDi(b);
   const meta = [genereNome(b[B.genere]), b[B.anno]].filter(Boolean).map(esc).join(" · ");
@@ -49,7 +57,7 @@ export function trackRow(b, ctx, n) {
     <div class="t-idx"><span class="num">${n}</span><span class="ic-play">${icon("play")}</span><span class="ic-pause">${icon("pause")}</span><span class="eq"><i></i><i></i><i></i></span></div>
     ${cover(b, "brano")}
     <div class="t-main">
-      <div class="t-title">${esc(b[B.titolo])}${hasAudio(b) ? "" : '<em class="tag-off">audio mancante</em>'}</div>
+      <div class="t-title">${esc(b[B.titolo])}${sourceTag(b)}</div>
       <div class="t-sub">${a ? `<a href="#/artista/${enc(a[A.id])}">${esc(a[A.nome])}</a>` : "Artista sconosciuto"}${meta ? " · " + meta : ""}</div>
     </div>
     ${favBtn(b)}

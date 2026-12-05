@@ -1,8 +1,12 @@
 # JusTunes
 
-Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su **Supabase**, account utente e brani riprodotti da **YouTube**. La grafica riprende il progetto originale: palette vinile, sidebar, pannello artista e giradischi a tutto schermo.
+Player musicale in stile vintage (vanilla JS, PWA installabile) con catalogo su **Supabase**, account utente e tre sorgenti audio:
 
-> La musica arriva dai video YouTube. Per evitare la pubblicità apri JusTunes in **Brave** (o installa la PWA da Brave) e lascia attivi gli Shields.
+1. **MP3 locali** nella cartella `audio/` — nessun annuncio;
+2. **stream Audius** — nessun annuncio;
+3. **video YouTube incorporato** — solo per i brani non disponibili altrove.
+
+La grafica riprende il progetto originale: palette vinile, sidebar, pannello artista e giradischi a tutto schermo.
 
 **Demo online:** <https://danielcampainfo.github.io/justunes/> — già collegata al database Supabase; registrati per creare il tuo account.
 
@@ -17,10 +21,10 @@ Con le chiavi Supabase già presenti in `js/config.js`, l'app usa il database re
 Serve un piccolo server perché i browser bloccano `fetch` da `file://`:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8765
 ```
 
-Apri <http://localhost:8000>. Crea un account demo: la sessione e i preferiti restano in quel browser. La modalità demo è indicata nella schermata di accesso.
+Apri <http://localhost:8765>. Crea un account: la sessione e i preferiti restano in quel browser.
 
 > Usa `localhost`, non `127.0.0.1`: quando la pagina è servita da un indirizzo IP, YouTube può rifiutare l'incorporamento dei video. Con `localhost` (e sul sito pubblicato) il player funziona regolarmente.
 
@@ -33,12 +37,16 @@ Apri <http://localhost:8000>. Crea un account demo: la sessione e i preferiti re
 
 ### 2. Crea le tabelle e carica il catalogo
 
-Esegui i file in quest'ordine:
+Per un progetto nuovo esegui i file in quest'ordine:
 
 1. `supabase/schema.sql` — tabelle, relazioni, indici, trigger del profilo e policy RLS.
-2. `supabase/seed.sql` — 49 brani, artisti, album, generi, etichette e playlist iniziali.
+2. `supabase/seed.sql` — catalogo completo: **88 brani**, 59 artisti, 47 album, 6 playlist, 114 righe in `playlist_brani`, 10 generi e 6 etichette.
 
 Lo script è pensato per un progetto nuovo. Se lo riesegui su un progetto già popolato, le righe esistenti non vengono duplicate (`on conflict do nothing`).
+
+Se il progetto è già installato con il catalogo precedente (49 brani), esegui invece:
+
+- `supabase/aggiungi-catalogo-2026.sql` — aggiunge la colonna `audius_id`, i nuovi generi/etichette/artisti/album, le 15 tracce di Neffa, le 14 hit e i 10 brani Audius. Non tocca gli account.
 
 > **Se compare l'errore** `column "id" referenced in foreign key constraint does not exist`, nel progetto Supabase sono rimaste tabelle create a metà da un tentativo precedente. Esegui `supabase/installa-da-zero.sql`: elimina solo le tabelle JusTunes e reinstalla schema e catalogo da zero (gli account di `auth.users` non vengono toccati).
 
@@ -88,7 +96,7 @@ Da questo momento:
 | `generi` | generi musicali |
 | `etichette` | etichette discografiche |
 | `album` | album/singoli, collegati ad artista ed etichetta |
-| `brani` | catalogo: YouTube, MP3 locale, durata, anno, copertina |
+| `brani` | catalogo: YouTube, Audius, MP3 locale, durata, anno, copertina |
 | `playlist` | playlist pubbliche o private, con proprietario |
 | `playlist_brani` | relazione N:M playlist ↔ brani, con posizione |
 | `interpreta` | relazione N:M brani ↔ artisti (featuring) |
@@ -98,15 +106,92 @@ Da questo momento:
 | `ascolti` | storico ascolti (base per classifiche) |
 | `recensioni` | voti e recensioni degli utenti |
 
-Il diagramma E/R originale è stato usato come ispirazione: `UTENTE`, `ARTISTA`, `BRANO`, `PLAYLIST`, `GENERE`, `SEGUE`, `SALVA`, `CREA`, `CONTIENE`, `INTERPRETA`, `CLASSIFICA` (tramite `recensioni`/`ascolti`), `FA_PARTE` (tramite `brani.album_id`).
-
 ### Campi principali di `brani`
 
-- `youtube_id`: ID video YouTube di 11 caratteri. Se presente, il player usa il video.
-- `url_file_audio`: percorso MP3 locale (es. `audio/All_Mine.mp3`) usato come fallback.
+- `url_file_audio` → `file` nell'app: percorso MP3 locale (es. `audio/All_Mine.mp3`). Ha la priorità.
+- `audius_id`: ID della traccia Audius; lo stream è `https://api.audius.co/v1/tracks/<id>/stream?app_name=JusTunes`.
+- `youtube_id`: ID video YouTube di 11 caratteri, usato solo se non ci sono MP3 o Audius.
 - `durata_secondi`, `anno_pubblicazione`: metadati.
-- `copertina`: se vuota, l'app usa la miniatura YouTube `https://i.ytimg.com/vi/<id>/hqdefault.jpg`.
+- `copertina`: se vuota, l'app usa la miniatura YouTube `https://i.ytimg.com/vi/<id>/hqdefault.jpg` oppure una sfumatura generata.
 - `creato_da`: utente che ha aggiunto il brano con il form.
+
+### Catalogo 2026
+
+Il catalogo attuale contiene:
+
+- **88 brani**, 59 artisti, 47 album, 6 playlist;
+- l'album **«Neffa e i Messaggeri della Dopa»** (1996, 15 tracce);
+- **14 hit del momento** (snapshot della classifica Spotify Italia del 2 dicembre 2026, fonte kworb);
+- **10 brani Audius** selezionati tra i trending, riproducibili senza pubblicità;
+- **30 brani senza pubblicità** in totale: 20 MP3 locali + 10 Audius;
+- **58 brani disponibili solo su YouTube**.
+
+Le hit sono uno snapshot statico, non una classifica aggiornata automaticamente. Per aggiornarle basta modificare `data/brani.json` e `data/playlist_brani.json` (o il database) e incrementare la versione del service worker.
+
+## Senza pubblicità: come funziona
+
+Il player sceglie la sorgente in questo ordine:
+
+1. **MP3 locale** (`url_file_audio`) — badge `MP3 · senza pub.`;
+2. **stream Audius** (`audius_id`) — badge `Audius · senza pub.`;
+3. **video YouTube** (`youtube_id`) — badge `YouTube`.
+
+Se una sorgente audio fallisce, il player passa automaticamente alla successiva (MP3 → Audius → YouTube) senza simulare la riproduzione. Se il video YouTube rifiuta l'incorporamento e non esiste un'alternativa, mostra il pulsante **Apri su YouTube**.
+
+Dove trovare i brani senza pubblicità:
+
+- la sezione **Senza pubblicità** in home;
+- la playlist **Senza pubblicità** (`#/playlist/p6`);
+- il filtro **Solo senza pubblicità** nei risultati di ricerca.
+
+> **Limite di YouTube:** gli annunci sono inseriti da YouTube nel suo player. JusTunes non può rimuoverli legalmente. Per i 58 brani disponibili solo su YouTube restano possibili pre-roll/mid-roll. Le mitigazioni sono **Brave Shields** o **YouTube Premium**, non una funzione dell'app.
+
+## Dati salvati, profilo e Supabase
+
+La pagina **Profilo e dati** (`#/profilo`, raggiungibile dalla sidebar o dal menu utente) mostra:
+
+- nome, email, data di registrazione e ID dell'account;
+- numero di preferiti, playlist visibili, brani in catalogo e brani senza pubblicità;
+- i link diretti alla Dashboard Supabase;
+- query SQL copiabili per vedere i propri dati.
+
+### Dove sono i dati su Supabase
+
+Apri la Dashboard del progetto e usa queste sezioni:
+
+| Cosa | Dove |
+| --- | --- |
+| Account registrati (email, data, ultimo accesso) | **Authentication → Users** |
+| Profilo (nome, cognome, avatar) | **Table Editor → `utenti`** |
+| Preferiti | **Table Editor → `preferiti`** |
+| Playlist e brani delle playlist | **Table Editor → `playlist`, `playlist_brani`** |
+| Catalogo | **Table Editor → `brani`, `artisti`, `album`, `generi`** |
+| Query personalizzate | **SQL Editor** |
+
+Le policy RLS mostrano a ogni utente solo le proprie righe personali; il catalogo è pubblico in lettura. La chiave `publishable` nel frontend è prevista: la sicurezza non dipende dal nasconderla.
+
+In **modalità demo** (chiavi Supabase rimosse) account, preferiti e playlist restano nel `localStorage` del browser e non compaiono nella Dashboard.
+
+## Schema ER e schema logico
+
+Immagini pronte per la documentazione:
+
+- **Schema ER concettuale:** [`docs/schema-er.png`](docs/schema-er.png) · [`docs/schema-er.svg`](docs/schema-er.svg)
+- **Schema logico completo:** [`docs/schema-logico.png`](docs/schema-logico.png) · [`docs/schema-logico.svg`](docs/schema-logico.svg)
+
+Lo schema logico mostra tutte le **14 tabelle**, le colonne, i tipi, le chiavi primarie (`PK`) e le chiavi esterne (`FK`), con le relazioni in notazione crow's foot. Lo schema ER mostra le 7 entità principali e le 14 relazioni, con le cardinalità.
+
+I sorgenti modificabili sono `docs/schema-er.mmd` e `docs/schema-logico.mmd` (Mermaid). Per rigenerare le immagini puoi incollarli in <https://mermaid.live> e esportare PNG/SVG.
+
+### Riprodurre lo schema su buildER
+
+1. Apri <https://signortynam.github.io/buildER/>.
+2. Scegli **Importa SQL (.sql)** e carica `supabase/schema-buildER.sql`.
+3. Seleziona il dialetto **PostgreSQL**, poi **Analizza codice**.
+4. Controlla l'anteprima logica, premi **Avanti** e infine **Importa**.
+5. Nella vista **Concettuale** puoi trascinare entità e attributi per sistemare il layout; con **Esporta** salvi PNG, JPEG o SVG.
+
+`schema-buildER.sql` contiene solo i `CREATE TABLE` (la beta di buildER accetta solo quelli). Lo schema completo per Supabase, con indici, trigger e RLS, resta `supabase/schema.sql`.
 
 ## Aggiungere un brano da YouTube
 
@@ -116,55 +201,47 @@ Il diagramma E/R originale è stato usato come ispirazione: `UTENTE`, `ARTISTA`,
 4. Premi **Compila**: titolo e anteprima vengono letti da YouTube oEmbed.
 5. Scegli artista, genere e anno; salva.
 
-Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` (demo). Se il video non è incorporabile, il player lo dice e mostra **Apri su YouTube**; per i brani con MP3 locale passa automaticamente al file audio.
-
-## YouTube, Brave e pubblicità
-
-- L'app usa il **player ufficiale YouTube incorporato**: il video si vede e si ascolta dentro JusTunes, senza scaricare o estrarre l'audio. Non esiste un modo legale e stabile per ottenere lo stesso risultato con stream audio separati.
-- La pubblicità è inserita da YouTube nel suo player. JusTunes non aggiunge annunci, ma non può rimuovere quelli di YouTube senza violarne i termini. Gli **Shields** di Brave li bloccano anche negli iframe: apri l'app dentro Brave, oppure installala come PWA da Brave (menu → *Installa app*).
-- Se con Shields *Aggressive* il video non parte, imposta Shields su **Standard** per il sito: a volte la modalità aggressiva blocca anche il player.
-- I 49 brani del catalogo sono stati verificati: i 29 senza MP3 di riserva si caricano nel player, gli altri 20 hanno anche il file audio locale come fallback. Il pulsante **Apri su YouTube** compare solo se il proprietario del video ha disattivato l'incorporamento: è una scelta dell'etichetta, non un errore dell'app, e non è aggirabile legalmente.
-- La riproduzione automatica può essere bloccata dal browser finché non c'è un gesto dell'utente (tap/click): premi play una volta.
+Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` (demo). Se il video non è incorporabile, il player lo dice e mostra **Apri su YouTube**; per i brani con MP3 o Audius passa automaticamente all'audio senza pubblicità.
 
 ## Struttura
 
 ```
-index.html            pagina unica (routing a hash)
-manifest.json         configurazione PWA
-sw.js                 service worker (shell offline)
-css/base.css          palette, reset, tipografia
-css/layout.css        griglia desktop
-css/components.css    card, liste, chip
-css/player.css        player, giradischi, mini video YouTube
-css/auth.css          accesso, registrazione, menu utente
-css/forms.css         form "Aggiungi brano"
-js/main.js            avvio, routing, eventi, PWA
-js/config.js          URL/anon key Supabase e nomi dei campi
-js/supabase.js        client Supabase
-js/auth.js            login, registrazione, sessione, demo locale
-js/auth-ui.js         schermata di accesso e menu utente
-js/data.js            caricamento Supabase/JSON, aggiunta brani e playlist
-js/views.js           pagine
-js/components.js      componenti HTML
-js/player.js          YouTube IFrame API + MP3 + simulazione
-js/covers.js          copertine automatiche (YouTube/ID3/iTunes)
-js/store.js           preferiti per utente e punto di ripresa
-js/add-track.js       form di import da YouTube
-js/vendor/            libreria Supabase (UMD)
-data/*.json           catalogo demo
-supabase/schema.sql   schema del database
-supabase/seed.sql     catalogo iniziale (49 brani)
-audio/                MP3 locali (fallback)
-img/covers/           copertine personalizzate
+index.html                     pagina unica (routing a hash)
+manifest.json                  configurazione PWA
+sw.js                          service worker (shell offline, cache v9)
+css/                           palette, layout, componenti, player, form, auth
+js/main.js                     avvio, routing, eventi, PWA
+js/config.js                   URL/chiave Supabase e nomi dei campi
+js/supabase.js                 client Supabase
+js/auth.js                     login, registrazione, sessione, demo locale
+js/auth-ui.js                  schermata di accesso e menu utente
+js/data.js                     caricamento Supabase/JSON, priorità sorgenti audio
+js/views.js                    pagine (home, ricerca, profilo, playlist…)
+js/components.js               componenti HTML e badge sorgente
+js/player.js                   MP3 → Audius → YouTube, coda e ripresa
+js/store.js                    preferiti per utente e punto di ripresa
+js/add-track.js                form di import da YouTube
+data/*.json                    catalogo demo (88 brani)
+supabase/schema.sql            schema completo Supabase
+supabase/seed.sql              catalogo completo (88 brani)
+supabase/aggiungi-catalogo-2026.sql  migrazione per un DB già installato
+supabase/installa-da-zero.sql  reinstallazione completa
+supabase/schema-buildER.sql    solo CREATE TABLE, per buildER
+docs/schema-er.*               immagine e sorgente Mermaid dello schema ER
+docs/schema-logico.*           immagine e sorgente Mermaid dello schema logico
+scripts/                       generatori dei dati e del catalogo
+audio/                         MP3 locali (senza pubblicità)
+img/covers/                    copertine personalizzate
 ```
 
 ## Pagine
 
-- **Home**: tessere, playlist, artisti, brani popolari e catalogo.
+- **Home**: tessere, playlist, artisti, brani popolari, sezione Senza pubblicità e catalogo.
 - **Artisti** e dettaglio artista.
 - **Playlist** e dettaglio playlist.
-- **Ricerca** per brano, artista, playlist e genere.
+- **Ricerca** per brano, artista, playlist e genere, con filtro senza pubblicità.
 - **Preferiti** dell'account.
+- **Profilo e dati**: riepilogo account, statistiche, link alla Dashboard Supabase e query SQL.
 - **Libreria** (sidebar; su telefono è una tab).
 - **Aggiungi brano** da YouTube.
 - **Giradischi**: schermata a tutto schermo con vinile o video.
@@ -173,9 +250,11 @@ img/covers/           copertine personalizzate
 
 ### GitHub Pages
 
-1. Carica il contenuto della cartella `justunes-main` in una repository pubblica.
+1. Carica il contenuto della cartella in una repository pubblica.
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
+
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v9`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 
@@ -187,14 +266,18 @@ Netlify, Vercel, Cloudflare Pages o qualsiasi hosting statico: non serve un back
 | --- | --- |
 | «Supabase non è configurato…» / modalità demo | `SUPABASE_URL` e `SUPABASE_ANON_KEY` in `js/config.js`; ricarica con Ctrl+F5 |
 | «Errore nel caricamento di "brani"…» | Hai eseguito `supabase/schema.sql` e `supabase/seed.sql`? Il progetto è in pausa? |
+| Il catalogo è fermo a 49 brani | Esegui `supabase/aggiungi-catalogo-2026.sql` (o `installa-da-zero.sql`) e ricarica |
 | «Impossibile leggere il profilo» | Trigger `handle_new_user` e tabella `utenti`; controlla i log Supabase |
+| Audius non parte | Lo stream richiede rete e un ID valido; il player passa a YouTube se disponibile |
 | «Video non incorporabile» | Il proprietario ha disabilitato l'embed: usa **Apri su YouTube** in Brave |
 | Il video non parte | Premi play (autoplay bloccato), controlla Shields di Brave, verifica la connessione |
 | Login dice «conferma la tua email» | Conferma l'email oppure disattiva *Confirm email* in Supabase (solo sviluppo) |
 | Preferito non salvato | RLS `preferiti` e sessione attiva; controlla la console |
+| Il profilo non mostra i dati | Sei in modalità demo? I dati demo sono nel `localStorage`, non in Supabase |
 
 ## Note
 
-- I 49 brani demo hanno tutti un `youtube_id` valido e la miniatura YouTube come copertina; i 20 MP3 locali restano come fallback. L'incorporamento dei video musicali dipende dalle autorizzazioni del proprietario e dall'area geografica.
+- I 20 MP3 locali e i 10 stream Audius sono senza pubblicità. Gli altri 58 brani usano il player YouTube ufficiale e possono avere annunci inseriti da YouTube.
+- L'incorporamento dei video musicali dipende dalle autorizzazioni del proprietario e dall'area geografica.
 - La modalità demo non è pensata per la produzione: password hashate solo localmente e dati nel `localStorage`.
 - Usa solo musica di cui hai i diritti o con licenza appropriata.

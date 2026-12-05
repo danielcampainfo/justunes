@@ -95,6 +95,7 @@ create table if not exists public.brani (
   anno_pubblicazione integer,
   url_file_audio text not null default '',
   youtube_id text,
+  audius_id text,
   copertina text not null default '',
   numero_traccia integer,
   esplicito boolean not null default false,

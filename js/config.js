@@ -48,8 +48,8 @@ export const CONFIG = {
   campi: {
     artista:  { id: "id", nome: "nome", bio: "bio", paese: "paese", foto: "foto", tipo: "tipo" },
     brano:    { id: "id", titolo: "titolo", artista: "artista_id", durata: "durata_s", genere: "genere_id",
-                album: "album_id", anno: "anno", file: "file", youtube: "youtube_id", copertina: "copertina",
-                numero: "numero_traccia", esplicito: "esplicito", bpm: "bpm" },
+                album: "album_id", anno: "anno", file: "file", youtube: "youtube_id", audius: "audius_id",
+                copertina: "copertina", numero: "numero_traccia", esplicito: "esplicito", bpm: "bpm" },
     album:    { id: "id", titolo: "titolo", artista: "artista_id", anno: "anno", tipo: "tipo", copertina: "copertina", etichetta: "etichetta_id" },
     genere:   { id: "id", nome: "nome", descrizione: "descrizione", colore: "colore" },
     etichetta:{ id: "id", nome: "nome", paese: "paese", anno: "anno_fondazione" },

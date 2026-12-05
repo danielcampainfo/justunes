@@ -93,6 +93,9 @@
   color:var(--text);font-weight:700;font-size:.84rem}
 .user-logout:hover{background:#ede0d41a}
 .user-logout svg{width:18px;height:18px}
+.user-link{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;color:var(--text);font-weight:700;font-size:.84rem}
+.user-link:hover{background:#ede0d41a}
+.user-link svg{width:18px;height:18px}
 
 @media (max-width:980px){
   .auth-shell{grid-template-columns:1fr;max-width:560px}

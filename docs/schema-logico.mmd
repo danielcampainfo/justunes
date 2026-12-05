@@ -1,0 +1,131 @@
+erDiagram
+    UTENTI {
+        uuid id PK
+        text nome
+        text cognome
+        text email
+        text avatar_url
+        timestamptz data_registrazione
+    }
+    GENERI {
+        text id PK
+        text nome
+        text descrizione
+        text colore
+    }
+    ETICHETTE {
+        text id PK
+        text nome
+        text paese
+        integer anno_fondazione
+    }
+    ARTISTI {
+        text id PK
+        text nome
+        text biografia
+        text immagine_profilo_url
+        text paese
+        text tipo
+        uuid creato_da FK
+        timestamptz creato_il
+    }
+    ALBUM {
+        text id PK
+        text titolo
+        text artista_id FK
+        text etichetta_id FK
+        integer anno
+        text tipo
+        text copertina
+    }
+    BRANI {
+        text id PK
+        text titolo
+        text artista_id FK
+        text album_id FK
+        text genere_id FK
+        integer durata_secondi
+        integer anno_pubblicazione
+        text url_file_audio
+        text youtube_id
+        text audius_id
+        text copertina
+        integer numero_traccia
+        boolean esplicito
+        integer bpm
+        uuid creato_da FK
+        timestamptz creato_il
+    }
+    PLAYLIST {
+        text id PK
+        text nome
+        text descrizione
+        text copertina
+        boolean pubblica
+        uuid utente_id FK
+        timestamptz data_creazione
+    }
+    PLAYLIST_BRANI {
+        text playlist_id PK,FK
+        text brano_id PK,FK
+        integer posizione
+        timestamptz data_aggiunta
+    }
+    INTERPRETA {
+        text brano_id PK,FK
+        text artista_id PK,FK
+        text ruolo
+    }
+    PREFERITI {
+        uuid utente_id PK,FK
+        text brano_id PK,FK
+        timestamptz data_aggiunta
+    }
+    SEGUE {
+        uuid utente_id PK,FK
+        text artista_id PK,FK
+        timestamptz data_seguimento
+    }
+    SALVA {
+        uuid utente_id PK,FK
+        text playlist_id PK,FK
+        timestamptz data_salvataggio
+    }
+    ASCOLTI {
+        bigint id PK
+        uuid utente_id FK
+        text brano_id FK
+        integer durata_ascoltata_secondi
+        text dispositivo
+        timestamptz data_ascolto
+    }
+    RECENSIONI {
+        uuid id PK
+        uuid utente_id FK
+        text brano_id FK
+        integer voto
+        text testo
+        timestamptz data_recensione
+    }
+
+    UTENTI ||--o{ PLAYLIST : possiede
+    UTENTI ||--o{ BRANI : crea
+    UTENTI ||--o{ PREFERITI : preferisce
+    UTENTI ||--o{ SEGUE : segue
+    UTENTI ||--o{ SALVA : salva
+    UTENTI ||--o{ ASCOLTI : ascolta
+    UTENTI ||--o{ RECENSIONI : recensisce
+    ARTISTI ||--o{ ALBUM : pubblica
+    ETICHETTE ||--o{ ALBUM : produce
+    ARTISTI ||--o{ BRANI : interpreta
+    ALBUM ||--o{ BRANI : contiene
+    GENERI ||--o{ BRANI : classifica
+    PLAYLIST ||--o{ PLAYLIST_BRANI : include
+    BRANI ||--o{ PLAYLIST_BRANI : ""
+    BRANI ||--o{ INTERPRETA : ""
+    ARTISTI ||--o{ INTERPRETA : partecipa
+    BRANI ||--o{ PREFERITI : preferito
+    ARTISTI ||--o{ SEGUE : seguito
+    PLAYLIST ||--o{ SALVA : salvata
+    BRANI ||--o{ ASCOLTI : ascoltato
+    BRANI ||--o{ RECENSIONI : recensito

@@ -366,5 +366,109 @@
     "bio": "Duo di produttori house statunitensi.",
     "foto": "",
     "tipo": "gruppo"
+  },
+  {
+    "id": "a_neffa",
+    "nome": "Neffa",
+    "paese": "Italia",
+    "tipo": "solista",
+    "bio": "Rapper, cantautore e produttore italiano, pioniere dell'hip hop italiano.",
+    "foto": ""
+  },
+  {
+    "id": "a_sfera_ebbasta",
+    "nome": "Sfera Ebbasta",
+    "paese": "Italia",
+    "tipo": "solista",
+    "bio": "Rapper e trapper italiano, tra gli artisti più ascoltati in Italia.",
+    "foto": ""
+  },
+  {
+    "id": "a_geolier",
+    "nome": "Geolier",
+    "paese": "Italia",
+    "tipo": "solista",
+    "bio": "Rapper italiano della scena napoletana.",
+    "foto": ""
+  },
+  {
+    "id": "a_kid_yugi",
+    "nome": "Kid Yugi",
+    "paese": "Italia",
+    "tipo": "solista",
+    "bio": "Rapper italiano.",
+    "foto": ""
+  },
+  {
+    "id": "a_alfa",
+    "nome": "Alfa",
+    "paese": "Italia",
+    "tipo": "solista",
+    "bio": "Cantautore e rapper italiano.",
+    "foto": ""
+  },
+  {
+    "id": "a_fer_bronckers",
+    "nome": "Fer Bronckers",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Producer e DJ techno sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_santoritmo",
+    "nome": "SantoRitmo",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Artista tech house sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_false_dawn",
+    "nome": "False Dawn",
+    "paese": "",
+    "tipo": "gruppo",
+    "bio": "Progetto electronic sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_grixxly",
+    "nome": "Grixxly",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Artista hip-hop sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_avvz",
+    "nome": "Avvz",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Producer electronic sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_beetlejuke",
+    "nome": "Beetlejuke",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Producer e DJ sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_craymak",
+    "nome": "CRaymak",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Producer future bass sulla piattaforma Audius.",
+    "foto": ""
+  },
+  {
+    "id": "a_isaak",
+    "nome": "isaak",
+    "paese": "",
+    "tipo": "solista",
+    "bio": "Artista electronic sulla piattaforma Audius.",
+    "foto": ""
   }
 ]
