@@ -18,6 +18,9 @@ let avviata = false;
 
 /* ---------- routing ---------- */
 function route() {
+  // Prima del caricamento del catalogo (utente non ancora autenticato) non
+  // c'è nulla da disegnare: la schermata di accesso resta visibile.
+  if (!DB.brani) return;
   const [, page = "", arg = ""] = location.hash.split("/");
   const val = arg ? decodeURIComponent(arg) : "";
   const name = page || "home";

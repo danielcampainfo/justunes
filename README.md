@@ -216,7 +216,7 @@ Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` 
 ```
 index.html                     pagina unica (routing a hash)
 manifest.json                  configurazione PWA
-sw.js                          service worker (shell offline, cache v11)
+sw.js                          service worker (shell offline, cache v12)
 css/                           palette, layout, componenti, player, form, auth
 js/main.js                     avvio, routing, eventi, PWA
 js/config.js                   URL/chiave Supabase e nomi dei campi
@@ -262,7 +262,7 @@ img/covers/                    copertine personalizzate
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v11`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v12`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 
