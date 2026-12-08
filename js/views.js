@@ -12,10 +12,18 @@ const enc = encodeURIComponent;
 const saluto = () => { const h = new Date().getHours(); return h < 12 ? "Buongiorno" : h < 18 ? "Buon pomeriggio" : "Buonasera"; };
 const same = (a, b) => String(a) === String(b);
 
+/** In modalità senza pubblicità restano solo MP3 locali e stream Audius. */
+export const visibili = (list) => state.adFreeOnly ? list.filter(isAdFree) : list;
+export const nascosti = (list) => state.adFreeOnly ? list.filter(b => !isAdFree(b)).length : 0;
+
 export function home() {
-  const tiles = [...DB.playlist.map(p => tile(p, "playlist")), ...DB.brani.map(b => tile(b, "brano"))].slice(0, 6);
+  const brani = visibili(DB.brani);
+  const tiles = [...DB.playlist.map(p => tile(p, "playlist")), ...brani.map(b => tile(b, "brano"))].slice(0, 6);
   const nome = currentProfile()?.nome;
   const adFree = DB.brani.filter(isAdFree);
+  const mode = state.adFreeOnly
+    ? `<button class="chip active" type="button" data-adfree="0">Modalità senza pubblicità attiva</button>`
+    : `<button class="chip" type="button" data-adfree="1">Attiva modalità senza pubblicità</button>`;
   return `<h1 class="greeting">${saluto()}${nome ? ", " + esc(nome) : ""}</h1>
     <div class="tiles">${tiles.join("")}</div>
     <section class="section"><div class="section-head"><h2>Playlist per te</h2><a href="#/playlist">Mostra tutto</a></div>
@@ -23,11 +31,12 @@ export function home() {
     <section class="section"><div class="section-head"><h2>I tuoi artisti</h2><a href="#/artisti">Mostra tutto</a></div>
       <div class="cards">${DB.artisti.map(artistCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Brani popolari</h2></div>
-      <div class="cards">${DB.brani.slice(0, 8).map(trackCard).join("")}</div></section>
-    <section class="section"><div class="section-head"><h2>Senza pubblicità</h2><a href="#/playlist/p6">Apri la playlist</a></div>
-      <p class="page-lead">MP3 locali e stream Audius: nessun annuncio. I brani disponibili solo su YouTube restano nel catalogo con l'etichetta <strong>YouTube</strong>.</p>
+      <div class="cards">${brani.slice(0, 8).map(trackCard).join("")}</div></section>
+    <section class="section"><div class="section-head"><h2>Senza pubblicità</h2>
+      <div class="head-actions"><a href="#/playlist/p6">Apri la playlist</a>${mode}</div></div>
+      <p class="page-lead">MP3 locali e stream Audius: nessun annuncio e riproduzione in background. I brani disponibili solo su YouTube restano nel catalogo con l'etichetta <strong>YouTube</strong>; attiva la modalità senza pubblicità per nasconderli e ascoltare solo sorgenti senza annunci.</p>
       <div class="cards">${adFree.slice(0, 8).map(trackCard).join("")}</div></section>
-    <section class="section"><div class="section-head"><h2>Tutti i brani</h2></div>${trackList(DB.brani, "home")}</section>`;
+    <section class="section"><div class="section-head"><h2>Tutti i brani</h2>${state.adFreeOnly ? `<span class="page-lead">${nascosti(DB.brani)} brani solo YouTube nascosti</span>` : ""}</div>${trackList(brani, "home")}</section>`;
 }
 
 export function artisti() {
@@ -37,22 +46,22 @@ export function artisti() {
 export function artista(id) {
   const a = artistaById(id);
   if (!a) return `<div class="empty">Artista non trovato. <a href="#/artisti"><u>Torna agli artisti</u></a></div>`;
-  const l = braniDi(a);
+  const tutti = braniDi(a), l = visibili(tutti), nascostiN = nascosti(tutti);
   return `<div class="detail round">${cover(a, "artista")}
       <div><p class="eyebrow">Artista${a[A.paese] ? " · " + esc(a[A.paese]) : ""}</p><h1>${esc(a[A.nome])}</h1><p>${esc(a[A.bio] || "")}</p></div></div>
     ${l.length ? `<div class="actions"><button class="fab" data-playall="artista:${esc(a[A.id])}" aria-label="Riproduci tutto">${icon("play")}</button></div>` : ""}
-    <section><div class="section-head"><h2>Brani</h2></div>${trackList(l, "artista:" + a[A.id])}</section>`;
+    <section><div class="section-head"><h2>Brani</h2>${nascostiN ? `<span class="page-lead">${nascostiN} solo YouTube nascosti</span>` : ""}</div>${trackList(l, "artista:" + a[A.id])}</section>`;
 }
 
 export function playlist(id) {
   if (!id) return `<h1 class="greeting">Playlist</h1><div class="cards">${DB.playlist.map(playlistCard).join("")}</div>`;
   const p = playlistById(id);
   if (!p) return `<div class="empty">Playlist non trovata. <a href="#/playlist"><u>Torna alle playlist</u></a></div>`;
-  const l = braniPlaylist(p);
+  const tutti = braniPlaylist(p), l = visibili(tutti), nascostiN = nascosti(tutti);
   return `<div class="detail">${cover(p, "playlist")}
       <div><p class="eyebrow">Playlist</p><h1>${esc(p[P.nome])}</h1><p>${esc(p[P.descrizione] || "")}</p></div></div>
     ${l.length ? `<div class="actions"><button class="fab" data-playall="playlist:${esc(p[P.id])}" aria-label="Riproduci tutto">${icon("play")}</button></div>` : ""}
-    <section>${trackList(l, "playlist:" + p[P.id])}</section>`;
+    <section>${nascostiN ? `<p class="page-lead">${nascostiN} brani solo YouTube nascosti dalla modalità senza pubblicità.</p>` : ""}${trackList(l, "playlist:" + p[P.id])}</section>`;
 }
 
 const matches = (q, ...vals) => vals.some(v => String(v ?? "").toLowerCase().includes(q));
@@ -79,9 +88,12 @@ export function cerca(q) {
     <button class="chip${state.adFreeOnly ? "" : " active"}" type="button" data-adfree="0">Tutti i brani</button>
     <button class="chip${state.adFreeOnly ? " active" : ""}" type="button" data-adfree="1">Solo senza pubblicità</button>
   </div>`;
+  const vuoto = state.adFreeOnly
+    ? `<div class="empty">Nessun brano senza pubblicità per questa ricerca. <button class="chip" type="button" data-adfree="0">Mostra tutti i brani</button></div>`
+    : none("Nessun brano.");
   return `<h1 class="greeting" style="font-size:1.8rem">Risultati per “${esc(q)}”</h1>
     ${filtro}
-    <section><div class="section-head"><h2>Brani</h2></div>${r.brani.length ? trackList(r.brani, "cerca:" + q) : none("Nessun brano.")}</section>
+    <section><div class="section-head"><h2>Brani</h2></div>${r.brani.length ? trackList(r.brani, "cerca:" + q) : vuoto}</section>
     <section class="section"><div class="section-head"><h2>Artisti</h2></div>${r.artisti.length ? `<div class="cards">${r.artisti.map(artistCard).join("")}</div>` : none("Nessun artista.")}</section>
     <section class="section"><div class="section-head"><h2>Playlist</h2></div>${r.playlist.length ? `<div class="cards">${r.playlist.map(playlistCard).join("")}</div>` : none("Nessuna playlist.")}</section>`;
 }
@@ -89,11 +101,12 @@ const GBG = ["#7f5539", "#9c6644", "#b08968", "#6b4630", "#8a5a3c", "#a47551"];
 const genreBg = (g) => GBG[[...g].reduce((s, c) => s + c.charCodeAt(0), 0) % GBG.length];
 
 export function preferiti() {
-  const f = favIds(), l = DB.brani.filter(b => f.has(String(b[B.id])));
+  const f = favIds(), tutti = DB.brani.filter(b => f.has(String(b[B.id]))), l = visibili(tutti);
+  const nascostiN = nascosti(tutti);
   return `<div class="detail"><div class="cov fav-cover">${icon("heartfill")}</div>
-      <div><small>Playlist</small><h1>Brani preferiti</h1><p>${l.length} brani</p></div></div>
+      <div><small>Playlist</small><h1>Brani preferiti</h1><p>${l.length} brani${nascostiN ? ` · ${nascostiN} solo YouTube nascosti` : ""}</p></div></div>
     ${l.length ? `<div class="actions"><button class="fab" data-playall="preferiti" aria-label="Riproduci tutto">${icon("play")}</button></div>
-    <section>${trackList(l, "preferiti")}</section>` : `<div class="empty">Non hai ancora preferiti. Premi il cuore accanto a un brano per aggiungerlo.</div>`}`;
+    <section>${trackList(l, "preferiti")}</section>` : `<div class="empty">${tutti.length ? "I tuoi preferiti sono solo brani YouTube: disattiva la modalità senza pubblicità dal Profilo per vederli." : "Non hai ancora preferiti. Premi il cuore accanto a un brano per aggiungerlo."}</div>`}`;
 }
 
 export function profilo() {
@@ -103,7 +116,7 @@ export function profilo() {
     || (p.email?.[0] || "U").toUpperCase();
   const demo = isDemo();
   const f = favIds();
-  const visibili = DB.playlist.filter(x => x[P.pubblica] || !x[P.utente] || String(x[P.utente]) === String(p.id)).length;
+  const playlistVisibili = DB.playlist.filter(x => x[P.pubblica] || !x[P.utente] || String(x[P.utente]) === String(p.id)).length;
   const adFree = DB.brani.filter(isAdFree).length;
   const data = p.data_registrazione ? new Date(p.data_registrazione) : null;
   const dataTxt = data && !isNaN(data) ? data.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "—";
@@ -136,10 +149,22 @@ select * from public.playlist where utente_id = auth.uid();`;
     ${demoBox}
     <div class="profile-stats">
       <a class="panel stat" href="#/preferiti"><strong>${f.size}</strong><span>Preferiti</span></a>
-      <a class="panel stat" href="#/playlist"><strong>${visibili}</strong><span>Playlist visibili</span></a>
+      <a class="panel stat" href="#/playlist"><strong>${playlistVisibili}</strong><span>Playlist visibili</span></a>
       <div class="panel stat"><strong>${DB.brani.length}</strong><span>Brani in catalogo</span></div>
       <div class="panel stat"><strong>${adFree}</strong><span>Senza pubblicità</span></div>
     </div>
+    <section class="section"><div class="section-head"><h2>Preferenze di riproduzione</h2></div>
+      <div class="profile-setting panel">
+        <div><strong>Modalità senza pubblicità</strong>
+          <p>Mostra e riproduce solo MP3 locali e stream Audius. Nasconde i ${DB.brani.length - adFree} brani disponibili solo su YouTube, che possono avere annunci e non continuano a schermo spento.</p></div>
+        <button class="chip${state.adFreeOnly ? " active" : ""}" type="button" data-adfree="${state.adFreeOnly ? "0" : "1"}" aria-pressed="${state.adFreeOnly}">${state.adFreeOnly ? "Disattiva" : "Attiva"}</button>
+      </div>
+      <div class="profile-setting panel">
+        <div><strong>Riproduzione a schermo spento</strong>
+          <p>I brani MP3 e Audius continuano in background. I brani solo YouTube si fermano quando il telefono si blocca: è un limite del player ufficiale di YouTube. Per ascoltare senza interruzioni attiva la modalità senza pubblicità.</p></div>
+        <span class="tag-src adfree">MP3 + Audius</span>
+      </div>
+    </section>
     <section class="section"><div class="section-head"><h2>Dove sono salvati i dati</h2></div>
       <p class="page-lead">Con Supabase attivo i dati vivono nel database del progetto. Apri la Dashboard, scegli il progetto JusTunes e usa queste sezioni.</p>
       <div class="profile-grid">
@@ -164,7 +189,7 @@ export function libraryChips() {
 }
 export function libraryItems() {
   const f = state.libFilter;
-  const list = f === "playlist" ? DB.playlist : f === "artisti" ? DB.artisti : DB.brani;
+  const list = f === "playlist" ? DB.playlist : f === "artisti" ? DB.artisti : visibili(DB.brani);
   return list.length ? list.map(i => libRow(i, f)).join("") : `<div class="empty" style="margin:8px">Vuoto.</div>`;
 }
 export function libreria() {

@@ -1,9 +1,26 @@
-/* Stato condiviso tra i moduli (evita dipendenze circolari) */
+/* Stato condiviso tra i moduli (evita dipendenze circolari).
+ * Le preferenze dell'utente restano nel browser, separate dall'account. */
+const K_PREF = "justunes.prefs.v1";
+
+function leggiPreferenze() {
+  try { return JSON.parse(localStorage.getItem(K_PREF) || "{}") || {}; } catch { return {}; }
+}
+const preferenze = leggiPreferenze();
+
 export const state = {
   current: null,        // brano in riproduzione (oggetto dal JSON)
   playing: false,
   repeat: "off",       // off | all | one
-  shuffle: false,
+  shuffle: !!preferenze.shuffle,
   libFilter: "playlist", // filtro della libreria: playlist | artisti | brani
-  adFreeOnly: false      // filtro ricerca: solo brani senza pubblicità
+  adFreeOnly: !!preferenze.adFreeOnly // modalità senza pubblicità: solo MP3 e Audius
 };
+
+/** Salva una preferenza in localStorage senza interrompere l'app se lo storage è bloccato. */
+export function savePref(name, value) {
+  try {
+    const p = leggiPreferenze();
+    p[name] = value;
+    localStorage.setItem(K_PREF, JSON.stringify(p));
+  } catch { /* storage pieno o bloccato */ }
+}

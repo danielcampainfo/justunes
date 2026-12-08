@@ -2,10 +2,10 @@
 import { B } from "./config.js";
 import { $, $$ } from "./utils.js";
 import { icon } from "./icons.js";
-import { state } from "./state.js";
-import { DB, hasAudio, loadData, fillDurations, branoById, braniDi, braniPlaylist, artistaById, playlistById } from "./data.js";
+import { state, savePref } from "./state.js";
+import { DB, hasAudio, isAdFree, loadData, fillDurations, branoById, braniDi, braniPlaylist, artistaById, playlistById } from "./data.js";
 import * as V from "./views.js";
-import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle } from "./player.js";
+import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle, playNextAdFree } from "./player.js";
 import { resolveCovers } from "./covers.js";
 import { toggleFav, isFav, favIds, loadPreferiti } from "./store.js";
 import { initAuth, onLogout } from "./auth.js";
@@ -59,11 +59,11 @@ document.addEventListener("player:change", () => { syncRows(); $("#rightPanel").
 function contextList(ctx) {
   const i = String(ctx || "home").indexOf(":");
   const tipo = i < 0 ? ctx : ctx.slice(0, i), id = i < 0 ? "" : ctx.slice(i + 1);
-  if (tipo === "artista") { const a = artistaById(id); return a ? braniDi(a) : DB.brani; }
-  if (tipo === "playlist") { const p = playlistById(id); return p ? braniPlaylist(p) : DB.brani; }
-  if (tipo === "preferiti") { const f = favIds(); return DB.brani.filter(b => f.has(String(b[B.id]))); }
+  if (tipo === "artista") { const a = artistaById(id); return V.visibili(a ? braniDi(a) : DB.brani); }
+  if (tipo === "playlist") { const p = playlistById(id); return V.visibili(p ? braniPlaylist(p) : DB.brani); }
+  if (tipo === "preferiti") { const f = favIds(); return V.visibili(DB.brani.filter(b => f.has(String(b[B.id])))); }
   if (tipo === "cerca") return V.cercaRisultati(id).brani;
-  return DB.brani;
+  return V.visibili(DB.brani);
 }
 
 /* messaggio breve in basso */
@@ -110,7 +110,17 @@ document.addEventListener("click", (e) => {
   const lib = e.target.closest("[data-lib]");
   if (lib) { state.libFilter = lib.dataset.lib; refreshSide(); return; }
   const ad = e.target.closest("[data-adfree]");
-  if (ad) { state.adFreeOnly = ad.dataset.adfree === "1"; route(); return; }
+  if (ad) {
+    const on = ad.dataset.adfree === "1";
+    state.adFreeOnly = on;
+    savePref("adFreeOnly", on);
+    if (on && state.current && !isAdFree(state.current)) playNextAdFree();
+    refreshSide();
+    $("#rightPanel").innerHTML = V.rightPanel();
+    route();
+    toast(on ? "Modalità senza pubblicità attiva: solo MP3 e Audius." : "Modalità senza pubblicità disattivata.");
+    return;
+  }
   const copy = e.target.closest("[data-copy]");
   if (copy) {
     copiaTesto(copy.dataset.copy || "")
@@ -129,6 +139,10 @@ document.addEventListener("click", (e) => {
   const row = e.target.closest("[data-track]"); if (!row) return;
   const b = branoById(row.dataset.track); if (!b) return;
   if (!hasAudio(b)) { toast(NOAUDIO); return; }
+  if (state.adFreeOnly && !isAdFree(b)) {
+    toast("Questo brano è solo su YouTube: disattiva la modalità senza pubblicità dal Profilo per ascoltarlo.");
+    return;
+  }
   if (isCurrent(b)) { toggle(); return; }
   const list = contextList(row.dataset.ctx), i = list.findIndex(x => String(x[B.id]) === String(b[B.id]));
   playList(i >= 0 ? list : [b], Math.max(0, i));
@@ -213,6 +227,10 @@ async function boot() {
   document.addEventListener("player:error", (e) => toast(e.detail));
   document.addEventListener("favorites:error", () => { paintFavs(); toast("Preferito non salvato: controlla la connessione a Supabase."); });
   document.addEventListener("catalog:updated", () => { refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); });
+  document.addEventListener("prefs:change", () => {
+    refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); route();
+    toast("Modalità senza pubblicità attiva: solo MP3 e Audius.");
+  });
 
   try {
     const profile = await initAuth();

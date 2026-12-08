@@ -124,7 +124,7 @@
     <header class="full-head">
       <button class="full-close" id="fullClose" aria-label="Chiudi"></button>
       <span class="full-from" id="fullFrom"></span>
-      <span style="width:56px"></span>
+      <button class="full-fav" id="fullFav" data-act="fav" aria-label="Aggiungi ai preferiti" aria-pressed="false" hidden></button>
     </header>
     <div class="full-body">
       <div class="record"><div class="vinyl"><div class="label" id="fullLabel"></div></div></div>
@@ -138,9 +138,14 @@
         <button class="big-play" id="fullPlay" aria-label="Riproduci / Pausa"></button>
         <button class="pill" id="fullNext" aria-label="Brano successivo"></button>
       </div>
+      <div class="full-modes" role="group" aria-label="Modalità di riproduzione">
+        <button type="button" class="full-mode" id="fullModeNormal" data-playmode="normal" aria-pressed="true">Normale</button>
+        <button type="button" class="full-mode" id="fullModeShuffle" data-playmode="shuffle" aria-pressed="false">Casuale</button>
+      </div>
       <p class="sim-note" id="simNote" hidden>File audio non trovato: riproduzione simulata.</p>
       <p class="yt-blocked" id="ytBlocked" hidden>Questo brano non può essere riprodotto qui. Aprilo su YouTube (in Brave) per ascoltarlo.</p>
       <a class="full-open-yt" id="fullOpenYT" target="_blank" rel="noopener" hidden></a>
+      <button class="full-bg" id="fullBg" type="button" hidden>Continua in background senza pubblicità</button>
     </div>
   </section>
 
@@ -150,14 +155,14 @@
       <div class="auth-hero">
         <a class="brand auth-brand" href="#/" aria-label="JusTunes"><span class="brand-disc" aria-hidden="true"></span><span>Jus<b>Tunes</b></span></a>
         <h1>La tua musica,<br>come un vinile.</h1>
-        <p class="auth-lead">Crea il tuo account, salva i preferiti e ascolta i brani dal catalogo. Molti brani sono senza pubblicità (MP3 e Audius); gli altri usano YouTube in solo audio, con la copertina sul vinile. Apri JusTunes in <strong>Brave</strong> per ridurre gli annunci.</p>
+        <p class="auth-lead">Crea il tuo account, salva i preferiti e ascolta i brani dal catalogo. Molti brani sono senza pubblicità (MP3 e Audius) e continuano a schermo spento; gli altri usano YouTube in solo audio, con la copertina sul vinile. Nel <strong>Profilo</strong> puoi attivare la modalità senza pubblicità. Apri JusTunes in <strong>Brave</strong> per ridurre gli annunci.</p>
         <div class="auth-vinyl" aria-hidden="true"><div class="vinyl"><div class="label"></div></div></div>
         <ul class="auth-points">
           <li>Catalogo musicale su Supabase</li>
           <li>Preferiti e playlist legati al tuo account</li>
-          <li>MP3 e Audius senza pubblicità, YouTube in solo audio</li>
-          <li>Copertina del brano che gira sul vinile</li>
-          <li>Pagina Profilo e dati con statistiche e query SQL</li>
+          <li>MP3 e Audius senza pubblicità, anche a schermo spento</li>
+          <li>YouTube in solo audio, con la copertina che gira sul vinile</li>
+          <li>Scelta Normale o Casuale e pagina Profilo con i dati salvati</li>
         </ul>
       </div>
 
@@ -195,7 +200,7 @@
     </div>
   </section>
 
-  <audio id="audio" preload="none"></audio>
+  <audio id="audio" preload="auto" playsinline></audio>
   <script src="js/vendor/supabase.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

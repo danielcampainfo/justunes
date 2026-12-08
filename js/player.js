@@ -4,10 +4,11 @@
 import { A, B, CONFIG } from "./config.js";
 import { $, fmt } from "./utils.js";
 import { icon } from "./icons.js";
-import { state } from "./state.js";
-import { DB, artistaDi, branoById, hasAudio, hasVideo, setDurata, youtubeUrl, audioSrc, audiusStreamUrl, sourceType } from "./data.js";
+import { state, savePref } from "./state.js";
+import { DB, artistaDi, branoById, hasAudio, hasVideo, isAdFree, setDurata, youtubeUrl, audioSrc, audiusStreamUrl, sourceType } from "./data.js";
 import { saveResume, loadResume } from "./store.js";
 import { coverStyle } from "./components.js";
+import { coverOfTrack } from "./covers.js";
 
 const audio = $("#audio");
 const bar = $("#bar"), full = $("#full"), dock = $("#ytDock");
@@ -15,6 +16,7 @@ const Q = {
   restoring: false, lastSave: 0, orig: [], list: [], index: -1,
   source: "none",               // youtube | audio | sim | blocked | none
   provider: "file",             // file | audius (quando source === "audio")
+  intent: false,                // l'utente vuole che la musica continui (anche a schermo spento)
   simTime: 0, simDur: 0, timer: null, clock: null,
   pendingRestore: null,         // secondo da cui ripartire al primo play
   tried: {}                     // sorgenti già tentate per il brano corrente
@@ -98,7 +100,7 @@ async function ensureYouTube(videoId, { autoplay = true, startAt = 0 } = {}) {
 function onYouTubeState(e) {
   if (Q.source !== "youtube") return;
   const S = window.YT?.PlayerState || {};
-  if (e.data === S.PLAYING) { Q.restoring = false; setPlaying(true); startClock(); }
+  if (e.data === S.PLAYING) { Q.restoring = false; Q.intent = true; setPlaying(true); startClock(); }
   else if (e.data === S.PAUSED) { setPlaying(false); stopClock(); saveNow(); }
   else if (e.data === S.ENDED) { stopClock(); ended(); }
   else if (e.data === S.BUFFERING) paintProgress();
@@ -140,10 +142,11 @@ function avviaAudio(b, provider, src, { autoplay = true, req = ytRequest } = {})
   try { yt?.pauseVideo(); } catch { /* player non pronto */ }
   dock.hidden = true;
   audio.src = src;
+  Q.intent = autoplay;
   paintTrack();
   if (!autoplay) { setPlaying(false); return; }
   audio.play().then(() => { if (req === ytRequest) setPlaying(true); }).catch((err) => {
-    if (err?.name === "NotAllowedError") { setPlaying(false); return; }
+    if (err?.name === "NotAllowedError") { Q.intent = false; setPlaying(false); return; }
     erroreAudio(b, provider);
   });
 }
@@ -168,6 +171,7 @@ function erroreAudio(b, provider) {
 
 function stopAudio() {
   stopClock(); stopSim();
+  Q.intent = false;
   audio.pause(); audio.removeAttribute("src");
   Q.source = "none";
   setPlaying(false);
@@ -178,6 +182,7 @@ function stopAudio() {
 /** Il video rifiuta l'incorporamento e non c'è un'altra sorgente: niente finta riproduzione. */
 function blockYouTube() {
   stopClock(); stopSim();
+  Q.intent = false;
   audio.pause(); audio.removeAttribute("src");
   Q.source = "blocked";
   dock.hidden = true;
@@ -202,7 +207,7 @@ function runSim() {
   }, 250);
 }
 function useSimulation() {
-  stopClock(); audio.removeAttribute("src"); Q.source = "sim";
+  stopClock(); audio.removeAttribute("src"); Q.source = "sim"; Q.intent = true;
   dock.hidden = true;
   $("#simNote").hidden = false; $("#ytBlocked").hidden = true;
   setPlaying(true); runSim(); paintTrack();
@@ -220,17 +225,44 @@ export const isCurrent = (b) => !!state.current && !!b && String(state.current[B
 
 /** Avvia una coda: i brani non riproducibili vengono saltati. */
 export function playList(list, i) {
-  const cur = list[i], l = list.filter(hasAudio); if (!l.length) return false;
+  const cur = list[i];
+  const l = list.filter(b => hasAudio(b) && (!state.adFreeOnly || isAdFree(b)));
+  if (!l.length) return false;
   const c = l.includes(cur) ? cur : l[0];
   Q.orig = l.slice(); Q.list = state.shuffle ? shuffled(l, c) : l.slice(); Q.index = Q.list.indexOf(c);
   start(); return true;
 }
-export function toggleShuffle() {
-  state.shuffle = !state.shuffle; if (!Q.list.length) return emit();
-  const cur = Q.list[Q.index];
-  Q.list = state.shuffle ? shuffled(Q.orig, cur) : Q.orig.slice(); Q.index = Q.list.indexOf(cur); emit();
+/** Attiva/disattiva la riproduzione casuale e riordina la coda corrente. */
+export function setShuffle(on) {
+  const v = !!on;
+  if (state.shuffle === v) { paintModes(); return; }
+  state.shuffle = v;
+  savePref("shuffle", v);
+  if (Q.list.length) {
+    const cur = Q.list[Q.index];
+    Q.list = v ? shuffled(Q.orig, cur) : Q.orig.slice();
+    Q.index = Q.list.indexOf(cur);
+  }
+  paintModes(); emit();
 }
+export function toggleShuffle() { setShuffle(!state.shuffle); }
 export function toggleRepeat() { state.repeat = state.repeat === "off" ? "all" : state.repeat === "all" ? "one" : "off"; emit(); }
+
+/** Passa al primo brano senza pubblicità disponibile nella coda (o nel catalogo). */
+export function playNextAdFree() {
+  if (!Q.list.length) {
+    const pool = DB.brani.filter(isAdFree);
+    if (!pool.length) return false;
+    Q.orig = pool.slice(); Q.list = pool.slice(); Q.index = 0; start(); return true;
+  }
+  for (let k = 1; k <= Q.list.length; k++) {
+    const i = (Q.index + k) % Q.list.length;
+    if (isAdFree(Q.list[i])) { Q.index = i; start(); return true; }
+  }
+  const pool = DB.brani.filter(isAdFree);
+  if (!pool.length) return false;
+  Q.orig = pool.slice(); Q.list = pool.slice(); Q.index = 0; start(); return true;
+}
 
 function avviaVideo(b, { autoplay = true, startAt = 0, req = ++ytRequest } = {}) {
   Q.tried.youtube = true;
@@ -261,6 +293,7 @@ function avviaVideo(b, { autoplay = true, startAt = 0, req = ++ytRequest } = {})
 
 function start({ autoplay = true, startAt = 0 } = {}) {
   const b = Q.list[Q.index]; if (!b) return;
+  Q.intent = autoplay;
   if (state.current && Q.source !== "none" && Q.source !== "sim") saveNow();
   stopSim(); stopClock();
   Q.restoring = false; Q.pendingRestore = null; Q.tried = {};
@@ -293,26 +326,37 @@ export function toggle() {
   }
   if (Q.source === "youtube") {
     if (!yt) return;
-    if (state.playing) yt.pauseVideo();
-    else { yt.playVideo(); startClock(); }
+    if (state.playing) { Q.intent = false; yt.pauseVideo(); }
+    else { Q.intent = true; yt.playVideo(); startClock(); }
     return;
   }
   if (Q.source === "sim") {
-    if (state.playing) { stopSim(); setPlaying(false); }
-    else { setPlaying(true); runSim(); }
+    if (state.playing) { Q.intent = false; stopSim(); setPlaying(false); }
+    else { Q.intent = true; setPlaying(true); runSim(); }
     return;
   }
   if (Q.source === "none" && state.current) { start(); return; }
   if (Q.source === "audio" || (!Q.source && state.current)) {
-    if (audio.paused) audio.play().then(() => setPlaying(true)).catch(useSimulation);
-    else { audio.pause(); setPlaying(false); }
+    if (audio.paused) { Q.intent = true; audio.play().then(() => setPlaying(true)).catch(useSimulation); }
+    else { Q.intent = false; audio.pause(); setPlaying(false); }
   }
 }
 
-export function next() { if (!Q.list.length) return; Q.index = (Q.index + 1) % Q.list.length; start(); }
+const ammesso = (b) => !!b && hasAudio(b) && (!state.adFreeOnly || isAdFree(b));
+export function next() {
+  if (!Q.list.length) return;
+  for (let k = 1; k <= Q.list.length; k++) {
+    const i = (Q.index + k) % Q.list.length;
+    if (ammesso(Q.list[i])) { Q.index = i; start(); return; }
+  }
+}
 export function prev() {
   if (time() > 3) return seek(0);
-  if (!Q.list.length) return; Q.index = (Q.index - 1 + Q.list.length) % Q.list.length; start();
+  if (!Q.list.length) return;
+  for (let k = 1; k <= Q.list.length; k++) {
+    const i = (Q.index - k + Q.list.length) % Q.list.length;
+    if (ammesso(Q.list[i])) { Q.index = i; start(); return; }
+  }
 }
 function ended() {
   stopSim(); stopClock();
@@ -324,7 +368,7 @@ function ended() {
   }
   if (Q.index < Q.list.length - 1 || state.repeat === "all") next();
   else {
-    setPlaying(false); Q.simTime = 0;
+    Q.intent = false; setPlaying(false); Q.simTime = 0;
     if (Q.source === "youtube" && yt) yt.seekTo(0, true);
     else if (Q.source === "audio") audio.currentTime = 0;
     paintProgress();
@@ -366,6 +410,11 @@ function paintProgress() {
   setRange($("#barSeek"), p); setRange($("#fullSeek"), p);
   $("#barCur").textContent = fmt(t); $("#barDur").textContent = fmt(d);
   $("#fullCur").textContent = fmt(t); $("#fullLeft").textContent = "-" + fmt(Math.max(0, d - t));
+  if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && Number.isFinite(d) && d > 0) {
+    try {
+      navigator.mediaSession.setPositionState({ duration: d, playbackRate: 1, position: Math.min(Math.max(0, t), d) });
+    } catch { /* posizione non supportata */ }
+  }
 }
 function paintState() {
   const ic = state.playing ? icon("pause") : icon("play");
@@ -374,6 +423,15 @@ function paintState() {
   $("#barPlay").setAttribute("aria-label", state.playing ? "Pausa" : "Riproduci");
   $("#fullPlay").setAttribute("aria-label", state.playing ? "Pausa" : "Riproduci");
 }
+/** Aggiorna la scelta Normale / Casuale nella schermata brano. */
+function paintModes() {
+  const normal = $("#fullModeNormal"), casuale = $("#fullModeShuffle");
+  if (!normal || !casuale) return;
+  normal.classList.toggle("on", !state.shuffle);
+  casuale.classList.toggle("on", state.shuffle);
+  normal.setAttribute("aria-pressed", String(!state.shuffle));
+  casuale.setAttribute("aria-pressed", String(state.shuffle));
+}
 export function paintTrack() {
   const b = state.current; if (!b) return;
   const a = artistaDi(b), st = coverStyle(b, "brano");
@@ -381,6 +439,8 @@ export function paintTrack() {
   $("#barCover").setAttribute("style", st); $("#fullLabel").setAttribute("style", st);
   $("#barCover").textContent = "";
   const bf = $("#barFav"); bf.hidden = false; bf.dataset.id = b[B.id];
+  const ff = $("#fullFav");
+  if (ff) { ff.hidden = false; ff.dataset.id = b[B.id]; }
   $("#barTitle").textContent = b[B.titolo]; $("#barArtist").textContent = a ? a[A.nome] : "";
   $("#fullTitle").textContent = b[B.titolo];
   const fa = $("#fullArtist"); fa.textContent = a ? a[A.nome] : "Artista sconosciuto"; fa.href = a ? "#/artista/" + encodeURIComponent(a[A.id]) : "#/";
@@ -398,18 +458,29 @@ export function paintTrack() {
   dock.hidden = Q.source !== "youtube";
   const openYt = $("#fullOpenYT"), barYT = $("#barYT");
   for (const el of [openYt, barYT]) {
-    el.hidden = !hasVideo(b);
     if (hasVideo(b)) el.href = youtubeUrl(b);
   }
+  // Mentre YouTube suona, al suo posto mostriamo l'opzione per continuare
+  // in background con una sorgente senza pubblicità.
+  openYt.hidden = !hasVideo(b) || Q.source === "youtube";
+  barYT.hidden = !hasVideo(b);
   openYt.innerHTML = icon("external") + "<span>Apri su YouTube</span>";
+  const bg = $("#fullBg");
+  if (bg) bg.hidden = Q.source !== "youtube";
   $("#ytBlocked").hidden = Q.source !== "blocked";
   full.classList.toggle("is-blocked", Q.source === "blocked");
   paintState(); paintProgress();
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: b[B.titolo], artist: a ? a[A.nome] : "", album: "JusTunes" });
-    for (const [act, fn] of [["play", toggle], ["pause", toggle], ["nexttrack", next], ["previoustrack", prev]]) {
-      try { navigator.mediaSession.setActionHandler(act, fn); } catch { /* non supportato */ }
+    const art = coverOfTrack(b);
+    let artwork = [];
+    if (art) {
+      try { artwork = [{ src: new URL(art, location.href).href }]; } catch { /* URL non valido */ }
     }
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: b[B.titolo], artist: a ? a[A.nome] : "", album: "JusTunes", artwork
+      });
+    } catch { /* metadati non supportati */ }
   }
 }
 
@@ -422,11 +493,19 @@ function saveNow() {
 /** Ripristina l'ultimo brano in pausa; parte al primo tocco su play. */
 export function restoreLast() {
   const r = loadResume(), b = r && branoById(r.id); if (!b || !hasAudio(b)) return;
-  Q.orig = DB.brani.filter(hasAudio); Q.list = Q.orig.slice(); Q.index = Q.list.indexOf(b);
+  Q.orig = DB.brani.filter(b => hasAudio(b) && (!state.adFreeOnly || isAdFree(b)));
+  Q.list = Q.orig.slice(); Q.index = Q.list.indexOf(b);
   if (Q.index < 0) return;
   Q.source = "none"; Q.pendingRestore = Math.max(0, Number(r.t) || 0);
-  Q.provider = sourceType(b);
+  Q.provider = sourceType(b); Q.intent = false;
   state.current = b; paintTrack(); setPlaying(false);
+}
+
+/** Se il sistema ha messo in pausa l'audio passando in background, prova a riprenderlo. */
+function riprendiSeNecessario() {
+  if (!Q.intent) return;
+  if (Q.source === "audio" && audio.paused) audio.play().catch(() => {});
+  if (Q.source === "youtube" && !state.playing) { try { yt?.playVideo(); } catch { /* player non pronto */ } }
 }
 
 export function openFull() {
@@ -438,11 +517,41 @@ export function openFull() {
 export function closeFull() { full.hidden = true; document.body.classList.remove("full-open"); }
 
 export function initPlayer() {
+  // iOS/Safari: dichiara l'audio come riproduzione musicale, così continua
+  // anche con lo schermo bloccato e con l'interruttore del silenzioso.
+  if ("audioSession" in navigator) {
+    try { navigator.audioSession.type = "playback"; } catch { /* API non disponibile */ }
+  }
   $("#barPrev").innerHTML = icon("prev"); $("#barNext").innerHTML = icon("next");
   $("#fullPrev").innerHTML = icon("prev"); $("#fullNext").innerHTML = icon("next");
   $("#barPlay").innerHTML = icon("play"); $("#fullPlay").innerHTML = icon("play");
   $("#fullClose").innerHTML = icon("down"); $("#volIcon").innerHTML = icon("vol");
   $("#barYT").innerHTML = icon("external");
+  $("#fullFav").innerHTML = icon("heart");
+  $("#fullBg")?.addEventListener("click", () => {
+    state.adFreeOnly = true;
+    savePref("adFreeOnly", true);
+    playNextAdFree();
+    document.dispatchEvent(new CustomEvent("prefs:change"));
+  });
+  paintModes();
+  for (const btn of document.querySelectorAll("[data-playmode]")) {
+    btn.addEventListener("click", () => setShuffle(btn.dataset.playmode === "shuffle"));
+  }
+  document.addEventListener("player:change", paintModes);
+
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession;
+    const handler = (act, fn) => { try { ms.setActionHandler(act, fn); } catch { /* azione non supportata */ } };
+    handler("play", () => { if (!state.playing) toggle(); });
+    handler("pause", () => { if (state.playing) toggle(); });
+    handler("nexttrack", next);
+    handler("previoustrack", prev);
+    handler("seekbackward", (d) => seek(time() - (Number(d?.seekOffset) || 10)));
+    handler("seekforward", (d) => seek(time() + (Number(d?.seekOffset) || 10)));
+    handler("seekto", (d) => { if (Number.isFinite(d?.seekTime)) seek(d.seekTime); });
+    handler("stop", () => { try { audio.pause(); yt?.pauseVideo(); } catch { /* non pronto */ } setPlaying(false); });
+  }
 
   for (const id of ["barPlay", "fullPlay"]) $("#" + id).addEventListener("click", toggle);
   for (const id of ["barNext", "fullNext"]) $("#" + id).addEventListener("click", next);
@@ -466,7 +575,17 @@ export function initPlayer() {
   });
   audio.addEventListener("pause", saveNow);
   window.addEventListener("pagehide", saveNow);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      saveNow();
+      // A schermo spento il browser può sospendere l'elemento audio:
+      // se l'utente stava ascoltando, prova a riprendere senza interrompere la coda.
+      riprendiSeNecessario();
+    } else {
+      riprendiSeNecessario();
+      paintProgress();
+    }
+  });
   audio.addEventListener("loadedmetadata", paintProgress);
   audio.addEventListener("ended", ended);
   audio.addEventListener("play", () => { if (Q.source === "audio") setPlaying(true); });

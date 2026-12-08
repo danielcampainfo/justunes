@@ -142,9 +142,16 @@ Dove trovare i brani senza pubblicità:
 
 - la sezione **Senza pubblicità** in home;
 - la playlist **Senza pubblicità** (`#/playlist/p6`);
-- il filtro **Solo senza pubblicità** nei risultati di ricerca.
+- il filtro **Solo senza pubblicità** nei risultati di ricerca;
+- la **modalità senza pubblicità** nel Profilo o dal pulsante in home: nasconde i 58 brani solo YouTube e lascia in catalogo i 30 MP3/Audius. La scelta resta salvata nel browser.
 
-> **Limite di YouTube:** gli annunci sono inseriti da YouTube nel suo player. JusTunes non può rimuoverli legalmente. Per i 58 brani disponibili solo su YouTube restano possibili pre-roll/mid-roll. Le mitigazioni sono **Brave Shields** o **YouTube Premium**, non una funzione dell'app.
+### Riproduzione a schermo spento
+
+I brani **MP3 locali** e gli stream **Audius** usano l'elemento audio del browser, quindi continuano con lo schermo bloccato e mostrano i controlli nella schermata di blocco (Media Session: titolo, artista, copertina, play/pausa, avanti/indietro, seek). Su iPhone viene impostata anche `navigator.audioSession.type = "playback"`.
+
+I brani disponibili **solo su YouTube** usano il player ufficiale incorporato: per limiti di YouTube/iframe possono fermarsi quando il telefono si blocca. In quel caso la schermata brano mostra **Continua in background senza pubblicità**: attiva la modalità senza pubblicità e passa a un brano MP3/Audius, così la musica non si interrompe. Non è possibile far continuare lo stesso video YouTube in background senza usare l'app YouTube o Premium.
+
+> **Limite di YouTube:** gli annunci sono inseriti da YouTube nel suo player. JusTunes non può rimuoverli legalmente. Per i 58 brani disponibili solo su YouTube restano possibili pre-roll/mid-roll. Le mitigazioni sono **Brave Shields** o **YouTube Premium**, non una funzione dell'app. La modalità senza pubblicità elimina il problema usando solo MP3 e Audius.
 
 ## Dati salvati, profilo e Supabase
 
@@ -152,6 +159,7 @@ La pagina **Profilo e dati** (`#/profilo`, raggiungibile dalla sidebar o dal men
 
 - nome, email, data di registrazione e ID dell'account;
 - numero di preferiti, playlist visibili, brani in catalogo e brani senza pubblicità;
+- le **preferenze di riproduzione**: modalità senza pubblicità e spiegazione della riproduzione a schermo spento;
 - i link diretti alla Dashboard Supabase;
 - query SQL copiabili per vedere i propri dati.
 
@@ -208,7 +216,7 @@ Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` 
 ```
 index.html                     pagina unica (routing a hash)
 manifest.json                  configurazione PWA
-sw.js                          service worker (shell offline, cache v9)
+sw.js                          service worker (shell offline, cache v11)
 css/                           palette, layout, componenti, player, form, auth
 js/main.js                     avvio, routing, eventi, PWA
 js/config.js                   URL/chiave Supabase e nomi dei campi
@@ -241,10 +249,10 @@ img/covers/                    copertine personalizzate
 - **Playlist** e dettaglio playlist.
 - **Ricerca** per brano, artista, playlist e genere, con filtro senza pubblicità.
 - **Preferiti** dell'account.
-- **Profilo e dati**: riepilogo account, statistiche, link alla Dashboard Supabase e query SQL.
+- **Profilo e dati**: riepilogo account, statistiche, preferenze di riproduzione, link alla Dashboard Supabase e query SQL.
 - **Libreria** (sidebar; su telefono è una tab).
 - **Aggiungi brano** da YouTube.
-- **Giradischi**: schermata a tutto schermo con il vinile e la copertina che gira.
+- **Giradischi**: schermata a tutto schermo con il vinile e la copertina che gira, cuore dei preferiti e scelta **Normale / Casuale**.
 
 ## Deploy
 
@@ -254,7 +262,7 @@ img/covers/                    copertine personalizzate
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v10`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v11`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 
