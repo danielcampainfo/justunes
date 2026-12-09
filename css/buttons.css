@@ -44,10 +44,6 @@
 
 /* brani senza file audio e messaggio */
 .track.no-audio{opacity:.6}
-.tag-off{font-style:normal;font-size:.65rem;margin-left:8px;padding:1px 6px;border:1px solid var(--faded-copper);border-radius:5px;color:var(--faded-copper);text-transform:uppercase;letter-spacing:.04em;font-weight:600;vertical-align:middle}
-.tag-src{font-style:normal;font-size:.62rem;margin-left:8px;padding:1px 6px;border:1px solid currentColor;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;vertical-align:middle;white-space:nowrap}
-.tag-src.adfree{color:#a9c29a}
-.tag-src.yt{color:var(--faded-copper)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);max-width:min(92vw,460px);padding:12px 16px;border-radius:10px;
   background:var(--almond-cream);color:var(--ink);border:2px solid var(--key-edge);box-shadow:0 4px 0 var(--key-edge);font-size:.9rem;z-index:80;opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}

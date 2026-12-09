@@ -34,7 +34,7 @@ export function home() {
       <div class="cards">${brani.slice(0, 8).map(trackCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Senza pubblicità</h2>
       <div class="head-actions"><a href="#/playlist/p6">Apri la playlist</a>${mode}</div></div>
-      <p class="page-lead">MP3 locali e stream Audius: nessun annuncio e riproduzione in background. I brani disponibili solo su YouTube restano nel catalogo con l'etichetta <strong>YouTube</strong>; attiva la modalità senza pubblicità per nasconderli e ascoltare solo sorgenti senza annunci.</p>
+      <p class="page-lead">MP3 locali e stream Audius: nessun annuncio e riproduzione in background. I brani disponibili solo su YouTube restano nel catalogo; attiva la modalità senza pubblicità per nasconderli e ascoltare solo sorgenti senza annunci.</p>
       <div class="cards">${adFree.slice(0, 8).map(trackCard).join("")}</div></section>
     <section class="section"><div class="section-head"><h2>Tutti i brani</h2>${state.adFreeOnly ? `<span class="page-lead">${nascosti(DB.brani)} brani solo YouTube nascosti</span>` : ""}</div>${trackList(brani, "home")}</section>`;
 }
@@ -162,7 +162,6 @@ select * from public.playlist where utente_id = auth.uid();`;
       <div class="profile-setting panel">
         <div><strong>Riproduzione a schermo spento</strong>
           <p>I brani MP3 e Audius continuano in background. I brani solo YouTube si fermano quando il telefono si blocca: è un limite del player ufficiale di YouTube. Per ascoltare senza interruzioni attiva la modalità senza pubblicità.</p></div>
-        <span class="tag-src adfree">MP3 + Audius</span>
       </div>
     </section>
     <section class="section"><div class="section-head"><h2>Dove sono salvati i dati</h2></div>

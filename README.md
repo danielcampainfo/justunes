@@ -132,11 +132,13 @@ Le hit sono uno snapshot statico, non una classifica aggiornata automaticamente.
 
 Il player sceglie la sorgente in questo ordine:
 
-1. **MP3 locale** (`url_file_audio`) — badge `MP3 · senza pub.`;
-2. **stream Audius** (`audius_id`) — badge `Audius · senza pub.`;
-3. **YouTube in solo audio** (`youtube_id`) — badge `YouTube`.
+1. **MP3 locale** (`url_file_audio`);
+2. **stream Audius** (`audius_id`);
+3. **YouTube in solo audio** (`youtube_id`).
 
-Se una sorgente audio fallisce, il player passa automaticamente alla successiva (MP3 → Audius → YouTube) senza simulare la riproduzione. Il player YouTube è nascosto: l'audio continua, ma sullo schermo si vede solo il vinile con la copertina. Se YouTube rifiuta la riproduzione e non esiste un'alternativa, mostra il pulsante **Apri su YouTube**.
+La sorgente tecnica non viene mostrata accanto ai brani: le righe del catalogo riportano solo titolo, artista, genere, anno e durata. La schermata a tutto schermo mostra genere e anno; il link **Apri su YouTube** compare soltanto come ultimo fallback, se il brano non può essere riprodotto nell'app.
+
+Se una sorgente audio fallisce, il player passa automaticamente alla successiva (MP3 → Audius → YouTube) senza simulare la riproduzione. Il player YouTube è nascosto: l'audio continua, ma sullo schermo si vede solo il vinile con la copertina.
 
 Dove trovare i brani senza pubblicità:
 
@@ -216,7 +218,7 @@ Il brano viene salvato in Supabase se configurato, altrimenti in `localStorage` 
 ```
 index.html                     pagina unica (routing a hash)
 manifest.json                  configurazione PWA
-sw.js                          service worker (shell offline, cache v12)
+sw.js                          service worker (shell offline, cache v13)
 css/                           palette, layout, componenti, player, form, auth
 js/main.js                     avvio, routing, eventi, PWA
 js/config.js                   URL/chiave Supabase e nomi dei campi
@@ -252,7 +254,7 @@ img/covers/                    copertine personalizzate
 - **Profilo e dati**: riepilogo account, statistiche, preferenze di riproduzione, link alla Dashboard Supabase e query SQL.
 - **Libreria** (sidebar; su telefono è una tab).
 - **Aggiungi brano** da YouTube.
-- **Giradischi**: schermata a tutto schermo con il vinile e la copertina che gira, cuore dei preferiti e scelta **Normale / Casuale**.
+- **Giradischi**: schermata a tutto schermo con il vinile e la copertina che gira, cuore dei preferiti e scelta **Riproduzione: Normale / Casuale**, con frecce dritte per Normale e incrociate per Casuale.
 
 ## Deploy
 
@@ -262,7 +264,7 @@ img/covers/                    copertine personalizzate
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v12`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v13`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 

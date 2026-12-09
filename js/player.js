@@ -5,7 +5,7 @@ import { A, B, CONFIG } from "./config.js";
 import { $, fmt } from "./utils.js";
 import { icon } from "./icons.js";
 import { state, savePref } from "./state.js";
-import { DB, artistaDi, branoById, hasAudio, hasVideo, isAdFree, setDurata, youtubeUrl, audioSrc, audiusStreamUrl, sourceType } from "./data.js";
+import { DB, artistaDi, branoById, genereNome, hasAudio, hasVideo, isAdFree, setDurata, youtubeUrl, audioSrc, audiusStreamUrl, sourceType } from "./data.js";
 import { saveResume, loadResume } from "./store.js";
 import { coverStyle } from "./components.js";
 import { coverOfTrack } from "./covers.js";
@@ -444,26 +444,19 @@ export function paintTrack() {
   $("#barTitle").textContent = b[B.titolo]; $("#barArtist").textContent = a ? a[A.nome] : "";
   $("#fullTitle").textContent = b[B.titolo];
   const fa = $("#fullArtist"); fa.textContent = a ? a[A.nome] : "Artista sconosciuto"; fa.href = a ? "#/artista/" + encodeURIComponent(a[A.id]) : "#/";
-  const daDove = {
-    youtube: "YouTube · solo audio",
-    audio: Q.provider === "audius" ? "Audius · senza pubblicità" : "File audio · senza pubblicità",
-    sim: "Riproduzione simulata",
-    blocked: "YouTube non disponibile"
-  };
-  const tipo = sourceType(b);
-  $("#fullFrom").textContent = daDove[Q.source]
-    || (tipo === "audius" ? "Audius · senza pubblicità"
-      : tipo === "file" ? "File audio · senza pubblicità"
-      : tipo === "youtube" ? "YouTube · solo audio" : "In riproduzione");
+  const meta = [b[B.genere] ? genereNome(b[B.genere]) : "", b[B.anno] || ""].filter(Boolean).join(" · ");
+  $("#fullFrom").textContent = Q.source === "sim" ? "Riproduzione simulata"
+    : Q.source === "blocked" ? "Brano non disponibile"
+    : meta || "Ora in riproduzione";
   dock.hidden = Q.source !== "youtube";
   const openYt = $("#fullOpenYT"), barYT = $("#barYT");
   for (const el of [openYt, barYT]) {
     if (hasVideo(b)) el.href = youtubeUrl(b);
   }
-  // Mentre YouTube suona, al suo posto mostriamo l'opzione per continuare
-  // in background con una sorgente senza pubblicità.
-  openYt.hidden = !hasVideo(b) || Q.source === "youtube";
-  barYT.hidden = !hasVideo(b);
+  // Il link a YouTube è solo l'ultimo fallback: appare soltanto se il brano
+  // non può essere riprodotto nell'app.
+  openYt.hidden = Q.source !== "blocked";
+  barYT.hidden = Q.source !== "blocked";
   openYt.innerHTML = icon("external") + "<span>Apri su YouTube</span>";
   const bg = $("#fullBg");
   if (bg) bg.hidden = Q.source !== "youtube";
@@ -528,6 +521,8 @@ export function initPlayer() {
   $("#fullClose").innerHTML = icon("down"); $("#volIcon").innerHTML = icon("vol");
   $("#barYT").innerHTML = icon("external");
   $("#fullFav").innerHTML = icon("heart");
+  $("#fullModeNormalIco").innerHTML = icon("straight");
+  $("#fullModeShuffleIco").innerHTML = icon("shuffleArrows");
   $("#fullBg")?.addEventListener("click", () => {
     state.adFreeOnly = true;
     savePref("adFreeOnly", true);

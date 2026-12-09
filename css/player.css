@@ -69,8 +69,12 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .full-seek .times{display:flex;justify-content:space-between;font-size:.8rem;font-variant-numeric:tabular-nums}
 .full-seek input::-webkit-slider-thumb{opacity:1;width:10px;height:10px;margin-top:-3px}
 .full-ctrls{display:flex;align-items:center;justify-content:center;gap:16px;width:100%}
+.full-modes-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.full-modes-label{font-size:.78rem;font-weight:700;letter-spacing:.01em;color:var(--coffee-bean);white-space:nowrap}
 .full-modes{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:var(--pale-oak)}
-.full-mode{border-radius:999px;padding:7px 16px;font-size:.78rem;font-weight:700;color:var(--coffee-bean);transition:background .15s,color .15s,transform .1s}
+.full-mode{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:700;color:var(--coffee-bean);transition:background .15s,color .15s,transform .1s}
+.full-mode-ico{display:inline-flex}
+.full-mode-ico svg{width:15px;height:15px}
 .full-mode.on{background:var(--ink);color:var(--almond-cream)}
 .full-mode:active{transform:scale(.97)}
 .pill{width:clamp(72px,22vw,92px);height:clamp(48px,14vw,60px);border-radius:999px;background:var(--pale-oak);display:grid;place-items:center;transition:background .15s,transform .1s}
@@ -96,6 +100,8 @@ body.full-open .toast{display:none}
 .full-bg:active{transform:scale(.98)}
 @media (max-height:760px){.record{--d:min(64vw,32vh,300px)}.titles h2{font-size:clamp(1.5rem,7vw,2.6rem)}
   .full-body{padding-top:6px;gap:10px}}
+@media (max-width:380px){.full-modes-row{gap:6px}.full-modes-label{font-size:.7rem}
+  .full-mode{padding:6px 10px;font-size:.72rem;gap:4px}.full-mode-ico svg{width:13px;height:13px}}
 /* Video non incorporabile: più spazio al messaggio e al link, che sono l'azione utile. */
 .full.is-blocked .record{--d:min(56vw,25vh,240px)}
 .full.is-blocked .titles h2{font-size:clamp(1.3rem,5vw,2rem)}

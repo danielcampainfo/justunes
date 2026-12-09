@@ -138,9 +138,12 @@
         <button class="big-play" id="fullPlay" aria-label="Riproduci / Pausa"></button>
         <button class="pill" id="fullNext" aria-label="Brano successivo"></button>
       </div>
-      <div class="full-modes" role="group" aria-label="Modalità di riproduzione">
-        <button type="button" class="full-mode" id="fullModeNormal" data-playmode="normal" aria-pressed="true">Normale</button>
-        <button type="button" class="full-mode" id="fullModeShuffle" data-playmode="shuffle" aria-pressed="false">Casuale</button>
+      <div class="full-modes-row">
+        <span class="full-modes-label">Riproduzione</span>
+        <div class="full-modes" role="group" aria-label="Modalità di riproduzione">
+          <button type="button" class="full-mode" id="fullModeNormal" data-playmode="normal" aria-pressed="true"><span class="full-mode-ico" id="fullModeNormalIco"></span>Normale</button>
+          <button type="button" class="full-mode" id="fullModeShuffle" data-playmode="shuffle" aria-pressed="false"><span class="full-mode-ico" id="fullModeShuffleIco"></span>Casuale</button>
+        </div>
       </div>
       <p class="sim-note" id="simNote" hidden>File audio non trovato: riproduzione simulata.</p>
       <p class="yt-blocked" id="ytBlocked" hidden>Questo brano non può essere riprodotto qui. Aprilo su YouTube (in Brave) per ascoltarlo.</p>
