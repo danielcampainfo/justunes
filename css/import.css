@@ -1,0 +1,58 @@
+/* ===== Importazione MP3 e banner "completa la musica" ===== */
+.import-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px;
+  border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#2b1b11,#1f130c)}
+.import-banner-copy{min-width:0}
+.import-banner h2{font-size:clamp(1.4rem,3vw,2rem);margin:2px 0 6px}
+.import-banner .page-lead{margin:0;max-width:64ch}
+.import-banner .btn-primary{flex:none}
+.import-banner .btn-primary svg{width:16px;height:16px}
+
+/* Copertine dei preferiti nelle card, tessere e libreria */
+.card .fav-cover{width:100%;aspect-ratio:1;border-radius:8px;margin-bottom:12px;box-shadow:0 8px 20px #0006}
+.tile .fav-cover{width:64px;height:64px;flex:none;border-radius:0;margin:0}
+.lib-row .fav-cover{width:48px;height:48px;border-radius:6px;margin:0}
+.lib-big .lib-row .fav-cover{width:52px;height:52px}
+
+/* ===== Finestra di importazione ===== */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:#0b0704cc;backdrop-filter:blur(5px);animation:modalIn .18s ease-out}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(760px,100%);max-height:min(90vh,860px);overflow:auto;display:grid;gap:14px;
+  padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:0 24px 80px #000a}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.modal-head h2{font-size:clamp(1.5rem,4vw,2rem)}
+.modal-close{width:40px;height:40px;border-radius:50%;background:var(--panel-2);display:grid;place-items:center;flex:none}
+.modal-close:hover{background:var(--line)}
+.modal-close svg{width:18px;height:18px}
+.modal-card .page-lead{margin:0;font-size:.9rem}
+.import-device{font-size:.8rem;color:var(--muted);border-left:3px solid var(--faded-copper);padding-left:10px}
+.import-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.import-actions .btn-primary svg{width:16px;height:16px}
+.import-status{font-size:.82rem;color:var(--muted)}
+.import-list{display:grid;gap:8px;max-height:42vh;overflow:auto;padding-right:4px}
+.import-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.15fr);gap:12px;align-items:center;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.import-row.is-duplicate{border-color:#8b3d28;background:#3a1d14}
+.import-file{min-width:0}
+.import-file strong{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.import-file small{color:var(--muted);font-size:.76rem}
+.import-select{display:grid;gap:4px;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.import-select select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-size:.84rem;font-weight:500;text-transform:none;letter-spacing:0}
+.import-empty{color:var(--muted);font-size:.86rem;text-align:center;border:1px dashed var(--line);border-radius:10px;padding:18px}
+.modal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.modal-actions .btn-primary{flex:none}
+
+.full-import{padding:11px 20px;border-radius:999px;background:var(--ink);color:var(--almond-cream);
+  font-size:.85rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 0 #0006}
+.full-import:hover{filter:brightness(1.12)}
+.full-import:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+
+@media (max-width:700px){
+  .import-banner{align-items:flex-start;flex-direction:column}
+  .import-banner .btn-primary{width:100%}
+  .import-row{grid-template-columns:1fr}
+  .modal{padding:10px}
+  .modal-card{padding:16px;max-height:94vh}
+}

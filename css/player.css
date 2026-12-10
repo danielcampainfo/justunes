@@ -83,35 +83,14 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .pill:active,.big-play:active{transform:scale(.96)}
 .big-play{width:clamp(76px,22vw,92px);height:clamp(76px,22vw,92px);border-radius:50%;background:#150d08;color:var(--almond-cream);display:grid;place-items:center;transition:transform .1s}
 .big-play svg{width:34px;height:34px}
-.sim-note{font-size:.75rem;opacity:.6;text-align:center}
-.yt-blocked{max-width:420px;text-align:center;font-size:.82rem;line-height:1.5;color:var(--coffee-bean);
-  padding:10px 16px;border:1px dashed #7f553955;border-radius:10px}
+.sim-note{font-size:.78rem;opacity:.7;text-align:center;max-width:420px;line-height:1.5;color:var(--coffee-bean)}
 body.full-open .toast{display:none}
-.bar-right .yt-link{color:var(--muted)}
-.bar-right .yt-link:hover{color:var(--text)}
-.full-open-yt{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
-  background:var(--pale-oak);border:2px solid var(--key-edge);box-shadow:0 3px 0 var(--key-edge);
-  font-size:.82rem;font-weight:700;color:var(--ink)}
-.full-open-yt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--key-edge)}
-.full-open-yt svg{width:16px;height:16px}
-.full-bg{padding:9px 16px;border-radius:999px;border:2px dashed #7f553966;color:var(--coffee-bean);
-  font-size:.78rem;font-weight:700;background:#fff5}
-.full-bg:hover{background:var(--pale-oak)}
-.full-bg:active{transform:scale(.98)}
 @media (max-height:760px){.record{--d:min(64vw,32vh,300px)}.titles h2{font-size:clamp(1.5rem,7vw,2.6rem)}
   .full-body{padding-top:6px;gap:10px}}
 @media (max-width:380px){.full-modes-row{gap:6px}.full-modes-label{font-size:.7rem}
   .full-mode{padding:6px 10px;font-size:.72rem;gap:4px}.full-mode-ico svg{width:13px;height:13px}}
-/* Video non incorporabile: più spazio al messaggio e al link, che sono l'azione utile. */
+/* Brano senza file audio: più spazio al messaggio e al pulsante di importazione. */
 .full.is-blocked .record{--d:min(56vw,25vh,240px)}
 .full.is-blocked .titles h2{font-size:clamp(1.3rem,5vw,2rem)}
 .full.is-blocked .full-seek{display:none}
 @media (max-height:560px){.record{--d:min(52vw,30vh,220px)}.titles h2{font-size:1.45rem}}
-
-/* ===== Player YouTube nascosto =====
-   Il video non viene mostrato: l'iframe resta attivo in un angolo da 1px,
-   così l'audio continua e il vinile mostra la copertina del brano. */
-.yt-dock{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0.01;
-  pointer-events:none;border:0;background:transparent;z-index:-1}
-.yt-dock[hidden]{display:none}
-.yt-dock iframe{display:block;width:1px;height:1px;border:0}

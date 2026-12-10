@@ -2,15 +2,17 @@
 import { B } from "./config.js";
 import { $, $$ } from "./utils.js";
 import { icon } from "./icons.js";
-import { state, savePref } from "./state.js";
-import { DB, hasAudio, isAdFree, loadData, fillDurations, branoById, braniDi, braniPlaylist, artistaById, playlistById } from "./data.js";
+import { state } from "./state.js";
+import { DB, hasAudio, loadData, fillDurations, branoById, braniDi, braniPlaylist, artistaById, playlistById } from "./data.js";
 import * as V from "./views.js";
-import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle, playNextAdFree } from "./player.js";
+import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle, showUnavailable } from "./player.js";
 import { resolveCovers } from "./covers.js";
 import { toggleFav, isFav, favIds, loadPreferiti } from "./store.js";
 import { initAuth, onLogout } from "./auth.js";
 import { initAuthUI, setUserUI, showAuth, hideAuth, hideBoot, showBootError } from "./auth-ui.js";
 import { initAddTrack } from "./add-track.js";
+import { initLocalAudio } from "./local-audio.js";
+import { initAudioImport } from "./import-audio.js";
 
 const view = $("#view");
 const main = $("#main");
@@ -57,16 +59,18 @@ function paintFavs() {
   });
 }
 document.addEventListener("player:change", () => { syncRows(); $("#rightPanel").innerHTML = V.rightPanel(); paintFavs(); });
+document.addEventListener("localaudio:change", () => { refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); route(); });
+document.addEventListener("app:toast", (e) => toast(e.detail));
 
 /* ---------- elenco brani di un contesto (per la coda) ---------- */
 function contextList(ctx) {
   const i = String(ctx || "home").indexOf(":");
   const tipo = i < 0 ? ctx : ctx.slice(0, i), id = i < 0 ? "" : ctx.slice(i + 1);
-  if (tipo === "artista") { const a = artistaById(id); return V.visibili(a ? braniDi(a) : DB.brani); }
-  if (tipo === "playlist") { const p = playlistById(id); return V.visibili(p ? braniPlaylist(p) : DB.brani); }
-  if (tipo === "preferiti") { const f = favIds(); return V.visibili(DB.brani.filter(b => f.has(String(b[B.id])))); }
+  if (tipo === "artista") { const a = artistaById(id); return a ? braniDi(a) : DB.brani; }
+  if (tipo === "playlist") { const p = playlistById(id); return p ? braniPlaylist(p) : DB.brani; }
+  if (tipo === "preferiti") { const f = favIds(); return DB.brani.filter(b => f.has(String(b[B.id]))); }
   if (tipo === "cerca") return V.cercaRisultati(id).brani;
-  return V.visibili(DB.brani);
+  return DB.brani;
 }
 
 /* messaggio breve in basso */
@@ -75,7 +79,7 @@ function toast(msg) {
   let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
   el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 3800);
 }
-const NOAUDIO = "Brano non riproducibile: manca una sorgente audio (MP3, Audius o YouTube).";
+const NOAUDIO = "Questo brano non ha ancora un file audio: aggiungi il tuo MP3 per ascoltarlo.";
 
 /* ---------- eventi ---------- */
 /** Copia negli appunti con riserva per i browser che bloccano Clipboard API. */
@@ -102,7 +106,7 @@ document.addEventListener("click", (e) => {
   const act = e.target.closest("[data-act]");
   if (act) {
     if (act.dataset.act === "fav") {
-      toggleFav(act.dataset.id); paintFavs();
+      toggleFav(act.dataset.id); paintFavs(); refreshSide();
       if (location.hash === "#/preferiti") { const top = main.scrollTop; route(); main.scrollTop = top; }
       return;
     }
@@ -112,18 +116,6 @@ document.addEventListener("click", (e) => {
   }
   const lib = e.target.closest("[data-lib]");
   if (lib) { state.libFilter = lib.dataset.lib; refreshSide(); return; }
-  const ad = e.target.closest("[data-adfree]");
-  if (ad) {
-    const on = ad.dataset.adfree === "1";
-    state.adFreeOnly = on;
-    savePref("adFreeOnly", on);
-    if (on && state.current && !isAdFree(state.current)) playNextAdFree();
-    refreshSide();
-    $("#rightPanel").innerHTML = V.rightPanel();
-    route();
-    toast(on ? "Modalità senza pubblicità attiva: solo MP3 e Audius." : "Modalità senza pubblicità disattivata.");
-    return;
-  }
   const copy = e.target.closest("[data-copy]");
   if (copy) {
     copiaTesto(copy.dataset.copy || "")
@@ -141,9 +133,10 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("a")) return;                 // i link navigano normalmente
   const row = e.target.closest("[data-track]"); if (!row) return;
   const b = branoById(row.dataset.track); if (!b) return;
-  if (!hasAudio(b)) { toast(NOAUDIO); return; }
-  if (state.adFreeOnly && !isAdFree(b)) {
-    toast("Questo brano è solo su YouTube: disattiva la modalità senza pubblicità dal Profilo per ascoltarlo.");
+  if (!hasAudio(b)) {
+    showUnavailable(b, contextList(row.dataset.ctx));
+    toast(NOAUDIO);
+    document.dispatchEvent(new CustomEvent("player:need-file", { detail: String(b[B.id]) }));
     return;
   }
   if (isCurrent(b)) { toggle(); return; }
@@ -224,16 +217,12 @@ async function dopoLogin(profile) {
 }
 
 async function boot() {
-  paintIcons(); initPlayer(); initAddTrack();
+  paintIcons(); initPlayer(); initAddTrack(); initAudioImport(); initLocalAudio();
   initAuthUI({ onAuthenticated: dopoLogin });
   onLogout(() => location.reload());
   document.addEventListener("player:error", (e) => toast(e.detail));
   document.addEventListener("favorites:error", () => { paintFavs(); toast("Preferito non salvato: controlla la connessione a Supabase."); });
   document.addEventListener("catalog:updated", () => { refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); });
-  document.addEventListener("prefs:change", () => {
-    refreshSide(); $("#rightPanel").innerHTML = V.rightPanel(); route();
-    toast("Modalità senza pubblicità attiva: solo MP3 e Audius.");
-  });
 
   try {
     const profile = await initAuth();

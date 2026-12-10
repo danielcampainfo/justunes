@@ -6,14 +6,19 @@ function leggiPreferenze() {
   try { return JSON.parse(localStorage.getItem(K_PREF) || "{}") || {}; } catch { return {}; }
 }
 const preferenze = leggiPreferenze();
+// La vecchia modalità "solo senza pubblicità" non esiste più: tutto il
+// catalogo è ad-free, quindi la preferenza salvata viene rimossa.
+if ("adFreeOnly" in preferenze) {
+  delete preferenze.adFreeOnly;
+  try { localStorage.setItem(K_PREF, JSON.stringify(preferenze)); } catch { /* storage bloccato */ }
+}
 
 export const state = {
   current: null,        // brano in riproduzione (oggetto dal JSON)
   playing: false,
   repeat: "off",       // off | all | one
   shuffle: !!preferenze.shuffle,
-  libFilter: "playlist", // filtro della libreria: playlist | artisti | brani
-  adFreeOnly: !!preferenze.adFreeOnly // modalità senza pubblicità: solo MP3 e Audius
+  libFilter: "playlist" // filtro della libreria: playlist | artisti | brani
 };
 
 /** Salva una preferenza in localStorage senza interrompere l'app se lo storage è bloccato. */

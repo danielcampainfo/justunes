@@ -4,7 +4,7 @@ import { esc, fmt, cssUrl, gradient } from "./utils.js";
 import { icon } from "./icons.js";
 import { artistaDi, braniDi, braniPlaylist, hasAudio, genereNome } from "./data.js";
 import { coverOfTrack } from "./covers.js";
-import { isFav } from "./store.js";
+import { isFav, favIds } from "./store.js";
 
 const enc = encodeURIComponent;
 
@@ -45,7 +45,8 @@ export const favBtn = (b, cls = "t-fav") => { const on = isFav(b[B.id]);
 export function trackRow(b, ctx, n) {
   const a = artistaDi(b);
   const meta = [genereNome(b[B.genere]), b[B.anno]].filter(Boolean).map(esc).join(" · ");
-  return `<article class="track${hasAudio(b) ? "" : " no-audio"}" data-track="${esc(b[B.id])}" data-ctx="${esc(ctx)}">
+  const pronto = hasAudio(b);
+  return `<article class="track${pronto ? "" : " no-audio"}" data-track="${esc(b[B.id])}" data-ctx="${esc(ctx)}"${pronto ? "" : ` title="Aggiungi il tuo MP3 per ascoltare questo brano"`}>
     <div class="t-idx"><span class="num">${n}</span><span class="ic-play">${icon("play")}</span><span class="ic-pause">${icon("pause")}</span><span class="eq"><i></i><i></i><i></i></span></div>
     ${cover(b, "brano")}
     <div class="t-main">
@@ -65,6 +66,11 @@ export const artistCard = (a) => `<a class="card round" href="#/artista/${enc(a[
 export const playlistCard = (p) => `<a class="card" href="#/playlist/${enc(p[P.id])}">${cover(p, "playlist")}<strong>${esc(p[P.nome])}</strong><small>${esc(p[P.descrizione] || braniPlaylist(p).length + " brani")}</small></a>`;
 export const trackCard = (b) => { const a = artistaDi(b); return `<button class="card" data-track="${esc(b[B.id])}" data-ctx="home">${cover(b, "brano")}<strong>${esc(b[B.titolo])}</strong><small>${a ? esc(a[A.nome]) : ""}</small></button>`; };
 
+/** Preferiti: sostituiscono la vecchia playlist "I miei brani" */
+export const favCard = () => `<a class="card" href="#/preferiti"><div class="cov fav-cover">${icon("heartfill")}</div><strong>I miei preferiti</strong><small>${favIds().size} ${favIds().size === 1 ? "brano" : "brani"}</small></a>`;
+export const favTile = () => `<a class="tile" href="#/preferiti"><div class="cov fav-cover">${icon("heartfill")}</div><strong>I miei preferiti</strong></a>`;
+
+
 export function tile(item, kind) {
   if (kind === "playlist") return `<a class="tile" href="#/playlist/${enc(item[P.id])}">${cover(item, "playlist")}<strong>${esc(item[P.nome])}</strong></a>`;
   return `<button class="tile" data-track="${esc(item[B.id])}" data-ctx="home">${cover(item, "brano")}<strong>${esc(item[B.titolo])}</strong></button>`;
@@ -72,6 +78,7 @@ export function tile(item, kind) {
 
 /** Riga della libreria (sidebar e pagina Libreria su telefono) */
 export function libRow(item, kind) {
+  if (kind === "preferiti") return `<a class="lib-row" href="#/preferiti"><div class="cov fav-cover lib-cover">${icon("heartfill")}</div><div><strong>I miei preferiti</strong><small>Playlist · ${favIds().size} ${favIds().size === 1 ? "brano" : "brani"}</small></div></a>`;
   if (kind === "playlist") return `<a class="lib-row" href="#/playlist/${enc(item[P.id])}">${cover(item, "playlist")}<div><strong>${esc(item[P.nome])}</strong><small>Playlist · ${braniPlaylist(item).length} brani</small></div></a>`;
   if (kind === "artisti") return `<a class="lib-row round" href="#/artista/${enc(item[A.id])}">${cover(item, "artista")}<div><strong>${esc(item[A.nome])}</strong><small>Artista</small></div></a>`;
   const a = artistaDi(item);

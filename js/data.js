@@ -5,6 +5,7 @@ import { CONFIG, A, B, P, supabaseConfigurato } from "./config.js";
 import { safeUrl, fmt } from "./utils.js";
 import { getSupabase } from "./supabase.js";
 import { authState, currentUserId } from "./auth.js";
+import { hasLocalAudio, localAudioList } from "./local-audio.js";
 
 const K_DEMO_BRANI = "justunes.demo.brani.v1";
 const K_DEMO_ARTISTI = "justunes.demo.artisti.v1";
@@ -115,6 +116,15 @@ function normalizza() {
       p[P.brani] = righe.map(r => r.brano_id);
     }
   }
+  // La vecchia playlist "I miei brani" non serve più: al suo posto la vista
+  // Preferiti. La playlist "Senza pubblicità" non ha più senso perché tutto
+  // il catalogo viene riprodotto da sorgenti senza annunci.
+  const nascoste = new Set(["p1", "p6"]);
+  DB.playlist = (DB.playlist || []).filter(p => {
+    const nome = String(p[P.nome] || "").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return !nascoste.has(String(p[P.id])) && !/senza\s+pubblicita/.test(nome);
+  });
   DB.artisti.sort((a, b) => String(a[A.nome]).localeCompare(String(b[A.nome]), "it"));
   DB.brani.sort((a, b) => String(a[B.titolo]).localeCompare(String(b[B.titolo]), "it"));
 }
@@ -137,26 +147,18 @@ export const audiusStreamUrl = (id) => {
   const v = String(id || "").trim();
   return v ? `https://api.audius.co/v1/tracks/${encodeURIComponent(v)}/stream?app_name=JusTunes` : "";
 };
-/** Priorità: MP3 locale, poi Audius, poi YouTube in solo audio. */
-export const sourceType = (b) => {
-  if (safeUrl(b?.[B.file])) return "file";
-  if (b?.[B.audius]) return "audius";
-  if (b?.[B.youtube]) return "youtube";
-  return "none";
-};
-export const audioSrc = (b) => {
-  const file = safeUrl(b?.[B.file]);
-  return file || audiusStreamUrl(b?.[B.audius]);
-};
-export const isAdFree = (b) => ["file", "audius"].includes(sourceType(b));
 
-/** true se il brano può essere riprodotto (MP3, Audius o YouTube in solo audio) */
-export const hasAudio = (b) => sourceType(b) !== "none";
-export const hasVideo = (b) => !!b?.[B.youtube];
-export const youtubeUrl = (b) => b?.[B.youtube] ? "https://www.youtube.com/watch?v=" + encodeURIComponent(b[B.youtube]) : "";
+/** true se il brano ha una sorgente senza pubblicità: file importato, MP3 o Audius.
+ * YouTube non viene più usato per l'audio: i brani che lo avevano restano in
+ * catalogo e diventano riproducibili quando l'utente importa il proprio MP3. */
+export const hasAudio = (b) => !!b && (hasLocalAudio(b[B.id]) || !!safeUrl(b[B.file]) || !!b[B.audius]);
 
 /** Legge la durata reale dai file audio (se non indicata), così non va scritta a mano */
 export function fillDurations() {
+  for (const rec of localAudioList()) {
+    const b = branoById(rec.trackId);
+    if (b && !(Number(b[B.durata]) > 0) && Number(rec.duration) > 0) b[B.durata] = Math.round(Number(rec.duration));
+  }
   DB.brani.forEach(b => {
     const src = safeUrl(b[B.file]);
     if (!src || Number(b[B.durata]) > 0) return;

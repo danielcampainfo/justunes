@@ -101,41 +101,10 @@ on conflict (id) do nothing;
 
 insert into public.playlist (id, nome, descrizione, copertina, pubblica, utente_id, data_creazione) values
   ('p4', 'Neffa & i messaggeri della dopa', 'L''album di debutto di Neffa, 15 tracce.', '', true, NULL, '2026-12-04'),
-  ('p5', 'Hit del momento', 'Le canzoni più ascoltate in Italia su Spotify il 2 dicembre 2026.', '', true, NULL, '2026-12-04'),
-  ('p6', 'Senza pubblicità', 'Brani riprodotti da file locali o da Audius: nessun annuncio.', '', true, NULL, '2026-12-04')
+  ('p5', 'Hit del momento', 'Le canzoni più ascoltate in Italia su Spotify il 2 dicembre 2026.', '', true, NULL, '2026-12-04')
 on conflict (id) do nothing;
 
 insert into public.playlist_brani (playlist_id, brano_id, posizione, data_aggiunta) values
-  ('p6', 'b01', 1, '2026-12-04'),
-  ('p6', 'b02', 2, '2026-12-04'),
-  ('p6', 'b03', 3, '2026-12-04'),
-  ('p6', 'b04', 4, '2026-12-04'),
-  ('p6', 'b05', 5, '2026-12-04'),
-  ('p6', 'b06', 6, '2026-12-04'),
-  ('p6', 'b07', 7, '2026-12-04'),
-  ('p6', 'b08', 8, '2026-12-04'),
-  ('p6', 'b09', 9, '2026-12-04'),
-  ('p6', 'b10', 10, '2026-12-04'),
-  ('p6', 'b11', 11, '2026-12-04'),
-  ('p6', 'b12', 12, '2026-12-04'),
-  ('p6', 'b13', 13, '2026-12-04'),
-  ('p6', 'b14', 14, '2026-12-04'),
-  ('p6', 'b15', 15, '2026-12-04'),
-  ('p6', 'b16', 16, '2026-12-04'),
-  ('p6', 'b17', 17, '2026-12-04'),
-  ('p6', 'b18', 18, '2026-12-04'),
-  ('p6', 'b19', 19, '2026-12-04'),
-  ('p6', 'b20', 20, '2026-12-04'),
-  ('p6', 'b_aud_01', 21, '2026-12-04'),
-  ('p6', 'b_aud_02', 22, '2026-12-04'),
-  ('p6', 'b_aud_03', 23, '2026-12-04'),
-  ('p6', 'b_aud_04', 24, '2026-12-04'),
-  ('p6', 'b_aud_05', 25, '2026-12-04'),
-  ('p6', 'b_aud_06', 26, '2026-12-04'),
-  ('p6', 'b_aud_07', 27, '2026-12-04'),
-  ('p6', 'b_aud_08', 28, '2026-12-04'),
-  ('p6', 'b_aud_09', 29, '2026-12-04'),
-  ('p6', 'b_aud_10', 30, '2026-12-04'),
   ('p4', 'b_neffa_01', 1, '2026-12-04'),
   ('p4', 'b_neffa_02', 2, '2026-12-04'),
   ('p4', 'b_neffa_03', 3, '2026-12-04'),

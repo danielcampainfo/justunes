@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/auth.css">
   <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/import.css">
 </head>
 <body>
   <!-- Schermata di avvio: evita il flash del login se la sessione esiste già -->
@@ -55,7 +56,7 @@
         </form>
         <div class="head-actions">
           <button class="btn-install" id="installBtn" hidden>Installa app</button>
-          <button class="round-btn add-btn" id="btnAdd" aria-label="Aggiungi un brano da YouTube" title="Aggiungi un brano da YouTube"></button>
+          <button class="round-btn add-btn" id="btnAdd" aria-label="Aggiungi un brano" title="Aggiungi un brano"></button>
           <div class="user-menu" id="userMenu" hidden>
             <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
               <span class="user-avatar" id="userAvatar"></span>
@@ -98,7 +99,6 @@
       </div>
       <div class="bar-right">
         <button class="ibtn fav" id="barFav" data-act="fav" aria-label="Preferito" hidden></button>
-        <a class="ibtn yt-link" id="barYT" target="_blank" rel="noopener" aria-label="Apri su YouTube" title="Apri su YouTube" hidden></a>
         <span id="volIcon"></span>
         <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
       </div>
@@ -111,12 +111,6 @@
       <a class="tab" href="#/preferiti" data-nav="preferiti" id="tabFav"></a>
       <a class="tab" href="#/libreria" data-nav="libreria" id="tabLib"></a>
     </nav>
-  </div>
-
-  <!-- Player YouTube nascosto: serve solo per l'audio dei brani senza MP3/Audius.
-       La copertina resta sul vinile, il video non viene mostrato. -->
-  <div class="yt-dock" id="ytDock" aria-hidden="true">
-    <div id="ytPlayer"></div>
   </div>
 
   <!-- Schermata brano a tutto schermo -->
@@ -145,12 +139,33 @@
           <button type="button" class="full-mode" id="fullModeShuffle" data-playmode="shuffle" aria-pressed="false"><span class="full-mode-ico" id="fullModeShuffleIco"></span>Casuale</button>
         </div>
       </div>
-      <p class="sim-note" id="simNote" hidden>File audio non trovato: riproduzione simulata.</p>
-      <p class="yt-blocked" id="ytBlocked" hidden>Questo brano non può essere riprodotto qui. Aprilo su YouTube (in Brave) per ascoltarlo.</p>
-      <a class="full-open-yt" id="fullOpenYT" target="_blank" rel="noopener" hidden></a>
-      <button class="full-bg" id="fullBg" type="button" hidden>Continua in background senza pubblicità</button>
+      <p class="sim-note" id="missingNote" hidden>Questo brano non ha ancora un file audio. Aggiungi il tuo MP3: resta su questo dispositivo, senza pubblicità e con riproduzione a schermo spento.</p>
+      <button class="full-import" id="fullImport" type="button" hidden>Aggiungi il tuo MP3</button>
     </div>
   </section>
+
+  <!-- Importazione dei file audio personali -->
+  <div class="modal" id="importModal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <header class="modal-head">
+        <h2 id="importTitle">Importa i tuoi MP3</h2>
+        <button class="modal-close" id="importClose" type="button" aria-label="Chiudi"></button>
+      </header>
+      <p class="page-lead" id="importLead"></p>
+      <p class="import-device" id="importDeviceInfo"></p>
+      <input id="importFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac" multiple hidden>
+      <div class="import-actions">
+        <button class="btn-primary" id="importPick" type="button">Scegli i file audio</button>
+        <span class="import-status" id="importStatus"></span>
+      </div>
+      <div class="import-list" id="importList"></div>
+      <p class="form-error" id="importError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="importSave" type="button" disabled>Salva i file</button>
+        <button class="btn-ghost" id="importCancel" type="button">Annulla</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Accesso / registrazione (mostrato solo se non c'è una sessione) -->
   <section class="auth" id="auth" hidden aria-labelledby="authTitle">
@@ -158,13 +173,13 @@
       <div class="auth-hero">
         <a class="brand auth-brand" href="#/" aria-label="JusTunes"><span class="brand-disc" aria-hidden="true"></span><span>Jus<b>Tunes</b></span></a>
         <h1>La tua musica,<br>come un vinile.</h1>
-        <p class="auth-lead">Crea il tuo account, salva i preferiti e ascolta i brani dal catalogo. Molti brani sono senza pubblicità (MP3 e Audius) e continuano a schermo spento; gli altri usano YouTube in solo audio, con la copertina sul vinile. Nel <strong>Profilo</strong> puoi attivare la modalità senza pubblicità. Apri JusTunes in <strong>Brave</strong> per ridurre gli annunci.</p>
+        <p class="auth-lead">Crea il tuo account, salva i preferiti e ascolta i brani dal catalogo. Tutti i brani usano sorgenti senza pubblicità: MP3 inclusi, stream Audius e i tuoi file importati. La musica continua anche a schermo spento; i file che aggiungi restano sul tuo dispositivo.</p>
         <div class="auth-vinyl" aria-hidden="true"><div class="vinyl"><div class="label"></div></div></div>
         <ul class="auth-points">
           <li>Catalogo musicale su Supabase</li>
           <li>Preferiti e playlist legati al tuo account</li>
-          <li>MP3 e Audius senza pubblicità, anche a schermo spento</li>
-          <li>YouTube in solo audio, con la copertina che gira sul vinile</li>
+          <li>Tutti i brani senza pubblicità</li>
+          <li>Riproduzione in background a schermo spento</li>
           <li>Scelta Normale o Casuale e pagina Profilo con i dati salvati</li>
         </ul>
       </div>

@@ -1,14 +1,5 @@
 [
   {
-    "id": "p1",
-    "nome": "I miei brani",
-    "descrizione": "Tutti i brani di JusTunes.",
-    "copertina": "",
-    "pubblica": false,
-    "data_creazione": "2024-01-15",
-    "utente_id": "u1"
-  },
-  {
     "id": "p2",
     "nome": "The Best of Sade",
     "descrizione": "I 16 brani dell'album \"The Best of Sade\".",
@@ -39,15 +30,6 @@
     "id": "p5",
     "nome": "Hit del momento",
     "descrizione": "Le canzoni più ascoltate in Italia su Spotify il 2 dicembre 2026.",
-    "copertina": "",
-    "pubblica": true,
-    "data_creazione": "2026-12-04",
-    "utente_id": null
-  },
-  {
-    "id": "p6",
-    "nome": "Senza pubblicità",
-    "descrizione": "Brani riprodotti da file locali o da Audius: nessun annuncio.",
     "copertina": "",
     "pubblica": true,
     "data_creazione": "2026-12-04",

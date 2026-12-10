@@ -1,4 +1,4 @@
-/* Form per aggiungere un brano dal link YouTube. */
+/* Form per aggiungere un brano al catalogo (metadati dal link YouTube). */
 import { $ } from "./utils.js";
 import { DB, aggiungiBrano } from "./data.js";
 import { A, B } from "./config.js";
@@ -93,7 +93,7 @@ async function invia(form) {
       genereId, anno
     });
     const ok = $("#addOk");
-    ok.textContent = "Brano salvato nel catalogo. Buon ascolto!";
+    ok.textContent = "Brano salvato nel catalogo. Importa il tuo MP3 per ascoltarlo.";
     ok.hidden = false;
     const err = $("#addError"); if (err) err.hidden = true;
     setTimeout(() => {
