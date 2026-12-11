@@ -51,6 +51,7 @@ Se il progetto è già installato con il catalogo precedente (49 brani), esegui 
 
 - `supabase/aggiungi-catalogo-2026.sql` — aggiunge la colonna `audius_id`, i nuovi generi/etichette/artisti/album, le 15 tracce di Neffa, le 14 hit, i 10 brani Audius e la playlist «La mia collezione». Non tocca gli account.
 - `supabase/ripristina-collezione.sql` — riporta `p1` a «La mia collezione» con i 20 brani inclusi e rimuove la vecchia playlist «Senza pubblicità». È sicuro eseguirlo più volte. Non serve sui progetti nuovi; l'app normalizza comunque i nomi e nasconde `p6` anche se è ancora presente.
+- `supabase/collega-audio-locali.sql` — collega ai brani i 58 file audio in `audio/` che prima usavano YouTube. Eseguilo dopo aver caricato i file su GitHub Pages.
 
 > **Se compare l'errore** `column "id" referenced in foreign key constraint does not exist`, nel progetto Supabase sono rimaste tabelle create a metà da un tentativo precedente. Esegui `supabase/installa-da-zero.sql`: elimina solo le tabelle JusTunes e reinstalla schema e catalogo da zero (gli account di `auth.users` non vengono toccati).
 
@@ -130,8 +131,8 @@ Il catalogo attuale contiene:
 - l'album **«Neffa e i Messaggeri della Dopa»** (1996, 15 tracce);
 - **14 hit del momento** (snapshot della classifica Spotify Italia del 2 dicembre 2026, fonte kworb);
 - **10 brani Audius** selezionati tra i trending;
-- **58 brani riprodotti dal player YouTube integrato**, senza video visibile;
-- **tutti gli 88 brani pronti all'ascolto** con un tocco, nessun file da scegliere.
+- **78 file audio inclusi** in `audio/` (20 MP3 + 58 M4A) e **10 stream Audius**;
+- **tutti gli 88 brani pronti all'ascolto** con un tocco, senza file da scegliere e senza passare da YouTube.
 
 Le hit sono uno snapshot statico, non una classifica aggiornata automaticamente. Per aggiornarle basta modificare `data/brani.json` e `data/playlist_brani.json` (o il database) e incrementare la versione del service worker.
 
@@ -146,11 +147,11 @@ Tutti i brani del catalogo sono ascoltabili subito: un tocco sulla riga avvia la
 
 La sorgente tecnica non viene mostrata accanto ai brani: niente badge «MP3», «Audius» o «YouTube». Le righe del catalogo riportano solo titolo, artista, genere, anno e durata.
 
-I video YouTube non sono visibili: l'iframe è nascosto dietro il vinile (1×1 pixel, fuori dallo schermo) e riproduce solo l'audio. L'app non aggiunge pubblicità; gli eventuali annunci sono gestiti da YouTube. L'importazione di un MP3 resta disponibile solo come rimedio raro se un brano è bloccato, ma non viene mai proposta nel flusso normale.
+Nel catalogo attuale **nessun brano usa YouTube**: 78 hanno un file locale e 10 usano Audius, quindi non ci sono annunci. YouTube resta solo come riserva automatica per eventuali brani futuri senza file: in quel caso l'iframe è nascosto dietro il vinile (1×1 pixel, fuori dallo schermo) e gli eventuali annunci sono gestiti da YouTube. L'importazione di un MP3 resta disponibile solo come rimedio raro, ma non viene mai proposta nel flusso normale.
 
 ### Riproduzione a schermo spento
 
-MP3, file importati e stream Audius usano l'elemento audio del browser, quindi continuano con lo schermo bloccato e mostrano i controlli nella schermata di blocco (Media Session: titolo, artista, copertina, play/pausa, avanti/indietro, seek). I brani YouTube usano il player ufficiale: l'app aggiorna la Media Session, ma la continuità a schermo spento dipende dal browser e dal sistema operativo. Su iPhone viene impostata anche `navigator.audioSession.type = "playback"`.
+File locali, file importati e stream Audius usano l'elemento audio del browser, quindi continuano con lo schermo bloccato e mostrano i controlli nella schermata di blocco (Media Session: titolo, artista, copertina, play/pausa, avanti/indietro, seek). Se in futuro un brano dovesse usare YouTube, l'app aggiornerebbe la Media Session ma la continuità a schermo spento dipenderebbe dal browser e dal sistema operativo. Su iPhone viene impostata anche `navigator.audioSession.type = "playback"`.
 
 I file importati restano sul dispositivo e non vengono mai caricati su Supabase.
 
@@ -219,7 +220,7 @@ Il link compila metadati e copertina; il brano entra nel catalogo condiviso ed �
 ```
 index.html                     pagina unica (routing a hash)
 manifest.json                  configurazione PWA
-sw.js                          service worker (shell offline, cache v15)
+sw.js                          service worker (shell offline, cache v16)
 css/                           palette, layout, componenti, player, form, auth, import
 js/main.js                     avvio, routing, eventi, PWA
 js/config.js                   URL/chiave Supabase e nomi dei campi
@@ -244,7 +245,7 @@ supabase/schema-buildER.sql    solo CREATE TABLE, per buildER
 docs/schema-er.*               immagine e sorgente Mermaid dello schema ER
 docs/schema-logico.*           immagine e sorgente Mermaid dello schema logico
 scripts/                       generatori dei dati e del catalogo
-audio/                         MP3 inclusi (senza pubblicità)
+audio/                         78 file audio inclusi (MP3 e M4A)
 img/covers/                    copertine personalizzate
 ```
 
@@ -269,7 +270,7 @@ img/covers/                    copertine personalizzate
 2. **Settings → Pages** → *Deploy from a branch* → `main` / root.
 3. Apri l'URL generato. Aggiungi quel dominio in Supabase → **Authentication → URL Configuration** (Site URL e Redirect URLs).
 
-Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v15`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
+Dopo un aggiornamento del codice, il service worker passa alla cache `justunes-v16`. Se il browser mostra ancora la versione vecchia, ricarica con Ctrl+F5 o svuota la cache del sito.
 
 ### Altri host statici
 
@@ -295,8 +296,8 @@ Netlify, Vercel, Cloudflare Pages o qualsiasi hosting statico: non serve un back
 
 ## Note
 
-- L'app non aggiunge pubblicità: MP3 e Audius sono diretti, mentre i brani YouTube usano il player ufficiale e possono mostrare annunci gestiti da YouTube.
-- YouTube è una sorgente di riserva tramite IFrame Player API ufficiale; nessun video è visibile e non viene estratto o rippato alcun flusso.
+- L'app non aggiunge pubblicità: gli 88 brani attuali usano 78 file locali e 10 stream Audius, quindi non passano da YouTube.
+- YouTube resta una sorgente di riserva tramite IFrame Player API ufficiale, usata solo per eventuali brani futuri senza file locale; nessun video è visibile.
 - I file audio importati restano nel browser del dispositivo (IndexedDB). Se cancelli i dati del sito, dovrai reimportarli.
 - La modalità demo non è pensata per la produzione: password hashate solo localmente e dati nel `localStorage`.
 - Usa solo musica di cui hai i diritti o con licenza appropriata.

@@ -17,11 +17,14 @@ select 'p1', 'La mia collezione',
        '', true, null, '2024-01-15'
 where not exists (select 1 from public.playlist where id = 'p1');
 
--- 2. Rimetti i brani con MP3 incluso, senza duplicare quelli già presenti.
+-- 2. La collezione contiene esattamente i 20 brani inclusi b01-b20.
+delete from public.playlist_brani where playlist_id = 'p1';
+
 insert into public.playlist_brani (playlist_id, brano_id, posizione, data_aggiunta)
 select 'p1', b.id, row_number() over (order by b.id), '2024-01-15'
 from public.brani b
-where b.url_file_audio is not null and b.url_file_audio <> ''
+where b.id in ('b01','b02','b03','b04','b05','b06','b07','b08','b09','b10',
+               'b11','b12','b13','b14','b15','b16','b17','b18','b19','b20')
 on conflict (playlist_id, brano_id) do nothing;
 
 -- 3. Elimina la vecchia playlist "Senza pubblicità" e le sue righe.

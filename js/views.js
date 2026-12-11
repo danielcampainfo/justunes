@@ -134,7 +134,7 @@ select * from public.playlist where utente_id = auth.uid();`;
     <section class="section"><div class="section-head"><h2>La tua musica</h2></div>
       <div class="profile-setting panel">
         <div><strong>Tutto il catalogo, subito</strong>
-          <p>Scegli un brano e parte: 20 MP3 e 10 stream Audius sono riprodotti direttamente, gli altri usano il player YouTube integrato. Non devi scaricare o scegliere file.</p></div>
+          <p>Scegli un brano e parte: 78 file audio inclusi e 10 stream Audius sono riprodotti direttamente. YouTube resta solo come riserva. Non devi scaricare o scegliere file.</p></div>
       </div>
       <div class="profile-setting panel">
         <div><strong>Riproduzione a schermo spento</strong>
@@ -148,7 +148,7 @@ select * from public.playlist where utente_id = auth.uid();`;
           <a class="btn-ghost" href="${dash}/auth/users" target="_blank" rel="noopener">Apri Authentication ${icon("external")}</a></article>
         <article class="panel data-card"><h3>2. Profilo e preferiti</h3><p><strong>Table Editor</strong> → <code>utenti</code> per nome e cognome; <code>preferiti</code> per i cuori; <code>playlist</code> e <code>playlist_brani</code> per le playlist.</p>
           <a class="btn-ghost" href="${dash}/editor" target="_blank" rel="noopener">Apri Table Editor ${icon("external")}</a></article>
-        <article class="panel data-card"><h3>3. Catalogo e ascolto</h3><p>Brani e playlist sono in Supabase. L'audio arriva dai 20 MP3 inclusi, dai 10 stream Audius o dal player YouTube integrato; i preferiti sono nella tabella <code>preferiti</code>.</p></article>
+        <article class="panel data-card"><h3>3. Catalogo e ascolto</h3><p>Brani e playlist sono in Supabase. L'audio arriva da 78 file inclusi e 10 stream Audius; YouTube resta solo come riserva. I preferiti sono nella tabella <code>preferiti</code>.</p></article>
       </div>
     </section>
     <section class="section"><div class="section-head"><h2>Query SQL di esempio</h2><button class="btn-small" type="button" data-copy="${esc(sql)}">Copia</button></div>
