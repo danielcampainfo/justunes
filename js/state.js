@@ -6,8 +6,8 @@ function leggiPreferenze() {
   try { return JSON.parse(localStorage.getItem(K_PREF) || "{}") || {}; } catch { return {}; }
 }
 const preferenze = leggiPreferenze();
-// La vecchia modalità "solo senza pubblicità" non esiste più: tutto il
-// catalogo è ad-free, quindi la preferenza salvata viene rimossa.
+// La vecchia modalità "solo senza pubblicità" non esiste più: il catalogo
+// parte sempre con la sorgente migliore disponibile.
 if ("adFreeOnly" in preferenze) {
   delete preferenze.adFreeOnly;
   try { localStorage.setItem(K_PREF, JSON.stringify(preferenze)); } catch { /* storage bloccato */ }

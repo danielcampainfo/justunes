@@ -5,7 +5,7 @@ import { icon } from "./icons.js";
 import { state } from "./state.js";
 import { DB, hasAudio, loadData, fillDurations, branoById, braniDi, braniPlaylist, artistaById, playlistById } from "./data.js";
 import * as V from "./views.js";
-import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle, showUnavailable } from "./player.js";
+import { initPlayer, playList, toggle, isCurrent, paintTrack, restoreLast, next, prev, toggleRepeat, toggleShuffle } from "./player.js";
 import { resolveCovers } from "./covers.js";
 import { toggleFav, isFav, favIds, loadPreferiti } from "./store.js";
 import { initAuth, onLogout } from "./auth.js";
@@ -79,7 +79,7 @@ function toast(msg) {
   let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
   el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 3800);
 }
-const NOAUDIO = "Questo brano non ha ancora un file audio: aggiungi il tuo MP3 per ascoltarlo.";
+const NOAUDIO = "Nessun brano disponibile.";
 
 /* ---------- eventi ---------- */
 /** Copia negli appunti con riserva per i browser che bloccano Clipboard API. */
@@ -133,12 +133,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("a")) return;                 // i link navigano normalmente
   const row = e.target.closest("[data-track]"); if (!row) return;
   const b = branoById(row.dataset.track); if (!b) return;
-  if (!hasAudio(b)) {
-    showUnavailable(b, contextList(row.dataset.ctx));
-    toast(NOAUDIO);
-    document.dispatchEvent(new CustomEvent("player:need-file", { detail: String(b[B.id]) }));
-    return;
-  }
+  if (!hasAudio(b)) { toast(NOAUDIO); return; }
   if (isCurrent(b)) { toggle(); return; }
   const list = contextList(row.dataset.ctx), i = list.findIndex(x => String(x[B.id]) === String(b[B.id]));
   playList(i >= 0 ? list : [b], Math.max(0, i));

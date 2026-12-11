@@ -156,12 +156,33 @@ on conflict (id) do nothing;
 
 -- Playlist pubbliche iniziali (senza account proprietario)
 insert into public.playlist (id, nome, descrizione, copertina, pubblica, utente_id, data_creazione) values
+  ('p1', 'La mia collezione', 'La tua raccolta personale: ogni brano parte con un solo tocco.', '', true, NULL, '2024-01-15'),
   ('p2', 'The Best of Sade', 'I 16 brani dell''album "The Best of Sade".', '', true, NULL, '2024-02-10'),
   ('p3', 'House: i migliori del mondo', 'Classici della house e i tuoi brani house.', '', true, NULL, '2024-03-05')
 on conflict (id) do nothing;
 
 -- Contenuto delle playlist
 insert into public.playlist_brani (playlist_id, brano_id, posizione, data_aggiunta) values
+  ('p1', 'b01', 1, '2024-01-15'),
+  ('p1', 'b02', 2, '2024-01-15'),
+  ('p1', 'b03', 3, '2024-01-15'),
+  ('p1', 'b04', 4, '2024-01-15'),
+  ('p1', 'b05', 5, '2024-01-15'),
+  ('p1', 'b06', 6, '2024-01-15'),
+  ('p1', 'b07', 7, '2024-01-15'),
+  ('p1', 'b08', 8, '2024-01-15'),
+  ('p1', 'b09', 9, '2024-01-15'),
+  ('p1', 'b10', 10, '2024-01-15'),
+  ('p1', 'b11', 11, '2024-01-15'),
+  ('p1', 'b12', 12, '2024-01-15'),
+  ('p1', 'b13', 13, '2024-01-15'),
+  ('p1', 'b14', 14, '2024-01-15'),
+  ('p1', 'b15', 15, '2024-01-15'),
+  ('p1', 'b16', 16, '2024-01-15'),
+  ('p1', 'b17', 17, '2024-01-15'),
+  ('p1', 'b18', 18, '2024-01-15'),
+  ('p1', 'b19', 19, '2024-01-15'),
+  ('p1', 'b20', 20, '2024-01-15'),
   ('p2', 's01', 1, '2024-01-15'),
   ('p2', 's02', 2, '2024-01-15'),
   ('p2', 's03', 3, '2024-01-15'),

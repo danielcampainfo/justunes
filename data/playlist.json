@@ -1,5 +1,14 @@
 [
   {
+    "id": "p1",
+    "nome": "La mia collezione",
+    "descrizione": "La tua raccolta personale: ogni brano parte con un solo tocco.",
+    "copertina": "",
+    "pubblica": true,
+    "data_creazione": "2024-01-15",
+    "utente_id": null
+  },
+  {
     "id": "p2",
     "nome": "The Best of Sade",
     "descrizione": "I 16 brani dell'album \"The Best of Sade\".",

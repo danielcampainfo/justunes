@@ -94,3 +94,8 @@ body.full-open .toast{display:none}
 .full.is-blocked .titles h2{font-size:clamp(1.3rem,5vw,2rem)}
 .full.is-blocked .full-seek{display:none}
 @media (max-height:560px){.record{--d:min(52vw,30vh,220px)}.titles h2{font-size:1.45rem}}
+/* Iframe YouTube nascosto: serve solo per l'audio, il video non si vede mai. */
+.yt-dock{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;
+  pointer-events:none;border:0;background:transparent;z-index:-1}
+.yt-dock[hidden]{display:none}
+.yt-dock iframe{display:block;width:1px;height:1px;border:0}

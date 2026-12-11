@@ -116,15 +116,32 @@ function normalizza() {
       p[P.brani] = righe.map(r => r.brano_id);
     }
   }
-  // La vecchia playlist "I miei brani" non serve più: al suo posto la vista
-  // Preferiti. La playlist "Senza pubblicità" non ha più senso perché tutto
-  // il catalogo viene riprodotto da sorgenti senza annunci.
-  const nascoste = new Set(["p1", "p6"]);
-  DB.playlist = (DB.playlist || []).filter(p => {
-    const nome = String(p[P.nome] || "").normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    return !nascoste.has(String(p[P.id])) && !/senza\s+pubblicita/.test(nome);
-  });
+  // "Senza pubblicità" non serve più: tutto il catalogo parte subito. La
+  // vecchia "I miei brani" torna visibile come "La mia collezione", così i
+  // venti brani inclusi restano in una cartella riconoscibile.
+  const senzaPub = (p) => /senza\s+pubblicita/.test(String(p[P.nome] || "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase());
+  DB.playlist = (DB.playlist || []).filter(p => String(p[P.id]) !== "p6" && !senzaPub(p));
+  const fileInclusi = (DB.brani || []).filter(b => !!safeUrl(b[B.file])).map(b => b[B.id]);
+  let collezione = DB.playlist.find(p => String(p[P.id]) === "p1");
+  if (!collezione && fileInclusi.length) {
+    collezione = {
+      [P.id]: "p1", [P.nome]: "La mia collezione",
+      [P.descrizione]: "La tua raccolta personale: ogni brano parte con un solo tocco.",
+      [P.copertina]: "", [P.pubblica]: true, [P.data]: "2024-01-15", [P.utente]: null,
+      [P.brani]: fileInclusi
+    };
+    DB.playlist.unshift(collezione);
+  }
+  if (collezione) {
+    collezione[P.nome] = "La mia collezione";
+    collezione[P.descrizione] = "La tua raccolta personale: ogni brano parte con un solo tocco.";
+    collezione[P.pubblica] = true;
+    collezione[P.utente] = null;
+    if (!Array.isArray(collezione[P.brani]) || !collezione[P.brani].length) {
+      if (fileInclusi.length) collezione[P.brani] = fileInclusi;
+    }
+  }
   DB.artisti.sort((a, b) => String(a[A.nome]).localeCompare(String(b[A.nome]), "it"));
   DB.brani.sort((a, b) => String(a[B.titolo]).localeCompare(String(b[B.titolo]), "it"));
 }
@@ -142,16 +159,30 @@ export const genereNome = (id) => genereById(id)?.nome || String(id || "");
 export const generi = () => [...new Set(DB.brani.map(b => b[B.genere]).filter(Boolean))].map(genereNome);
 export const generiDb = () => DB.generi || [];
 
-/** Sorgente audio senza pubblicità: file locale oppure Audius. */
+/** Stream Audius (senza pubblicità). */
 export const audiusStreamUrl = (id) => {
   const v = String(id || "").trim();
   return v ? `https://api.audius.co/v1/tracks/${encodeURIComponent(v)}/stream?app_name=JusTunes` : "";
 };
 
-/** true se il brano ha una sorgente senza pubblicità: file importato, MP3 o Audius.
- * YouTube non viene più usato per l'audio: i brani che lo avevano restano in
- * catalogo e diventano riproducibili quando l'utente importa il proprio MP3. */
-export const hasAudio = (b) => !!b && (hasLocalAudio(b[B.id]) || !!safeUrl(b[B.file]) || !!b[B.audius]);
+/** Sorgente audio del brano, in ordine di preferenza:
+ * file importato → MP3 incluso → Audius → YouTube. */
+export const sourceType = (b) => {
+  if (!b) return "none";
+  if (hasLocalAudio(b[B.id])) return "local";
+  if (safeUrl(b[B.file])) return "file";
+  if (b[B.audius]) return "audius";
+  if (b[B.youtube]) return "youtube";
+  return "none";
+};
+export const audioSrc = (b) => {
+  const file = safeUrl(b?.[B.file]);
+  return file || audiusStreamUrl(b?.[B.audius]);
+};
+export const hasAudio = (b) => sourceType(b) !== "none";
+export const hasVideo = (b) => !!b?.[B.youtube];
+export const youtubeUrl = (b) => b?.[B.youtube]
+  ? "https://www.youtube.com/watch?v=" + encodeURIComponent(b[B.youtube]) : "";
 
 /** Legge la durata reale dai file audio (se non indicata), così non va scritta a mano */
 export function fillDurations() {

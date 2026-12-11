@@ -100,11 +100,39 @@ insert into public.brani (id, titolo, artista_id, album_id, genere_id, durata_se
 on conflict (id) do nothing;
 
 insert into public.playlist (id, nome, descrizione, copertina, pubblica, utente_id, data_creazione) values
+  ('p1', 'La mia collezione', 'La tua raccolta personale: ogni brano parte con un solo tocco.', '', true, NULL, '2024-01-15'),
   ('p4', 'Neffa & i messaggeri della dopa', 'L''album di debutto di Neffa, 15 tracce.', '', true, NULL, '2026-12-04'),
   ('p5', 'Hit del momento', 'Le canzoni più ascoltate in Italia su Spotify il 2 dicembre 2026.', '', true, NULL, '2026-12-04')
 on conflict (id) do nothing;
 
+-- Su un database già installato p1 esiste ancora come "I miei brani":
+-- riportala al nome e alla visibilità attuali senza perdere i brani.
+update public.playlist set nome = 'La mia collezione',
+  descrizione = 'La tua raccolta personale: ogni brano parte con un solo tocco.',
+  pubblica = true, utente_id = null
+where id = 'p1';
+
 insert into public.playlist_brani (playlist_id, brano_id, posizione, data_aggiunta) values
+  ('p1', 'b01', 1, '2024-01-15'),
+  ('p1', 'b02', 2, '2024-01-15'),
+  ('p1', 'b03', 3, '2024-01-15'),
+  ('p1', 'b04', 4, '2024-01-15'),
+  ('p1', 'b05', 5, '2024-01-15'),
+  ('p1', 'b06', 6, '2024-01-15'),
+  ('p1', 'b07', 7, '2024-01-15'),
+  ('p1', 'b08', 8, '2024-01-15'),
+  ('p1', 'b09', 9, '2024-01-15'),
+  ('p1', 'b10', 10, '2024-01-15'),
+  ('p1', 'b11', 11, '2024-01-15'),
+  ('p1', 'b12', 12, '2024-01-15'),
+  ('p1', 'b13', 13, '2024-01-15'),
+  ('p1', 'b14', 14, '2024-01-15'),
+  ('p1', 'b15', 15, '2024-01-15'),
+  ('p1', 'b16', 16, '2024-01-15'),
+  ('p1', 'b17', 17, '2024-01-15'),
+  ('p1', 'b18', 18, '2024-01-15'),
+  ('p1', 'b19', 19, '2024-01-15'),
+  ('p1', 'b20', 20, '2024-01-15'),
   ('p4', 'b_neffa_01', 1, '2026-12-04'),
   ('p4', 'b_neffa_02', 2, '2026-12-04'),
   ('p4', 'b_neffa_03', 3, '2026-12-04'),

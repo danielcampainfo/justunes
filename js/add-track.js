@@ -93,7 +93,7 @@ async function invia(form) {
       genereId, anno
     });
     const ok = $("#addOk");
-    ok.textContent = "Brano salvato nel catalogo. Importa il tuo MP3 per ascoltarlo.";
+    ok.textContent = "Brano salvato nel catalogo. Ora puoi ascoltarlo subito.";
     ok.hidden = false;
     const err = $("#addError"); if (err) err.hidden = true;
     setTimeout(() => {
